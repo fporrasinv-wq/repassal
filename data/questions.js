@@ -10184,19 +10184,29 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "La narración explica hechos que pasan en un orden temporal (un antes y un después).",
-    "pregunta": "¿Qué tipo de texto explica hechos en un orden temporal?",
-    "resposta_correcta": "La narración",
+    "explicacio": "El fragmento cuenta algo que pasó, con personajes y acciones en orden: es un texto narrativo.",
+    "pregunta": "¿Qué tipo de texto es este fragmento? «Ayer, al salir del colegio, Lucía encontró un gato perdido y lo llevó a casa.»",
+    "resposta_correcta": "Narrativo",
     "respostes_acceptades": [
-      "La narración",
-      "la narración",
+      "Narrativo",
+      "narrativo",
+      "Texto narrativo",
+      "texto narrativo",
+      "El texto narrativo",
+      "Es narrativo",
+      "es narrativo",
+      "Es un texto narrativo",
+      "es un texto narrativo",
+      "Narración",
+      "narración",
       "Narracion",
       "narracion",
+      "La narración",
       "La narracion",
-      "El texto narrativo",
-      "Texto narrativo",
-      "Narrativo",
-      "Una narración"
+      "Una narración",
+      "Una narracion",
+      "Es una narración",
+      "Es una narracion"
     ]
   },
   {
@@ -10209,19 +10219,29 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "La descripción explica cómo es alguien o algo, sin seguir un orden temporal.",
-    "pregunta": "¿Qué tipo de texto explica cómo es una persona, un lugar o una cosa?",
-    "resposta_correcta": "La descripción",
+    "explicacio": "El fragmento dice cómo es una persona (pelo, ojos, sonrisa): es un texto descriptivo.",
+    "pregunta": "¿Qué tipo de texto es este fragmento? «Tiene el pelo rizado y castaño, los ojos verdes y una sonrisa muy grande.»",
+    "resposta_correcta": "Descriptivo",
     "respostes_acceptades": [
-      "La descripción",
-      "la descripción",
+      "Descriptivo",
+      "descriptivo",
+      "Texto descriptivo",
+      "texto descriptivo",
+      "El texto descriptivo",
+      "Es descriptivo",
+      "es descriptivo",
+      "Es un texto descriptivo",
+      "es un texto descriptivo",
+      "Descripción",
+      "descripción",
       "Descripcion",
       "descripcion",
+      "La descripción",
       "La descripcion",
-      "El texto descriptivo",
-      "Texto descriptivo",
-      "Descriptivo",
-      "Una descripción"
+      "Una descripción",
+      "Una descripcion",
+      "Es una descripción",
+      "Es una descripcion"
     ]
   },
   {
@@ -10234,8 +10254,8 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "Un diálogo es una conversación entre dos o más personas que se hablan entre sí.",
-    "pregunta": "Un diálogo es un texto escrito por una sola persona sin interlocutor.",
+    "explicacio": "El texto expositivo informa sobre un tema. Contar una historia con personajes es propio del texto narrativo.",
+    "pregunta": "Un texto expositivo sirve para contar una historia con personajes.",
     "resposta_correcta": false
   },
   {
@@ -10248,15 +10268,15 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Qué tipo de texto informa sobre un tema con datos objetivos?",
+    "explicacio": "El texto argumentativo defiende una opinión con razones («porque dan sombra y mejoran el aire»).",
+    "pregunta": "¿Cuál de estos textos es argumentativo?",
     "opcions": [
-      "La exposición",
-      "La narración",
-      "El diálogo",
-      "La poesía"
+      "«Creo que los patios deberían tener más árboles, porque dan sombra y mejoran el aire.»",
+      "«Mezcla la harina con la leche y añade dos huevos.»",
+      "«El río Ebro nace en Cantabria y desemboca en el mar Mediterráneo.»",
+      "«Había una vez una niña que vivía junto a un bosque.»"
     ],
-    "resposta_correcta": "La exposición"
+    "resposta_correcta": "«Creo que los patios deberían tener más árboles, porque dan sombra y mejoran el aire.»"
   },
   {
     "id": "5è_cas-5-1_q5",
@@ -10268,15 +10288,15 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Cuál es una característica típica de la narración?",
+    "explicacio": "«Primero», «después» y «por último» ordenan los pasos de un texto instructivo. «Había una vez» abre un cuento; «además» y «por ejemplo» no marcan orden.",
+    "pregunta": "¿Qué palabra o expresión suele usarse para ordenar los pasos en un texto instructivo?",
     "opcions": [
-      "Tiene inicio, nudo y desenlace",
-      "Solo tiene diálogos",
-      "No tiene personajes",
-      "Siempre está en verso"
+      "Primero",
+      "Había una vez",
+      "Además",
+      "Por ejemplo"
     ],
-    "resposta_correcta": "Tiene inicio, nudo y desenlace"
+    "resposta_correcta": "Primero"
   },
   {
     "id": "5è_cas-5-1_q6",
@@ -10289,23 +10309,23 @@ const QUESTIONS = [
     "tipus": "emparellar",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "Relaciona cada tipo de texto con su objetivo principal.",
+    "pregunta": "Relaciona cada tipo de texto con un ejemplo.",
     "parelles": [
       {
-        "a": "Narración",
-        "b": "Explicar hechos en un orden"
+        "a": "Texto narrativo",
+        "b": "Un cuento de aventuras"
       },
       {
-        "a": "Descripción",
-        "b": "Decir cómo es algo o alguien"
+        "a": "Texto instructivo",
+        "b": "Las instrucciones de un juego de mesa"
       },
       {
-        "a": "Diálogo",
-        "b": "Reproducir una conversación"
+        "a": "Texto expositivo",
+        "b": "Un artículo sobre cómo viven las abejas"
       },
       {
-        "a": "Exposición",
-        "b": "Informar sobre un tema"
+        "a": "Texto argumentativo",
+        "b": "Una carta que pide más bibliotecas y da razones"
       }
     ]
   },
@@ -10319,15 +10339,15 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿A qué género literario pertenecen las novelas y los cuentos?",
+    "explicacio": "El narrador es quien cuenta la historia en un cuento o en una novela. No es lo mismo que el autor.",
+    "pregunta": "¿Cómo se llama quien cuenta la historia en un cuento o en una novela?",
     "opcions": [
-      "La narrativa",
-      "La poesía",
-      "El teatro",
-      "El ensayo"
+      "El narrador",
+      "El poeta",
+      "El actor",
+      "El editor"
     ],
-    "resposta_correcta": "La narrativa"
+    "resposta_correcta": "El narrador"
   },
   {
     "id": "5è_cas-5-2_q2",
@@ -10339,15 +10359,15 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Qué género literario se representa sobre un escenario?",
+    "explicacio": "Las acotaciones son las notas del autor del teatro: indican gestos, movimientos o decorado y no las dice el actor en voz alta.",
+    "pregunta": "En una obra de teatro, ¿cómo se llaman las notas que indican lo que hacen los personajes y cómo se mueven, sin que se digan en voz alta?",
     "opcions": [
-      "El teatro",
-      "La narrativa",
-      "La poesía",
-      "La descripción"
+      "Las acotaciones",
+      "Las estrofas",
+      "Los capítulos",
+      "Las rimas"
     ],
-    "resposta_correcta": "El teatro"
+    "resposta_correcta": "Las acotaciones"
   },
   {
     "id": "5è_cas-5-2_q3",
@@ -10359,9 +10379,9 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "Los poemas suelen estructurarse en versos agrupados en estrofas.",
-    "pregunta": "La poesía suele organizarse en versos y estrofas.",
-    "resposta_correcta": true
+    "explicacio": "Los actos y las escenas son las partes en que se divide una obra de teatro, no un poema.",
+    "pregunta": "Un poema se organiza en actos y escenas.",
+    "resposta_correcta": false
   },
   {
     "id": "5è_cas-5-2_q4",
@@ -10374,23 +10394,19 @@ const QUESTIONS = [
     "tipus": "emparellar",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "Relaciona cada papel de la historia con su definición.",
+    "pregunta": "Relaciona cada género literario con un ejemplo.",
     "parelles": [
       {
-        "a": "Protagonista",
-        "b": "El personaje principal de la historia"
+        "a": "Género narrativo",
+        "b": "Una fábula con animales que hablan"
       },
       {
-        "a": "Antagonista",
-        "b": "El personaje que se opone al protagonista"
+        "a": "Género lírico",
+        "b": "Un poema de amor"
       },
       {
-        "a": "Narrador",
-        "b": "Quien cuenta la historia"
-      },
-      {
-        "a": "Autor",
-        "b": "Quien ha escrito la obra"
+        "a": "Género dramático",
+        "b": "Una comedia escrita para representarla"
       }
     ]
   },
@@ -10405,23 +10421,23 @@ const QUESTIONS = [
     "tipus": "emparellar",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "Relaciona cada elemento de la historia con su definición.",
+    "pregunta": "Relaciona cada término de la poesía con su definición.",
     "parelles": [
       {
-        "a": "Escenario",
-        "b": "El lugar y el momento donde pasa la historia"
+        "a": "Verso",
+        "b": "Cada línea de un poema"
       },
       {
-        "a": "Tema",
-        "b": "De qué trata la historia"
+        "a": "Estrofa",
+        "b": "Grupo de versos"
       },
       {
-        "a": "Trama",
-        "b": "El encadenamiento de sucesos de la historia"
+        "a": "Rima",
+        "b": "Coincidencia de sonidos al final de los versos, desde la última vocal acentuada"
       },
       {
-        "a": "Desenlace",
-        "b": "Cómo acaba la historia"
+        "a": "Poema",
+        "b": "Obra literaria, normalmente en verso, que expresa sentimientos o ideas"
       }
     ]
   },
@@ -10435,15 +10451,15 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Cómo se llama el encadenamiento de sucesos de una historia?",
+    "explicacio": "En la rima consonante coinciden todos los sonidos desde la última vocal acentuada (luna – cuna). En «mesa – pera» solo coinciden las vocales (e-a): es rima asonante.",
+    "pregunta": "¿Qué pareja de palabras tiene rima consonante?",
     "opcions": [
-      "La trama",
-      "El escenario",
-      "El género",
-      "La rima"
+      "luna – cuna",
+      "mesa – pera",
+      "casa – lago",
+      "sol – mar"
     ],
-    "resposta_correcta": "La trama"
+    "resposta_correcta": "luna – cuna"
   },
   {
     "id": "5è_cas-5-3_q1",
@@ -10456,23 +10472,19 @@ const QUESTIONS = [
     "tipus": "emparellar",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "Relaciona cada categoría gramatical con su función.",
+    "pregunta": "Relaciona cada palabra con el tipo de palabra que es según dónde lleva el golpe de voz.",
     "parelles": [
       {
-        "a": "El verbo",
-        "b": "Expresa una acción, un estado o un proceso"
+        "a": "Camión",
+        "b": "Aguda"
       },
       {
-        "a": "El nombre",
-        "b": "Designa personas, animales, objetos o ideas"
+        "a": "Árbol",
+        "b": "Llana"
       },
       {
-        "a": "El adjetivo",
-        "b": "Expresa una cualidad del nombre"
-      },
-      {
-        "a": "El artículo",
-        "b": "Acompaña al nombre e indica si es conocido o no"
+        "a": "Teléfono",
+        "b": "Esdrújula"
       }
     ]
   },
@@ -10486,15 +10498,15 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Qué palabra lleva tilde?",
+    "explicacio": "«Lápiz» es llana y no acaba en vocal, -n ni -s, por eso lleva tilde. «Mesa» es llana y acaba en vocal; «reloj» y «pared» son agudas y no acaban en vocal, -n ni -s.",
+    "pregunta": "¿Cuál de estas palabras lleva tilde?",
     "opcions": [
-      "Café",
-      "Mesa",
-      "Silla",
-      "Libro"
+      "lápiz",
+      "mesa",
+      "reloj",
+      "pared"
     ],
-    "resposta_correcta": "Café"
+    "resposta_correcta": "lápiz"
   },
   {
     "id": "5è_cas-5-3_q3",
@@ -10506,9 +10518,9 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "Un adverbio es invariable: no cambia de género ni número, a diferencia del adjetivo.",
-    "pregunta": "Un adverbio concuerda en género y número con el nombre que acompaña.",
-    "resposta_correcta": false
+    "explicacio": "La tilde diacrítica distingue palabras iguales con funciones distintas: «tú» (pronombre) y «tu» (posesivo, como en «tu libro»).",
+    "pregunta": "«Tú» con tilde es el pronombre personal y «tu» sin tilde es el posesivo.",
+    "resposta_correcta": true
   },
   {
     "id": "5è_cas-5-3_q4",
@@ -10520,15 +10532,15 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Qué palabra es un pronombre?",
+    "explicacio": "«A ver» (a + ver) se usa para mirar, comprobar o expresar curiosidad o reto («¡A ver quién llega primero!»). «Haber» es un verbo: «ha habido», «va a haber».",
+    "pregunta": "Elige la opción correcta: «¡___ quién llega primero a la meta!»",
     "opcions": [
-      "Él",
-      "Casa",
-      "Rápido",
-      "Cantar"
+      "A ver",
+      "Haber",
+      "Ha ver",
+      "A ber"
     ],
-    "resposta_correcta": "Él"
+    "resposta_correcta": "A ver"
   },
   {
     "id": "5è_cas-5-3_q5",
@@ -10540,15 +10552,15 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Cuál de estas palabras es una preposición?",
+    "explicacio": "«Pequeño» es el adjetivo: dice cómo es el perro. «Perro» es el nombre, «ladra» es el verbo y «El» es el artículo.",
+    "pregunta": "En la frase «El perro pequeño ladra», ¿qué palabra es un adjetivo?",
     "opcions": [
-      "Con",
-      "Bonito",
-      "Correr",
-      "Mesa"
+      "pequeño",
+      "perro",
+      "ladra",
+      "El"
     ],
-    "resposta_correcta": "Con"
+    "resposta_correcta": "pequeño"
   },
   {
     "id": "5è_cas-5-3_q6",
@@ -10561,14 +10573,14 @@ const QUESTIONS = [
     "tipus": "ordenar",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "Ordena las palabras para formar una frase bien construida.",
+    "pregunta": "Ordena las palabras para formar una frase, empezando por el sujeto.",
     "elements_ordre_correcte": [
       "Los",
-      "niños",
-      "juegan",
-      "en",
+      "pájaros",
+      "vuelan",
+      "sobre",
       "el",
-      "patio"
+      "río"
     ]
   },
   {
@@ -10582,15 +10594,15 @@ const QUESTIONS = [
     "tipus": "test",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "¿Sobre qué tema busca información Marta?",
+    "pregunta": "¿Con qué sale Pablo al huerto cada mañana?",
     "opcions": [
-      "Volcanes",
-      "Bibliotecas",
-      "Fotografías",
-      "Pueblo"
+      "Con una regadera",
+      "Con una pala",
+      "Con una cesta",
+      "Con una manguera"
     ],
-    "resposta_correcta": "Volcanes",
-    "text": "Marta fue a la biblioteca del pueblo para buscar un libro sobre volcanes. La bibliotecaria le recomendó un libro con muchas fotografías y le explicó que los volcanes expulsan lava muy caliente."
+    "resposta_correcta": "Con una regadera",
+    "text": "Cada mañana, Pablo sale al huerto de su abuelo con una regadera. Riega los tomates y las lechugas antes de que el sol caliente la tierra, porque así el agua no se evapora tan deprisa. Su abuelo le ha enseñado que las plantas necesitan agua, luz y paciencia. Esta semana han aparecido las primeras flores amarillas en las tomateras."
   },
   {
     "id": "5è_cas-5-4_q2",
@@ -10603,15 +10615,15 @@ const QUESTIONS = [
     "tipus": "test",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "¿Quién le recomienda un libro a Marta?",
+    "pregunta": "¿De quién es el huerto?",
     "opcions": [
-      "La bibliotecaria",
-      "Un volcán",
-      "Su madre",
-      "Un amigo"
+      "Del abuelo de Pablo",
+      "Del colegio",
+      "De un vecino",
+      "De la tía de Pablo"
     ],
-    "resposta_correcta": "La bibliotecaria",
-    "text": "Marta fue a la biblioteca del pueblo para buscar un libro sobre volcanes. La bibliotecaria le recomendó un libro con muchas fotografías y le explicó que los volcanes expulsan lava muy caliente."
+    "resposta_correcta": "Del abuelo de Pablo",
+    "text": "Cada mañana, Pablo sale al huerto de su abuelo con una regadera. Riega los tomates y las lechugas antes de que el sol caliente la tierra, porque así el agua no se evapora tan deprisa. Su abuelo le ha enseñado que las plantas necesitan agua, luz y paciencia. Esta semana han aparecido las primeras flores amarillas en las tomateras."
   },
   {
     "id": "5è_cas-5-4_q3",
@@ -10623,10 +10635,10 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "Según el texto, la bibliotecaria le recomendó un libro sobre volcanes, no sobre dinosaurios.",
-    "pregunta": "Según el texto, la bibliotecaria le recomendó un libro sobre dinosaurios.",
+    "explicacio": "El texto dice que Pablo riega por la mañana, antes de que el sol caliente la tierra.",
+    "pregunta": "Según el texto, Pablo riega por la tarde, cuando hace más calor.",
     "resposta_correcta": false,
-    "text": "Marta fue a la biblioteca del pueblo para buscar un libro sobre volcanes. La bibliotecaria le recomendó un libro con muchas fotografías y le explicó que los volcanes expulsan lava muy caliente."
+    "text": "Cada mañana, Pablo sale al huerto de su abuelo con una regadera. Riega los tomates y las lechugas antes de que el sol caliente la tierra, porque así el agua no se evapora tan deprisa. Su abuelo le ha enseñado que las plantas necesitan agua, luz y paciencia. Esta semana han aparecido las primeras flores amarillas en las tomateras."
   },
   {
     "id": "5è_cas-5-4_q4",
@@ -10638,16 +10650,16 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Qué expulsan los volcanes, según el texto?",
+    "explicacio": "El texto lo dice: así el agua no se evapora tan deprisa.",
+    "pregunta": "Según el texto, ¿por qué es mejor regar a esa hora?",
     "opcions": [
-      "Lava muy caliente",
-      "Agua fría",
-      "Nieve",
-      "Humo azul"
+      "Para que el agua no se evapore tan deprisa",
+      "Porque su abuelo duerme la siesta",
+      "Porque las lechugas no soportan la luz",
+      "Porque por la tarde no hay agua"
     ],
-    "resposta_correcta": "Lava muy caliente",
-    "text": "Marta fue a la biblioteca del pueblo para buscar un libro sobre volcanes. La bibliotecaria le recomendó un libro con muchas fotografías y le explicó que los volcanes expulsan lava muy caliente."
+    "resposta_correcta": "Para que el agua no se evapore tan deprisa",
+    "text": "Cada mañana, Pablo sale al huerto de su abuelo con una regadera. Riega los tomates y las lechugas antes de que el sol caliente la tierra, porque así el agua no se evapora tan deprisa. Su abuelo le ha enseñado que las plantas necesitan agua, luz y paciencia. Esta semana han aparecido las primeras flores amarillas en las tomateras."
   },
   {
     "id": "5è_cas-5-4_q5",
@@ -10659,16 +10671,16 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Dónde fue Marta a buscar el libro?",
+    "explicacio": "Las tomateras echan flores y el sol ya calienta la tierra: pasa en primavera o a principios de verano.",
+    "pregunta": "¿En qué época del año crees que pasa la historia?",
     "opcions": [
-      "A la biblioteca del pueblo",
-      "A una librería",
-      "Al colegio",
-      "A casa de una amiga"
+      "En primavera o a principios de verano",
+      "En pleno invierno",
+      "A finales de otoño",
+      "Durante una nevada"
     ],
-    "resposta_correcta": "A la biblioteca del pueblo",
-    "text": "Marta fue a la biblioteca del pueblo para buscar un libro sobre volcanes. La bibliotecaria le recomendó un libro con muchas fotografías y le explicó que los volcanes expulsan lava muy caliente."
+    "resposta_correcta": "En primavera o a principios de verano",
+    "text": "Cada mañana, Pablo sale al huerto de su abuelo con una regadera. Riega los tomates y las lechugas antes de que el sol caliente la tierra, porque así el agua no se evapora tan deprisa. Su abuelo le ha enseñado que las plantas necesitan agua, luz y paciencia. Esta semana han aparecido las primeras flores amarillas en las tomateras."
   },
   {
     "id": "5è_cas-5-4_q6",
@@ -10680,10 +10692,10 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "El texto dice que la bibliotecaria le recomendó un libro con muchas fotografías.",
-    "pregunta": "Según el texto, la bibliotecaria le recomendó un libro con muchas fotografías.",
+    "explicacio": "Si las plantas necesitan «paciencia», hay que esperar a que crezcan: no dan fruto de un día para otro.",
+    "pregunta": "El texto sugiere que cuidar un huerto requiere esperar, porque las plantas no crecen de un día para otro.",
     "resposta_correcta": true,
-    "text": "Marta fue a la biblioteca del pueblo para buscar un libro sobre volcanes. La bibliotecaria le recomendó un libro con muchas fotografías y le explicó que los volcanes expulsan lava muy caliente."
+    "text": "Cada mañana, Pablo sale al huerto de su abuelo con una regadera. Riega los tomates y las lechugas antes de que el sol caliente la tierra, porque así el agua no se evapora tan deprisa. Su abuelo le ha enseñado que las plantas necesitan agua, luz y paciencia. Esta semana han aparecido las primeras flores amarillas en las tomateras."
   },
   {
     "id": "5è_cas-5-5_q1",
@@ -10695,15 +10707,15 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Cuando hablamos con un maestro o una maestra, ¿qué registro es más adecuado?",
+    "explicacio": "Con la directora se usa un registro formal: «podría» y «por favor» son más corteses que «puedes» o las órdenes.",
+    "pregunta": "¿Qué frase es la más formal para pedir ayuda a la directora del colegio?",
     "opcions": [
-      "El registro formal",
-      "El registro informal",
-      "Ningún registro",
-      "Siempre el mismo que con los amigos"
+      "¿Podría ayudarme, por favor?",
+      "¿Me puedes ayudar?",
+      "Ayúdame, anda",
+      "Oye, necesito ayuda"
     ],
-    "resposta_correcta": "El registro formal"
+    "resposta_correcta": "¿Podría ayudarme, por favor?"
   },
   {
     "id": "5è_cas-5-5_q2",
@@ -10715,9 +10727,9 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "Escuchar activamente implica centrarse de verdad en lo que dice la otra persona.",
-    "pregunta": "Escuchar activamente significa prestar atención real a lo que dice la otra persona.",
-    "resposta_correcta": true
+    "explicacio": "Conviene tener un guion y mirar al público. Leer todo sin levantar la vista hace que la gente pierda la atención.",
+    "pregunta": "En una exposición oral es mejor leer el texto entero sin mirar al público.",
+    "resposta_correcta": false
   },
   {
     "id": "5è_cas-5-5_q3",
@@ -10730,19 +10742,19 @@ const QUESTIONS = [
     "tipus": "emparellar",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "Relaciona cada elemento de una buena exposición oral con el motivo por el que ayuda.",
+    "pregunta": "Relaciona cada refrán con su significado.",
     "parelles": [
       {
-        "a": "Una voz clara",
-        "b": "Ayuda a que el público te entienda bien"
+        "a": "Más vale tarde que nunca",
+        "b": "Es mejor hacer algo tarde que no hacerlo"
       },
       {
-        "a": "Contacto visual con el público",
-        "b": "Mantiene la atención de quien escucha"
+        "a": "Quien mucho abarca, poco aprieta",
+        "b": "Si intentas hacer demasiado, no lo haces bien"
       },
       {
-        "a": "Un guion preparado",
-        "b": "Evita perder el hilo de lo que quieres decir"
+        "a": "A buen entendedor, pocas palabras bastan",
+        "b": "A quien entiende rápido no hace falta explicárselo todo"
       }
     ]
   },
@@ -10756,15 +10768,15 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Cuál es una buena estrategia para resolver un conflicto hablando?",
+    "explicacio": "Pedir que lo repitan o lo expliquen de otra manera es la forma más clara de entender de verdad.",
+    "pregunta": "Un compañero explica algo y no lo has entendido. ¿Qué es lo mejor?",
     "opcions": [
-      "Escuchar y buscar una solución juntos",
-      "Gritar más fuerte",
-      "Ignorar a la otra persona",
-      "Irse sin decir nada"
+      "Pedirle que lo repita o lo explique de otra manera",
+      "Asentir con la cabeza para no quedar mal",
+      "Decir que sí para no interrumpir",
+      "Corregirle sin haberlo entendido"
     ],
-    "resposta_correcta": "Escuchar y buscar una solución juntos"
+    "resposta_correcta": "Pedirle que lo repita o lo explique de otra manera"
   },
   {
     "id": "5è_cas-5-5_q5",
@@ -10776,15 +10788,15 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Qué elemento forma parte de la situación comunicativa?",
+    "explicacio": "Respetar los turnos de palabra es hablar cuando te toca y escuchar sin interrumpir, aunque tengas una buena idea.",
+    "pregunta": "En un debate, ¿qué significa respetar los turnos de palabra?",
     "opcions": [
-      "Los participantes y el propósito",
-      "Solo las palabras",
-      "Solo el silencio",
-      "Nada, la comunicación no tiene elementos"
+      "Hablar solo cuando te toca, sin interrumpir",
+      "Hablar cuando tienes una buena idea, aunque otro esté hablando",
+      "Hablar a la vez que los demás, en voz baja",
+      "No hablar si no estás de acuerdo"
     ],
-    "resposta_correcta": "Los participantes y el propósito"
+    "resposta_correcta": "Hablar solo cuando te toca, sin interrumpir"
   },
   {
     "id": "5è_cas-5-5_q6",
@@ -10796,9 +10808,9 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "El tono de voz y los gestos son comunicación no verbal, no comunicación escrita.",
-    "pregunta": "El tono de voz y los gestos son un tipo de comunicación escrita.",
-    "resposta_correcta": false
+    "explicacio": "Un gesto, como fruncir el ceño, es comunicación no verbal: comunica algo sin palabras.",
+    "pregunta": "Un gesto, como fruncir el ceño, puede comunicar algo aunque no se diga ninguna palabra.",
+    "resposta_correcta": true
   },
   {
     "id": "6è_cas-6-1_q1",
