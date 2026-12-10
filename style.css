@@ -435,6 +435,7 @@ button {
   line-height: 1.5;
   color: var(--ink);
   margin-bottom: 16px;
+  white-space: pre-line; /* els textos llargs de lectura separen paràgrafs amb \n */
 }
 .text-card-small { font-size: 0.88rem; padding: 10px 12px; margin-bottom: 8px; }
 
