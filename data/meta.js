@@ -841,8 +841,8 @@ const LESSON_META = [
   {
     "curs": "5è",
     "materia": "nat",
-    "tema": "Classificació d'animals i plantes",
-    "icona": "🦎",
+    "tema": "Flotabilitat i densitat",
+    "icona": "⚓",
     "ordre": 2,
     "lessonId": "nat-5-3"
   },
@@ -857,8 +857,8 @@ const LESSON_META = [
   {
     "curs": "5è",
     "materia": "nat",
-    "tema": "La matèria: canvis d'estat i mescles",
-    "icona": "💧",
+    "tema": "Canvis reversibles i irreversibles",
+    "icona": "🔥",
     "ordre": 4,
     "lessonId": "nat-5-5"
   },

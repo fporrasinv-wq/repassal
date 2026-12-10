@@ -12836,130 +12836,108 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "nat",
-    "tema": "Classificació d'animals i plantes",
+    "tema": "Flotabilitat i densitat",
     "dificultat": 1,
     "nivell": "normal",
-    "tipus": "emparellar",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Relaciona cada grup d'animals amb la seva característica.",
-    "parelles": [
-      {
-        "a": "Vertebrats",
-        "b": "Tenen columna vertebral"
-      },
-      {
-        "a": "Invertebrats",
-        "b": "No tenen columna vertebral"
-      },
-      {
-        "a": "Mamífers",
-        "b": "Vertebrats que alimenten les cries amb llet"
-      },
-      {
-        "a": "Amfibis",
-        "b": "Vertebrats que viuen part de la vida a l'aigua i part a terra"
-      }
-    ]
+    "explicacio": "La fusta és menys densa que l'aigua i per això sura; la pedra és més densa i s'enfonsa.",
+    "pregunta": "Un tros de fusta i una pedra tenen la mateixa mida. Per què la fusta sura en l'aigua i la pedra s'enfonsa?",
+    "opcions": [
+      "Perquè la fusta és menys densa que l'aigua i la pedra és més densa",
+      "Perquè la fusta és més gran que la pedra",
+      "Perquè la pedra és de color més fosc",
+      "Perquè l'aigua atrau les pedres cap al fons"
+    ],
+    "resposta_correcta": "Perquè la fusta és menys densa que l'aigua i la pedra és més densa"
   },
   {
     "id": "5è_nat-5-3_q2",
     "curs": "5è",
     "cicle": "superior",
     "materia": "nat",
-    "tema": "Classificació d'animals i plantes",
+    "tema": "Flotabilitat i densitat",
     "dificultat": 2,
     "nivell": "normal",
-    "tipus": "emparellar",
+    "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Relaciona cada grup d'éssers vius amb la seva característica.",
-    "parelles": [
-      {
-        "a": "Angiospermes",
-        "b": "Plantes amb flors i fruits"
-      },
-      {
-        "a": "Molses",
-        "b": "Plantes sense flors que viuen en llocs humits"
-      },
-      {
-        "a": "Falgueres",
-        "b": "Plantes sense flors amb fulles grans i retallades"
-      },
-      {
-        "a": "Líquens",
-        "b": "Formats per un fong i una alga que viuen junts"
-      }
-    ]
+    "explicacio": "L'acer sol s'enfonsaria, però el vaixell és buit per dins i té molt d'aire. Si comptem tot el vaixell, acer i aire junts, és menys dens que l'aigua, i per això sura.",
+    "pregunta": "Un vaixell d'acer molt pesant pot surar en el mar.",
+    "resposta_correcta": true
   },
   {
     "id": "5è_nat-5-3_q3",
     "curs": "5è",
     "cicle": "superior",
     "materia": "nat",
-    "tema": "Classificació d'animals i plantes",
+    "tema": "Flotabilitat i densitat",
     "dificultat": 1,
     "nivell": "normal",
-    "tipus": "veritat_fals",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Les adaptacions permeten als éssers vius sobreviure millor al seu entorn.",
-    "pregunta": "L'adaptació al medi ajuda els éssers vius a sobreviure al seu entorn.",
-    "resposta_correcta": true
+    "explicacio": "El suro és molt poc dens, molt menys que l'aigua, i per això sura.",
+    "pregunta": "Quin d'aquests objectes sura en l'aigua?",
+    "opcions": [
+      "Un tap de suro",
+      "Una moneda",
+      "Un clau",
+      "Una pedra petita"
+    ],
+    "resposta_correcta": "Un tap de suro"
   },
   {
     "id": "5è_nat-5-3_q4",
     "curs": "5è",
     "cicle": "superior",
     "materia": "nat",
-    "tema": "Classificació d'animals i plantes",
-    "dificultat": 2,
+    "tema": "Flotabilitat i densitat",
+    "dificultat": 3,
     "nivell": "normal",
-    "tipus": "test",
+    "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Quina adaptació té un animal del desert per estalviar aigua?",
-    "opcions": [
-      "Excretar molt poca orina",
-      "Beure constantment",
-      "Viure sempre a l'aigua",
-      "Tenir plomes"
-    ],
-    "resposta_correcta": "Excretar molt poca orina"
+    "explicacio": "La densitat depèn del material, no de la mida: les dues meitats de la poma tenen la mateixa densitat que la poma sencera.",
+    "pregunta": "Si tallem una poma per la meitat, cada meitat tindrà menys densitat que la poma sencera.",
+    "resposta_correcta": false
   },
   {
     "id": "5è_nat-5-3_q5",
     "curs": "5è",
     "cicle": "superior",
     "materia": "nat",
-    "tema": "Classificació d'animals i plantes",
+    "tema": "Flotabilitat i densitat",
     "dificultat": 2,
     "nivell": "normal",
-    "tipus": "veritat_fals",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Una varietat autòctona és originària del territori; una espècie que ve d'un altre lloc es diu al·lòctona.",
-    "pregunta": "Una varietat autòctona és una espècie que ve d'un altre continent.",
-    "resposta_correcta": false
+    "explicacio": "En dissoldre molta sal, l'aigua es torna més densa que l'ou, i l'ou sura.",
+    "pregunta": "Un ou s'enfonsa en aigua de l'aixeta, però sura si hi dissolem molta sal. Per què?",
+    "opcions": [
+      "Perquè l'aigua amb sal és més densa que l'aigua sola",
+      "Perquè la sal fa que l'ou sigui més lleuger",
+      "Perquè l'aigua amb sal està més calenta",
+      "Perquè la sal tapa els porus de la closca"
+    ],
+    "resposta_correcta": "Perquè l'aigua amb sal és més densa que l'aigua sola"
   },
   {
     "id": "5è_nat-5-3_q6",
     "curs": "5è",
     "cicle": "superior",
     "materia": "nat",
-    "tema": "Classificació d'animals i plantes",
-    "dificultat": 3,
+    "tema": "Flotabilitat i densitat",
+    "dificultat": 1,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Per què els éssers vius es classifiquen en subgrups?",
+    "explicacio": "L'aigua fa una força cap amunt sobre tot el que hi posem. Si l'objecte és menys dens que l'aigua, aquesta força el fa pujar.",
+    "pregunta": "Fiques una pilota sota l'aigua d'una piscina i la deixes anar: puja cap amunt. Què la fa pujar?",
     "opcions": [
-      "Per entendre millor les seves semblances i diferències",
-      "Per ordenar-los alfabèticament pel seu nom",
-      "Per saber on viuen exactament cada dia",
-      "Per saber quants n'hi ha de cada espècie"
+      "L'aigua, que fa una força cap amunt",
+      "L'aire de la piscina, que l'estira",
+      "El fons de la piscina, que la rebota",
+      "El vent, que bufa sobre l'aigua"
     ],
-    "resposta_correcta": "Per entendre millor les seves semblances i diferències"
+    "resposta_correcta": "L'aigua, que fa una força cap amunt"
   },
   {
     "id": "5è_nat-5-4_q1",
@@ -13092,54 +13070,53 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "nat",
-    "tema": "La matèria: canvis d'estat i mescles",
+    "tema": "Canvis reversibles i irreversibles",
     "dificultat": 1,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Com es diu el canvi de l'aigua líquida a gel?",
+    "explicacio": "Quan el gel es fon es torna aigua, i si la tornem a posar al congelador torna a ser gel: és un canvi reversible.",
+    "pregunta": "Quin d'aquests canvis és reversible?",
     "opcions": [
-      "Solidificació",
-      "Fusió",
-      "Evaporació",
-      "Condensació"
+      "Fondre un glaçó",
+      "Cremar un paper",
+      "Fregir un ou",
+      "Rovellar-se un clau"
     ],
-    "resposta_correcta": "Solidificació"
+    "resposta_correcta": "Fondre un glaçó"
   },
   {
     "id": "5è_nat-5-5_q2",
     "curs": "5è",
     "cicle": "superior",
     "materia": "nat",
-    "tema": "La matèria: canvis d'estat i mescles",
+    "tema": "Canvis reversibles i irreversibles",
     "dificultat": 1,
     "nivell": "normal",
-    "tipus": "resposta_escrita",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "El pas de sòlid a líquid s'anomena fusió.",
-    "pregunta": "Com es diu el canvi de gel a aigua líquida?",
-    "resposta_correcta": "Fusió",
-    "respostes_acceptades": [
-      "Fusió",
-      "fusio",
-      "fusió",
-      "Fusio",
-      "La fusió"
-    ]
+    "explicacio": "Quan la fusta es crema es converteix en cendra i fum, que són substàncies noves: no pot tornar a ser fusta.",
+    "pregunta": "Quin d'aquests canvis és irreversible?",
+    "opcions": [
+      "Cremar un tros de fusta",
+      "Congelar aigua",
+      "Fondre mantega",
+      "Evaporar aigua"
+    ],
+    "resposta_correcta": "Cremar un tros de fusta"
   },
   {
     "id": "5è_nat-5-5_q3",
     "curs": "5è",
     "cicle": "superior",
     "materia": "nat",
-    "tema": "La matèria: canvis d'estat i mescles",
+    "tema": "Canvis reversibles i irreversibles",
     "dificultat": 2,
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "En una mescla homogènia no es poden distingir a simple vista els seus components.",
-    "pregunta": "Una mescla homogènia té els seus components barrejats de manera uniforme, sense distingir-los.",
+    "explicacio": "En coure l'ou, la clara i el rovell es transformen: per més que el refredem, no torna a ser cru.",
+    "pregunta": "Quan bullim un ou, el canvi és irreversible: encara que el refredem, no torna a ser cru.",
     "resposta_correcta": true
   },
   {
@@ -13147,59 +13124,57 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "nat",
-    "tema": "La matèria: canvis d'estat i mescles",
+    "tema": "Canvis reversibles i irreversibles",
     "dificultat": 2,
     "nivell": "normal",
-    "tipus": "ordenar",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Ordena el procés de canvi d'estat quan escalfem gel fins que es converteix en vapor.",
-    "elements_ordre_correcte": [
-      "Gel (sòlid)",
-      "Fusió",
-      "Aigua líquida",
-      "Evaporació"
-    ]
+    "explicacio": "El rovell és una substància nova que es forma quan el ferro reacciona amb l'aire i l'aigua. El clau ja no torna a ser com era.",
+    "pregunta": "Per què diem que rovellar-se un clau és un canvi irreversible?",
+    "opcions": [
+      "Perquè es forma una substància nova, el rovell",
+      "Perquè el clau es fa més gros",
+      "Perquè passa molt de pressa",
+      "Perquè només passa a l'hivern"
+    ],
+    "resposta_correcta": "Perquè es forma una substància nova, el rovell"
   },
   {
     "id": "5è_nat-5-5_q5",
     "curs": "5è",
     "cicle": "superior",
     "materia": "nat",
-    "tema": "La matèria: canvis d'estat i mescles",
+    "tema": "Canvis reversibles i irreversibles",
     "dificultat": 2,
     "nivell": "normal",
-    "tipus": "test",
+    "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Quin mètode se sol fer servir per separar encenalls de ferro barrejats amb sorra?",
-    "opcions": [
-      "La imantació (amb un imant)",
-      "La filtració",
-      "La decantació",
-      "L'evaporació"
-    ],
-    "resposta_correcta": "La imantació (amb un imant)"
+    "explicacio": "Quan es forma una substància nova i no es pot tornar a l'estat inicial, el canvi és irreversible.",
+    "pregunta": "Com s'anomena un canvi en què es forma una substància nova i la matèria ja no pot tornar a ser com al principi?",
+    "resposta_correcta": "Irreversible",
+    "respostes_acceptades": [
+      "Irreversible",
+      "irreversible",
+      "Canvi irreversible",
+      "Un canvi irreversible",
+      "Canvi químic",
+      "Un canvi químic",
+      "Químic"
+    ]
   },
   {
     "id": "5è_nat-5-5_q6",
     "curs": "5è",
     "cicle": "superior",
     "materia": "nat",
-    "tema": "La matèria: canvis d'estat i mescles",
+    "tema": "Canvis reversibles i irreversibles",
     "dificultat": 3,
     "nivell": "normal",
-    "tipus": "test",
+    "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Quina diferència hi ha entre una mescla i una substància pura?",
-    "opcions": [
-      "La mescla té diversos components i la substància pura només un",
-      "Són exactament el mateix",
-      "Una substància pura sempre és líquida",
-      "Una mescla sempre és sòlida"
-    ],
-    "resposta_correcta": "La mescla té diversos components i la substància pura només un"
+    "explicacio": "Si deixem que l'aigua s'evapori, la sal torna a aparèixer al fons del got: dissoldre sal és un canvi reversible.",
+    "pregunta": "Dissoldre sal en aigua és un canvi irreversible, perquè la sal ja no es veu.",
+    "resposta_correcta": false
   },
   {
     "id": "6è_nat-6-1_q1",
@@ -13795,17 +13770,28 @@ const QUESTIONS = [
     "tema": "La Terra com a sistema",
     "dificultat": 1,
     "nivell": "normal",
-    "tipus": "test",
+    "tipus": "emparellar",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "Quins són alguns dels agents externs que modifiquen el relleu?",
-    "opcions": [
-      "L'aigua i el vent",
-      "Només els terratrèmols",
-      "Només els volcans",
-      "Els satèl·lits"
-    ],
-    "resposta_correcta": "L'aigua i el vent"
+    "pregunta": "Relaciona cada part de la Terra amb el que la forma.",
+    "parelles": [
+      {
+        "a": "Atmosfera",
+        "b": "La capa d'aire que envolta la Terra"
+      },
+      {
+        "a": "Hidrosfera",
+        "b": "L'aigua dels mars, els rius, els llacs i les glaceres"
+      },
+      {
+        "a": "Geosfera",
+        "b": "Les roques i el sòl"
+      },
+      {
+        "a": "Biosfera",
+        "b": "La part de la Terra on hi ha vida"
+      }
+    ]
   },
   {
     "id": "5è_soc-5-1_q2",
@@ -13815,17 +13801,17 @@ const QUESTIONS = [
     "tema": "La Terra com a sistema",
     "dificultat": 1,
     "nivell": "normal",
-    "tipus": "resposta_escrita",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "La meteorologia és la ciència que estudia el temps atmosfèric.",
-    "pregunta": "Com s'anomena la ciència que estudia el temps atmosfèric?",
-    "resposta_correcta": "La meteorologia",
-    "respostes_acceptades": [
-      "La meteorologia",
-      "la meteorologia",
-      "Meteorologia",
-      "meteorologia"
-    ]
+    "explicacio": "Els arbres són éssers vius, i el conjunt dels éssers vius forma la biosfera.",
+    "pregunta": "Els arbres d'un bosc prenen aigua del sòl i alliberen oxigen a l'aire. De quina part de la Terra formen part els arbres?",
+    "opcions": [
+      "La biosfera",
+      "L'atmosfera",
+      "La hidrosfera",
+      "La geosfera"
+    ],
+    "resposta_correcta": "La biosfera"
   },
   {
     "id": "5è_soc-5-1_q3",
@@ -13837,43 +13823,12 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "L'erosió desgasta el relleu per l'acció de l'aigua, el vent o el gel; l'acumulació de sediments es diu sedimentació.",
-    "pregunta": "L'erosió és un procés pel qual el relleu es forma per l'acumulació de sediments.",
-    "resposta_correcta": false
+    "explicacio": "Les parts de la Terra es relacionen: sense arbres, la pluja s'emporta més terra (geosfera), el sòl guarda menys aigua (hidrosfera) i molts animals perden casa seva (biosfera).",
+    "pregunta": "Tallar un bosc pot afectar també el sòl i l'aire, a més dels éssers vius.",
+    "resposta_correcta": true
   },
   {
     "id": "5è_soc-5-1_q4",
-    "curs": "5è",
-    "cicle": "superior",
-    "materia": "soc",
-    "tema": "La Terra com a sistema",
-    "dificultat": 1,
-    "nivell": "normal",
-    "tipus": "emparellar",
-    "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Relaciona cada instrument meteorològic amb el que mesura.",
-    "parelles": [
-      {
-        "a": "El pluviòmetre",
-        "b": "Mesura la quantitat de pluja"
-      },
-      {
-        "a": "El termòmetre",
-        "b": "Mesura la temperatura"
-      },
-      {
-        "a": "L'anemòmetre",
-        "b": "Mesura la velocitat del vent"
-      },
-      {
-        "a": "El baròmetre",
-        "b": "Mesura la pressió atmosfèrica"
-      }
-    ]
-  },
-  {
-    "id": "5è_soc-5-1_q5",
     "curs": "5è",
     "cicle": "superior",
     "materia": "soc",
@@ -13882,15 +13837,35 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Quin instrument mesura la velocitat del vent?",
+    "explicacio": "El fum dels cotxes és una acció de les persones que canvia l'aire. La pluja, el volcà i el vent són fenòmens naturals.",
+    "pregunta": "Quin d'aquests fets és un exemple de com les persones canviem l'atmosfera?",
     "opcions": [
-      "L'anemòmetre",
-      "El pluviòmetre",
-      "El termòmetre",
-      "El baròmetre"
+      "La contaminació de l'aire pel fum dels cotxes",
+      "La pluja que cau a la tardor",
+      "Un volcà que entra en erupció",
+      "El vent que mou els núvols"
     ],
-    "resposta_correcta": "L'anemòmetre"
+    "resposta_correcta": "La contaminació de l'aire pel fum dels cotxes"
+  },
+  {
+    "id": "5è_soc-5-1_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra com a sistema",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Un canvi a l'atmosfera (més calor, menys pluja) afecta la hidrosfera (rius amb menys aigua) i la biosfera (plantes i animals).",
+    "pregunta": "En una zona, durant molts anys, fa més calor i plou menys. Què és més probable que passi?",
+    "opcions": [
+      "Els rius portaran menys aigua i les plantes en patiran",
+      "Els rius portaran més aigua i hi haurà més peixos",
+      "Els boscos creixeran més de pressa que abans",
+      "No canviarà res, perquè l'aire no afecta l'aigua"
+    ],
+    "resposta_correcta": "Els rius portaran menys aigua i les plantes en patiran"
   },
   {
     "id": "5è_soc-5-1_q6",
@@ -13898,13 +13873,13 @@ const QUESTIONS = [
     "cicle": "superior",
     "materia": "soc",
     "tema": "La Terra com a sistema",
-    "dificultat": 2,
+    "dificultat": 1,
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "Agents com l'aigua, el vent i els éssers vius transformen els paisatges amb el temps.",
-    "pregunta": "Els paisatges canvien amb el temps per l'acció combinada de diversos agents naturals.",
-    "resposta_correcta": true
+    "explicacio": "Les persones som éssers vius i, per tant, formem part de la biosfera, encara que visquem en ciutats.",
+    "pregunta": "Les persones no formem part de la biosfera, perquè vivim en ciutats.",
+    "resposta_correcta": false
   },
   {
     "id": "5è_soc-5-2_q1",
