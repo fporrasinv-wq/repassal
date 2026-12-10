@@ -543,6 +543,22 @@ const LESSON_META = [
     "lessonId": "mat-5-5"
   },
   {
+    "curs": "5è",
+    "materia": "mat",
+    "tema": "Operacions i càlcul",
+    "icona": "🧮",
+    "ordre": 5,
+    "lessonId": "mat-5-6"
+  },
+  {
+    "curs": "5è",
+    "materia": "mat",
+    "tema": "Resolució de problemes",
+    "icona": "🧩",
+    "ordre": 6,
+    "lessonId": "mat-5-7"
+  },
+  {
     "curs": "6è",
     "materia": "mat",
     "tema": "Operacions amb decimals",
