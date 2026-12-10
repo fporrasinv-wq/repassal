@@ -223,7 +223,7 @@ function stateKeyFor(profileId) {
 }
 
 function defaultGameState() {
-  return { xp: 0, streak: 0, lastPlayISO: null, lessons: {}, parentMode: false, qstats: {} };
+  return { xp: 0, streak: 0, lastPlayISO: null, lessons: {}, parentMode: false, qstats: {}, introsSeen: {} };
 }
 
 function loadGameState(profileId) {
@@ -609,10 +609,63 @@ function startLesson(subjectId, lessonKey) {
     hintUsed: false,
     hintDisabled: [],
     hintShown: false,
-    matchState: null
+    matchState: null,
+    introKey: introKeyFor(subjectId, lesson.title)
   };
+  session.showIntro = !!(session.introKey && !(state.introsSeen || {})[session.introKey]);
   nav = { view: "lesson" };
   render();
+}
+
+/* Explicació del Professor Skhole abans de la lliçó (data/intros.js). */
+function introKeyFor(subjectId, title) {
+  if (typeof INTROS === "undefined" || !profile) return null;
+  const key = `${profile.curs}|${subjectId}|${title}`;
+  return INTROS[key] ? key : null;
+}
+
+function closeIntro() {
+  if (!session) return;
+  session.showIntro = false;
+  if (!state.introsSeen) state.introsSeen = {};
+  state.introsSeen[session.introKey] = true;
+  saveGameState();
+  playClick();
+  render();
+}
+
+function renderIntro() {
+  const subject = getSubject(session.subjectId);
+  const lesson = subject && subject.lessons.find((l) => l.key === session.lessonKey);
+  const wrap = el("div", {});
+  wrap.appendChild(
+    el("div", { class: "lesson-header" }, [
+      el("button", { class: "back-btn", onclick: () => { const sid = session.subjectId; session = null; sid ? openSubject(sid) : goHome(); } }, "✕"),
+      el("div", { class: "bar-track" }, [el("div", { class: "bar-fill", style: "width:0%" })]),
+      laurelHearts(session.hearts)
+    ])
+  );
+  wrap.appendChild(
+    el("div", { class: "intro-area" }, [
+      el("div", { class: "intro-kicker" }, lesson ? lesson.title : ""),
+      el("div", { class: "intro-card pop" }, [
+        el("div", { class: "intro-avatar", "aria-hidden": "true" }, "🏛️"),
+        el("div", { class: "intro-who" }, "Professor Skhole t'explica"),
+        el("div", { class: "intro-text" }, INTROS[session.introKey])
+      ]),
+      el("button", { class: "btn btn-primary btn-full", onclick: closeIntro }, "Entesos, comencem!")
+    ])
+  );
+  return wrap;
+}
+
+/* Vides: fulles de llorer (les perdudes, en gris). */
+function laurelHearts(n) {
+  const leaf = (lost) =>
+    `<svg class="laurel${lost ? " lost" : ""}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2C2.5 6 1.5 15 12 22 22.5 15 21.5 6 12 2z"/><path d="M12 7v13" class="vein"/></svg>`;
+  let html = "";
+  for (let i = 0; i < 5; i++) html += leaf(i >= n);
+  return el("div", { class: "hearts", role: "img", "aria-label": `${n} vides`, html });
 }
 
 function retryLesson() {
@@ -1306,6 +1359,7 @@ function renderPath() {
 /* ---------------- Pantalla: lliçó en curs ---------------- */
 
 function renderLesson() {
+  if (session.showIntro) return renderIntro();
   const q = currentQuestion();
   const total = session.queue.length;
   const pct = Math.round((session.idx / total) * 100);
@@ -1316,7 +1370,8 @@ function renderLesson() {
     el("div", { class: "lesson-header" }, [
       el("button", { class: "back-btn", onclick: () => { const subjectId = session.subjectId; session = null; subjectId ? openSubject(subjectId) : goHome(); } }, "✕"),
       el("div", { class: "bar-track" }, [el("div", { class: "bar-fill", style: `width:${pct}%` })]),
-      el("div", { class: "hearts" }, "❤️ ".repeat(session.hearts) || "💔")
+      session.introKey ? el("button", { class: "intro-btn", title: "Torna a veure l'explicació", onclick: () => { session.showIntro = true; render(); } }, "📜") : null,
+      laurelHearts(session.hearts)
     ])
   );
 

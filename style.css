@@ -418,7 +418,7 @@ button {
 .bar-track { flex: 1; height: 16px; background: #eee; border-radius: 999px; overflow: hidden; }
 .bar-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width .3s ease; }
 
-.hearts { display: flex; align-items: center; gap: 3px; font-weight: 800; color: var(--red); font-size: 1.05rem; white-space: nowrap; }
+.hearts { display: flex; align-items: center; gap: 3px; font-weight: 800; color: var(--night); font-size: 1.05rem; white-space: nowrap; }
 
 .question-area { flex: 1; padding: 12px 20px 140px; }
 
@@ -733,3 +733,18 @@ body.visual-gran .mistake-item { padding: 12px 0; border-bottom-width: 2px; font
   font-size: 0.8em;
   line-height: 1;
 }
+
+/* Fulles de llorer (vides) */
+.laurel { fill: var(--night); }
+.laurel .vein { stroke: #fff; stroke-width: 1.4; fill: none; stroke-linecap: round; }
+.laurel.lost { fill: #d6d9e6; }
+.laurel.lost .vein { stroke: #f4f5fa; }
+
+/* Explicació del Professor Skhole abans de la lliçó */
+.intro-area { padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
+.intro-kicker { font-weight: 800; color: var(--ink-light); font-size: 0.95rem; }
+.intro-card { background: var(--card); border: 2px solid var(--border); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); }
+.intro-avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--brand-soft); border: 3px solid var(--brand); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 10px; }
+.intro-who { font-weight: 800; color: var(--brand-dark); margin-bottom: 6px; }
+.intro-text { font-size: 1.05rem; line-height: 1.45; }
+.intro-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; padding: 0 4px; }
