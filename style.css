@@ -748,3 +748,8 @@ body.visual-gran .mistake-item { padding: 12px 0; border-bottom-width: 2px; font
 .intro-who { font-weight: 800; color: var(--brand-dark); margin-bottom: 6px; }
 .intro-text { font-size: 1.05rem; line-height: 1.45; }
 .intro-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; padding: 0 4px; }
+
+/* Ratxa (columna grega) i suggeriments */
+.stat-pill .streak-col { vertical-align: middle; margin-right: 4px; }
+.feedback-box { padding: 12px 16px 0; }
+.feedback-btn { text-decoration: none; text-align: center; display: block; }
