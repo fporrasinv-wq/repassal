@@ -7870,7 +7870,7 @@ const QUESTIONS = [
     "tipus": "test",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "Quina fracció representa el 50%?",
+    "pregunta": "Quina fracció representa el 50 %?",
     "opcions": [
       "1/2",
       "1/4",
@@ -7889,7 +7889,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "0,25 equival a 25 centèsimes, és a dir, 25%.",
+    "explicacio": "0,25 equival a 25 centèsimes, és a dir, 25 %.",
     "pregunta": "0,25 és equivalent a quin percentatge?",
     "resposta_correcta": "25%",
     "respostes_acceptades": [
@@ -7912,8 +7912,8 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "3/4 equival a 75%, ja que 3 ÷ 4 = 0,75.",
-    "pregunta": "3/4 i 75% representen la mateixa quantitat.",
+    "explicacio": "3/4 equival a 75 %, ja que 3 ÷ 4 = 0,75.",
+    "pregunta": "3/4 i 75 % representen la mateixa quantitat.",
     "resposta_correcta": true
   },
   {
@@ -7974,19 +7974,19 @@ const QUESTIONS = [
     "parelles": [
       {
         "a": "1/2",
-        "b": "50%"
+        "b": "50 %"
       },
       {
         "a": "1/4",
-        "b": "25%"
+        "b": "25 %"
       },
       {
         "a": "3/4",
-        "b": "75%"
+        "b": "75 %"
       },
       {
         "a": "1/10",
-        "b": "10%"
+        "b": "10 %"
       }
     ]
   },
@@ -8459,7 +8459,7 @@ const QUESTIONS = [
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "Quin és el 10% de 200?",
+    "pregunta": "Quin és el 10 % de 200?",
     "resposta_correcta": "20",
     "respostes_acceptades": [
       "20"
@@ -8476,7 +8476,7 @@ const QUESTIONS = [
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "Calcula el 25% de 80.",
+    "pregunta": "Calcula el 25 % de 80.",
     "resposta_correcta": "20",
     "respostes_acceptades": [
       "20"
@@ -8512,8 +8512,8 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "El 50% equival a la meitat d'una quantitat.",
-    "pregunta": "El 50% d'una quantitat és la meitat.",
+    "explicacio": "El 50 % equival a la meitat d'una quantitat.",
+    "pregunta": "El 50 % d'una quantitat és la meitat.",
     "resposta_correcta": true
   },
   {
@@ -8526,8 +8526,8 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "El 25% de 40 € són 10 €; 40 − 10 = 30 €.",
-    "pregunta": "Un pantaló costa 40 € i té un 25% de descompte. Quant costa ara?",
+    "explicacio": "El 25 % de 40 € són 10 €; 40 − 10 = 30 €.",
+    "pregunta": "Un pantaló costa 40 € i té un 25 % de descompte. Quant costa ara?",
     "resposta_correcta": "30 €",
     "respostes_acceptades": [
       "30 €",
@@ -8547,7 +8547,7 @@ const QUESTIONS = [
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "Calcula el 20% de 150.",
+    "pregunta": "Calcula el 20 % de 150.",
     "resposta_correcta": "30",
     "respostes_acceptades": [
       "30"
@@ -10359,7 +10359,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Las acotaciones son las notas del autor del teatro: indican gestos, movimientos o decorado y no las dice el actor en voz alta.",
+    "explicacio": "Las acotaciones son las notas del autor de la obra de teatro: indican gestos, movimientos o decorado y no las dice el actor en voz alta.",
     "pregunta": "En una obra de teatro, ¿cómo se llaman las notas que indican lo que hacen los personajes y cómo se mueven, sin que se digan en voz alta?",
     "opcions": [
       "Las acotaciones",
@@ -10429,7 +10429,7 @@ const QUESTIONS = [
       },
       {
         "a": "Estrofa",
-        "b": "Grupo de versos"
+        "b": "Grupo de versos separado de los demás por un espacio"
       },
       {
         "a": "Rima",
@@ -10472,7 +10472,7 @@ const QUESTIONS = [
     "tipus": "emparellar",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "Relaciona cada palabra con el tipo de palabra que es según dónde lleva el golpe de voz.",
+    "pregunta": "Relaciona cada palabra con el tipo de palabra que es según cuál es su sílaba tónica.",
     "parelles": [
       {
         "a": "Camión",
@@ -10774,7 +10774,7 @@ const QUESTIONS = [
       "Pedirle que lo repita o lo explique de otra manera",
       "Asentir con la cabeza para no quedar mal",
       "Decir que sí para no interrumpir",
-      "Corregirle sin haberlo entendido"
+      "Corregirlo sin haberlo entendido"
     ],
     "resposta_correcta": "Pedirle que lo repita o lo explique de otra manera"
   },
@@ -14139,10 +14139,10 @@ const QUESTIONS = [
     "pregunta": "Ordena cronològicament aquestes etapes històriques.",
     "elements_ordre_correcte": [
       "Prehistòria",
-      "Edat Antiga",
-      "Edat Mitjana",
-      "Edat Moderna",
-      "Edat Contemporània"
+      "Edat antiga",
+      "Edat mitjana",
+      "Edat moderna",
+      "Edat contemporània"
     ]
   },
   {
