@@ -7,11 +7,16 @@
 
 const root = document.getElementById("app");
 
+/* Professor Skhole: imatge amb fons transparent (img/skhole.png) i retall del cap per a avatars. */
+function skholeImg(cls, full) {
+  return el("img", { class: cls, src: full ? "img/skhole.png" : "img/skhole-cap.png", alt: "Professor Skhole", draggable: "false" });
+}
+
 const MASCOT_MESSAGES = [
-  "Hola! Sóc en Robi! 🤖",
+  "Hola! Sóc el Professor Skhole! 🏛️",
   "Vinga, juguem junts! 🎮",
   "Tu pots fer-ho molt bé! 💪",
-  "Cada estrella és un èxit! ⭐",
+  "Cada exercici suma skoleos! 🪙",
   "Anem a aprendre jugant! 📚",
   "M'agrada molt jugar amb tu! 🙌"
 ];
@@ -658,7 +663,7 @@ function renderIntro() {
     el("div", { class: "intro-area" }, [
       el("div", { class: "intro-kicker" }, lesson ? lesson.title : ""),
       el("div", { class: "intro-card pop" }, [
-        el("div", { class: "intro-avatar", "aria-hidden": "true" }, "🏛️"),
+        el("div", { class: "intro-avatar" }, skholeImg("intro-img")),
         el("div", { class: "intro-who" }, "Professor Skhole t'explica"),
         el("div", { class: "intro-text" }, INTROS[session.introKey])
       ]),
@@ -933,9 +938,9 @@ function hintForFillText(q) {
   const ans = String(q.resposta_correcta);
   const clean = ans.replace(/\s+/g, "");
   if (clean.length <= 3) {
-    return `🤖 Pista: la resposta té ${clean.length} ${clean.length === 1 ? "caràcter" : "caràcters"}.`;
+    return `Pista: la resposta té ${clean.length} ${clean.length === 1 ? "caràcter" : "caràcters"}.`;
   }
-  return `🤖 Pista: comença per «${ans[0].toUpperCase()}»`;
+  return `Pista: comença per «${ans[0].toUpperCase()}»`;
 }
 
 function nextQuestion() {
@@ -1061,7 +1066,7 @@ function renderProfileSelect() {
   if (profile) {
     wrap.appendChild(
       el("div", { class: "mascot-box" }, [
-        el("div", { class: "emoji" }, "🤖"),
+        skholeImg("mascot-img"),
         el("div", { class: "mascot-text" }, `Ara mateix jugaves com a ${profile.name}. Pots seguir o canviar de perfil.`)
       ])
     );
@@ -1264,10 +1269,10 @@ function renderHome() {
 
   wrap.appendChild(
     el("div", { class: "mascot-box" }, [
-      el("div", { class: "emoji" }, "🤖"),
+      skholeImg("mascot-img"),
       el("div", { class: "mascot-text" }, MASCOT_MESSAGES[mascotMsgIndex]),
       hasSpeech()
-        ? el("button", { class: "speak-btn", title: "Escolta en Robi", onclick: () => speak(MASCOT_MESSAGES[mascotMsgIndex]) }, "🔊")
+        ? el("button", { class: "speak-btn", title: "Escolta el Professor Skhole", onclick: () => speak(MASCOT_MESSAGES[mascotMsgIndex]) }, "🔊")
         : null
     ])
   );
@@ -1276,7 +1281,7 @@ function renderHome() {
   if (upNivell && allLessonsCompletedAtLeast(2)) {
     wrap.appendChild(
       el("div", { class: "level-up-box" }, [
-        el("div", { class: "level-up-text" }, `🤖 Has acabat el nivell ${nivellInfo(profileNivell(profile)).label}! Vols passar a ${nivellInfo(upNivell).label}?`),
+        el("div", { class: "level-up-text" }, `Has acabat el nivell ${nivellInfo(profileNivell(profile)).label}! Vols passar a ${nivellInfo(upNivell).label}?`),
         el("button", { class: "btn btn-primary", onclick: () => changeProfileNivell(profile.id, upNivell) }, `Passa a ${nivellInfo(upNivell).label}`)
       ])
     );
@@ -1285,7 +1290,7 @@ function renderHome() {
   if (completedLessons().length >= 3) {
     wrap.appendChild(
       el("div", { class: "whatnext-box" }, [
-        el("div", { class: "whatnext-title" }, "🤖 Vols repassar el que ja has fet?"),
+        el("div", { class: "whatnext-title" }, "Vols repassar el que ja has fet?"),
         el("div", { class: "whatnext-actions" }, [
           el("button", { class: "btn btn-primary", onclick: () => startRepas() }, "🔁 Repàs")
         ])
@@ -1365,7 +1370,7 @@ function renderPath() {
     );
 
     const rowWrap = el("div", { class: "lesson-wrap", style: `transform: translateX(${offset})` }, [
-      isNext ? el("div", { class: "start-bubble" }, "Vine! 🤖") : null,
+      isNext ? el("div", { class: "start-bubble" }, "Vine!") : null,
       node,
       el("div", { class: "lesson-label" }, lesson.title)
     ]);
@@ -1530,7 +1535,7 @@ function renderBottomBar() {
     return el("div", { class: "bottom-bar" }, [
       el("div", { class: "bottom-bar-inner" }, [
         !session.hintUsed ? el("button", { class: "btn btn-hint", onclick: useHint }, "💡 Pista") : null,
-        el("div", { class: "match-hint" }, `🤖 Aparella-ho tot (${ms.matched.size}/${q.parelles.length})`)
+        el("div", { class: "match-hint" }, `Aparella-ho tot (${ms.matched.size}/${q.parelles.length})`)
       ])
     ]);
   }
@@ -1555,7 +1560,7 @@ function renderBottomBar() {
   const bar = el("div", { class: `bottom-bar ${ok ? "state-ok" : "state-bad"}` });
   const inner = el("div", { class: "bottom-bar-inner" }, [
     el("div", { class: "feedback-text" }, [
-      el("div", { class: `feedback-title ${ok ? "ok" : "bad"}` }, ok ? "🤖 Molt bé! 🎉" : "🤖 Ui, no és correcte 😕"),
+      el("div", { class: `feedback-title ${ok ? "ok" : "bad"}` }, ok ? "Molt bé! 🎉" : "Ui, no és correcte 😕"),
       ok ? null : el("div", { class: "feedback-sub" }, `Resposta correcta: ${correctAnswerText(q)}`),
       q.explicacio ? el("div", { class: "feedback-explain" }, `💡 ${q.explicacio}`) : null
     ]),
@@ -1574,7 +1579,7 @@ function renderResults() {
   const loc = isRepas ? null : findLessonLocation(session.lessonKey);
   const outOfHearts = session.outOfHearts;
 
-  const emoji = outOfHearts ? "🤖💔" : isRepas ? "🤖🔁" : stars === 3 ? "🤖🏆" : stars >= 1 ? "🤖🎉" : "🤖💪";
+  const emoji = outOfHearts ? "💔" : isRepas ? "🔁" : stars === 3 ? "🏆" : stars >= 1 ? "🎉" : "💪";
   const title = outOfHearts
     ? "T'has quedat sense vides!"
     : isRepas
@@ -1586,12 +1591,12 @@ function renderResults() {
     : "Segueix practicant!";
 
   const wrap = el("div", { class: "results" });
-  wrap.appendChild(el("div", { class: "big-emoji pop" }, emoji));
+  wrap.appendChild(el("div", { class: "big-emoji pop" }, [skholeImg("results-img", true), el("div", { class: "results-emoji" }, emoji)]));
   wrap.appendChild(el("h2", {}, title));
   wrap.appendChild(el("div", {}, isRepas ? "🔁 Sessió de repàs" : loc ? loc.lesson.title : ""));
   if (outOfHearts) {
     wrap.appendChild(
-      el("div", { class: "feedback-sub" }, `🤖 Has respost ${session.answeredCount} de ${session.queue.length} preguntes. Torna-ho a provar quan vulguis!`)
+      el("div", { class: "feedback-sub" }, `Has respost ${session.answeredCount} de ${session.queue.length} preguntes. Torna-ho a provar quan vulguis!`)
     );
   }
   if (isRepas) {
@@ -1611,7 +1616,7 @@ function renderResults() {
   );
 
   if (session.mistakes.length > 0) {
-    const box = el("div", { class: "mistakes-box" }, [el("h3", {}, "🤖 Repassa els errors")]);
+    const box = el("div", { class: "mistakes-box" }, [el("h3", {}, "Repassa els errors")]);
     session.mistakes.forEach((m) => {
       box.appendChild(
         el("div", { class: "mistake-item" }, [
