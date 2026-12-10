@@ -670,8 +670,14 @@ function renderIntro() {
 
 /* Vides: fulles de llorer (les perdudes, en gris). */
 function laurelHearts(n) {
+  // Fulla de llorer: llarga, punxeguda per dos extrems, lleugerament inclinada, amb tija i nervis.
   const leaf = (lost) =>
-    `<svg class="laurel${lost ? " lost" : ""}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2C2.5 6 1.5 15 12 22 22.5 15 21.5 6 12 2z"/><path d="M12 7v13" class="vein"/></svg>`;
+    `<svg class="laurel${lost ? " lost" : ""}" viewBox="0 0 24 28" width="24" height="28" aria-hidden="true">` +
+    `<g transform="rotate(18 12 14)">` +
+    `<path class="blade" d="M12 1.5C17.2 7 17.8 16 12 24.5 6.2 16 6.8 7 12 1.5z"/>` +
+    `<path class="stem" d="M12 24.5V27.5"/>` +
+    `<path class="vein" d="M12 4.5V24M12 9l-3.6-2.6M12 9l3.6-2.6M12 14l-4.6-3M12 14l4.6-3M12 19l-4-2.6M12 19l4-2.6"/>` +
+    `</g></svg>`;
   let html = "";
   for (let i = 0; i < 5; i++) html += leaf(i >= n);
   return el("div", { class: "hearts", role: "img", "aria-label": `${n} vides`, html });
