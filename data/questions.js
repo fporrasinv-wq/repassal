@@ -9579,16 +9579,16 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Sobre quin tema busca informació la Marta?",
+    "explicacio": "El text diu que la idea havia estat de l'Arnau.",
+    "pregunta": "Qui va tenir la idea del mercat d'intercanvi de llibres?",
     "opcions": [
-      "Volcans",
-      "Biblioteques",
-      "Fotografies",
-      "Poble"
+      "L'Arnau",
+      "La Noa",
+      "La mestra",
+      "La directora"
     ],
-    "resposta_correcta": "Volcans",
-    "text": "La Marta va anar a la biblioteca del poble per buscar un llibre sobre volcans. La bibliotecària li va recomanar un llibre amb moltes fotografies i li va explicar que els volcans expulsen lava molt calenta."
+    "resposta_correcta": "L'Arnau",
+    "text": "Dijous a la tarda, la classe de 5è va organitzar un mercat d'intercanvi de llibres al pati de l'escola. La idea havia estat de l'Arnau: a casa tenia una prestatgeria plena de contes que ja no llegia i li sabia greu que s'omplissin de pols. Cada alumne podia portar fins a tres llibres en bon estat i, a canvi, rebia un tiquet per cada llibre que deixava, que després podia canviar per un altre llibre de la taula.\nLa Noa va portar dos còmics i una novel·la d'aventures. Quan va arribar, la taula ja era plena de llibres i s'hi havia format una cua llarga. Va esperar el seu torn una bona estona, mirant de reüll un llibre de dracs amb la coberta verda. Quan finalment li va tocar, el llibre ja no hi era.\n—No pateixis —li va dir la mestra—. L'any passat va passar el mateix i gairebé tothom va acabar trobant alguna sorpresa.\nLa Noa va remenar les caixes del final de la taula i hi va trobar un llibre que no coneixia, sobre dues exploradores que van creuar el desert. Aquella nit no el va poder deixar fins que va acabar el primer capítol.\nAl final de la tarda, a la taula només hi quedaven uns quants llibres que ningú no havia triat. L'endemà, l'Arnau va penjar un cartell al passadís: «Ho tornarem a fer el mes que ve!»."
   },
   {
     "id": "5è_cat-5-4_q2",
@@ -9598,18 +9598,12 @@ const QUESTIONS = [
     "tema": "Comprensió lectora",
     "dificultat": 1,
     "nivell": "normal",
-    "tipus": "test",
+    "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Qui li recomana un llibre a la Marta?",
-    "opcions": [
-      "La bibliotecària",
-      "Un volcà",
-      "La seva mare",
-      "Un amic"
-    ],
-    "resposta_correcta": "La bibliotecària",
-    "text": "La Marta va anar a la biblioteca del poble per buscar un llibre sobre volcans. La bibliotecària li va recomanar un llibre amb moltes fotografies i li va explicar que els volcans expulsen lava molt calenta."
+    "explicacio": "Cada alumne podia portar fins a tres llibres, no tants com volgués.",
+    "pregunta": "Segons el text, cada alumne podia portar tants llibres com volgués.",
+    "resposta_correcta": false,
+    "text": "Dijous a la tarda, la classe de 5è va organitzar un mercat d'intercanvi de llibres al pati de l'escola. La idea havia estat de l'Arnau: a casa tenia una prestatgeria plena de contes que ja no llegia i li sabia greu que s'omplissin de pols. Cada alumne podia portar fins a tres llibres en bon estat i, a canvi, rebia un tiquet per cada llibre que deixava, que després podia canviar per un altre llibre de la taula.\nLa Noa va portar dos còmics i una novel·la d'aventures. Quan va arribar, la taula ja era plena de llibres i s'hi havia format una cua llarga. Va esperar el seu torn una bona estona, mirant de reüll un llibre de dracs amb la coberta verda. Quan finalment li va tocar, el llibre ja no hi era.\n—No pateixis —li va dir la mestra—. L'any passat va passar el mateix i gairebé tothom va acabar trobant alguna sorpresa.\nLa Noa va remenar les caixes del final de la taula i hi va trobar un llibre que no coneixia, sobre dues exploradores que van creuar el desert. Aquella nit no el va poder deixar fins que va acabar el primer capítol.\nAl final de la tarda, a la taula només hi quedaven uns quants llibres que ningú no havia triat. L'endemà, l'Arnau va penjar un cartell al passadís: «Ho tornarem a fer el mes que ve!»."
   },
   {
     "id": "5è_cat-5-4_q3",
@@ -9619,36 +9613,21 @@ const QUESTIONS = [
     "tema": "Comprensió lectora",
     "dificultat": 2,
     "nivell": "normal",
-    "tipus": "veritat_fals",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Segons el text, la bibliotecària li va recomanar un llibre sobre volcans, no sobre dinosaures.",
-    "pregunta": "Segons el text, la bibliotecària li va recomanar un llibre sobre dinosaures.",
-    "resposta_correcta": false,
-    "text": "La Marta va anar a la biblioteca del poble per buscar un llibre sobre volcans. La bibliotecària li va recomanar un llibre amb moltes fotografies i li va explicar que els volcans expulsen lava molt calenta."
+    "explicacio": "El text no ho diu directament, però es dedueix: mentre la Noa esperava a la cua, algú altre va agafar el llibre de dracs.",
+    "pregunta": "Per què la Noa no es va poder endur el llibre de dracs?",
+    "opcions": [
+      "Perquè algú se l'havia endut mentre esperava",
+      "Perquè no li quedaven tiquets per canviar-lo",
+      "Perquè la mestra no la va deixar",
+      "Perquè el llibre estava trencat"
+    ],
+    "resposta_correcta": "Perquè algú se l'havia endut mentre esperava",
+    "text": "Dijous a la tarda, la classe de 5è va organitzar un mercat d'intercanvi de llibres al pati de l'escola. La idea havia estat de l'Arnau: a casa tenia una prestatgeria plena de contes que ja no llegia i li sabia greu que s'omplissin de pols. Cada alumne podia portar fins a tres llibres en bon estat i, a canvi, rebia un tiquet per cada llibre que deixava, que després podia canviar per un altre llibre de la taula.\nLa Noa va portar dos còmics i una novel·la d'aventures. Quan va arribar, la taula ja era plena de llibres i s'hi havia format una cua llarga. Va esperar el seu torn una bona estona, mirant de reüll un llibre de dracs amb la coberta verda. Quan finalment li va tocar, el llibre ja no hi era.\n—No pateixis —li va dir la mestra—. L'any passat va passar el mateix i gairebé tothom va acabar trobant alguna sorpresa.\nLa Noa va remenar les caixes del final de la taula i hi va trobar un llibre que no coneixia, sobre dues exploradores que van creuar el desert. Aquella nit no el va poder deixar fins que va acabar el primer capítol.\nAl final de la tarda, a la taula només hi quedaven uns quants llibres que ningú no havia triat. L'endemà, l'Arnau va penjar un cartell al passadís: «Ho tornarem a fer el mes que ve!»."
   },
   {
     "id": "5è_cat-5-4_q4",
-    "curs": "5è",
-    "cicle": "superior",
-    "materia": "cat",
-    "tema": "Comprensió lectora",
-    "dificultat": 1,
-    "nivell": "normal",
-    "tipus": "test",
-    "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Què expulsen els volcans, segons el text?",
-    "opcions": [
-      "Lava molt calenta",
-      "Aigua freda",
-      "Neu",
-      "Fum de color blau"
-    ],
-    "resposta_correcta": "Lava molt calenta",
-    "text": "La Marta va anar a la biblioteca del poble per buscar un llibre sobre volcans. La bibliotecària li va recomanar un llibre amb moltes fotografies i li va explicar que els volcans expulsen lava molt calenta."
-  },
-  {
-    "id": "5è_cat-5-4_q5",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cat",
@@ -9657,16 +9636,31 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "On va anar la Marta a buscar el llibre?",
+    "explicacio": "Mirar de reüll és mirar de costat, amb la cua de l'ull, sense girar el cap del tot.",
+    "pregunta": "Què vol dir que la Noa mirava el llibre de dracs «de reüll»?",
     "opcions": [
-      "A la biblioteca del poble",
-      "A una llibreria",
-      "A l'escola",
-      "A casa d'una amiga"
+      "Que el mirava de costat, amb la cua de l'ull",
+      "Que el llegia en veu alta davant de tothom",
+      "Que el mirava de molt a prop, amb una lupa",
+      "Que no el veia gens"
     ],
-    "resposta_correcta": "A la biblioteca del poble",
-    "text": "La Marta va anar a la biblioteca del poble per buscar un llibre sobre volcans. La bibliotecària li va recomanar un llibre amb moltes fotografies i li va explicar que els volcans expulsen lava molt calenta."
+    "resposta_correcta": "Que el mirava de costat, amb la cua de l'ull",
+    "text": "Dijous a la tarda, la classe de 5è va organitzar un mercat d'intercanvi de llibres al pati de l'escola. La idea havia estat de l'Arnau: a casa tenia una prestatgeria plena de contes que ja no llegia i li sabia greu que s'omplissin de pols. Cada alumne podia portar fins a tres llibres en bon estat i, a canvi, rebia un tiquet per cada llibre que deixava, que després podia canviar per un altre llibre de la taula.\nLa Noa va portar dos còmics i una novel·la d'aventures. Quan va arribar, la taula ja era plena de llibres i s'hi havia format una cua llarga. Va esperar el seu torn una bona estona, mirant de reüll un llibre de dracs amb la coberta verda. Quan finalment li va tocar, el llibre ja no hi era.\n—No pateixis —li va dir la mestra—. L'any passat va passar el mateix i gairebé tothom va acabar trobant alguna sorpresa.\nLa Noa va remenar les caixes del final de la taula i hi va trobar un llibre que no coneixia, sobre dues exploradores que van creuar el desert. Aquella nit no el va poder deixar fins que va acabar el primer capítol.\nAl final de la tarda, a la taula només hi quedaven uns quants llibres que ningú no havia triat. L'endemà, l'Arnau va penjar un cartell al passadís: «Ho tornarem a fer el mes que ve!»."
+  },
+  {
+    "id": "5è_cat-5-4_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Comprensió lectora",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Si no el va poder deixar fins que va acabar el primer capítol, vol dir que el llibre la va enganxar.",
+    "pregunta": "Del text es dedueix que el llibre de les exploradores li va agradar a la Noa.",
+    "resposta_correcta": true,
+    "text": "Dijous a la tarda, la classe de 5è va organitzar un mercat d'intercanvi de llibres al pati de l'escola. La idea havia estat de l'Arnau: a casa tenia una prestatgeria plena de contes que ja no llegia i li sabia greu que s'omplissin de pols. Cada alumne podia portar fins a tres llibres en bon estat i, a canvi, rebia un tiquet per cada llibre que deixava, que després podia canviar per un altre llibre de la taula.\nLa Noa va portar dos còmics i una novel·la d'aventures. Quan va arribar, la taula ja era plena de llibres i s'hi havia format una cua llarga. Va esperar el seu torn una bona estona, mirant de reüll un llibre de dracs amb la coberta verda. Quan finalment li va tocar, el llibre ja no hi era.\n—No pateixis —li va dir la mestra—. L'any passat va passar el mateix i gairebé tothom va acabar trobant alguna sorpresa.\nLa Noa va remenar les caixes del final de la taula i hi va trobar un llibre que no coneixia, sobre dues exploradores que van creuar el desert. Aquella nit no el va poder deixar fins que va acabar el primer capítol.\nAl final de la tarda, a la taula només hi quedaven uns quants llibres que ningú no havia triat. L'endemà, l'Arnau va penjar un cartell al passadís: «Ho tornarem a fer el mes que ve!»."
   },
   {
     "id": "5è_cat-5-4_q6",
@@ -9676,12 +9670,18 @@ const QUESTIONS = [
     "tema": "Comprensió lectora",
     "dificultat": 3,
     "nivell": "normal",
-    "tipus": "veritat_fals",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "El text diu que la bibliotecària li va recomanar un llibre amb moltes fotografies.",
-    "pregunta": "Segons el text, la bibliotecària li va recomanar un llibre amb moltes fotografies.",
-    "resposta_correcta": true,
-    "text": "La Marta va anar a la biblioteca del poble per buscar un llibre sobre volcans. La bibliotecària li va recomanar un llibre amb moltes fotografies i li va explicar que els volcans expulsen lava molt calenta."
+    "explicacio": "La idea principal resumeix tot el text: el mercat d'intercanvi i que el volen repetir. El llibre de dracs i el cartell en són detalls.",
+    "pregunta": "Quina és la idea principal del text?",
+    "opcions": [
+      "Un mercat d'intercanvi de llibres que volen repetir",
+      "La Noa es queda sense el llibre de dracs que volia",
+      "Com s'ha de fer un cartell per al passadís",
+      "L'Arnau té massa contes a casa i no sap on posar-los"
+    ],
+    "resposta_correcta": "Un mercat d'intercanvi de llibres que volen repetir",
+    "text": "Dijous a la tarda, la classe de 5è va organitzar un mercat d'intercanvi de llibres al pati de l'escola. La idea havia estat de l'Arnau: a casa tenia una prestatgeria plena de contes que ja no llegia i li sabia greu que s'omplissin de pols. Cada alumne podia portar fins a tres llibres en bon estat i, a canvi, rebia un tiquet per cada llibre que deixava, que després podia canviar per un altre llibre de la taula.\nLa Noa va portar dos còmics i una novel·la d'aventures. Quan va arribar, la taula ja era plena de llibres i s'hi havia format una cua llarga. Va esperar el seu torn una bona estona, mirant de reüll un llibre de dracs amb la coberta verda. Quan finalment li va tocar, el llibre ja no hi era.\n—No pateixis —li va dir la mestra—. L'any passat va passar el mateix i gairebé tothom va acabar trobant alguna sorpresa.\nLa Noa va remenar les caixes del final de la taula i hi va trobar un llibre que no coneixia, sobre dues exploradores que van creuar el desert. Aquella nit no el va poder deixar fins que va acabar el primer capítol.\nAl final de la tarda, a la taula només hi quedaven uns quants llibres que ningú no havia triat. L'endemà, l'Arnau va penjar un cartell al passadís: «Ho tornarem a fer el mes que ve!»."
   },
   {
     "id": "5è_cat-5-5_q1",
@@ -10833,16 +10833,16 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Con qué sale Pablo al huerto cada mañana?",
+    "explicacio": "Andrés lo explica: los barcos se guiaban por la luz de los faros para no chocar contra las rocas.",
+    "pregunta": "Según Andrés, ¿para qué servían los faros?",
     "opcions": [
-      "Con una regadera",
-      "Con una pala",
-      "Con una cesta",
-      "Con una manguera"
+      "Para que los barcos no chocaran contra las rocas",
+      "Para iluminar el pueblo por la noche",
+      "Para avisar a los pescadores de que venía una tormenta",
+      "Para que los visitantes vieran el mar desde arriba"
     ],
-    "resposta_correcta": "Con una regadera",
-    "text": "Cada mañana, Pablo sale al huerto de su abuelo con una regadera. Riega los tomates y las lechugas antes de que el sol caliente la tierra, porque así el agua no se evapora tan deprisa. Su abuelo le ha enseñado que las plantas necesitan agua, luz y paciencia. Esta semana han aparecido las primeras flores amarillas en las tomateras."
+    "resposta_correcta": "Para que los barcos no chocaran contra las rocas",
+    "text": "El sábado por la mañana, Lucía y su hermano Marcos subieron con su madre al faro de Cabo Roig. El camino era estrecho y estaba lleno de piedras sueltas, así que su madre les pidió que fueran despacio y que no se separaran. Marcos, que siempre quería llegar el primero, se adelantó corriendo y, en una curva, resbaló. Por suerte, solo se hizo un rasguño en la rodilla. Desde ese momento caminó junto a los demás sin protestar.\nDesde lo alto, el mar parecía mucho más grande que desde la playa. Arriba los esperaba Andrés, un farero jubilado que enseña el faro a los visitantes una vez al mes. Les explicó que, antes de que existieran los aparatos de navegación por satélite, los barcos se guiaban por la luz de los faros para no chocar contra las rocas. Cada faro tiene su propio ritmo de destellos, como si fuera su firma, y así los marineros sabían dónde estaban aunque fuera de noche.\n—¿Y ahora ya no sirven? —preguntó Lucía.\n—Todavía sirven —respondió Andrés—. Si un aparato se estropea, la luz del faro sigue ahí.\nAl bajar, Lucía apuntó en su libreta el ritmo de destellos del faro: uno largo y dos cortos. Quería contárselo el lunes a su clase."
   },
   {
     "id": "5è_cas-5-4_q2",
@@ -10852,18 +10852,12 @@ const QUESTIONS = [
     "tema": "Comprensión lectora",
     "dificultat": 1,
     "nivell": "normal",
-    "tipus": "test",
+    "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿De quién es el huerto?",
-    "opcions": [
-      "Del abuelo de Pablo",
-      "Del colegio",
-      "De un vecino",
-      "De la tía de Pablo"
-    ],
-    "resposta_correcta": "Del abuelo de Pablo",
-    "text": "Cada mañana, Pablo sale al huerto de su abuelo con una regadera. Riega los tomates y las lechugas antes de que el sol caliente la tierra, porque así el agua no se evapora tan deprisa. Su abuelo le ha enseñado que las plantas necesitan agua, luz y paciencia. Esta semana han aparecido las primeras flores amarillas en las tomateras."
+    "explicacio": "El texto dice que Andrés enseña el faro una vez al mes, no cada semana.",
+    "pregunta": "Según el texto, Andrés enseña el faro a los visitantes cada semana.",
+    "resposta_correcta": false,
+    "text": "El sábado por la mañana, Lucía y su hermano Marcos subieron con su madre al faro de Cabo Roig. El camino era estrecho y estaba lleno de piedras sueltas, así que su madre les pidió que fueran despacio y que no se separaran. Marcos, que siempre quería llegar el primero, se adelantó corriendo y, en una curva, resbaló. Por suerte, solo se hizo un rasguño en la rodilla. Desde ese momento caminó junto a los demás sin protestar.\nDesde lo alto, el mar parecía mucho más grande que desde la playa. Arriba los esperaba Andrés, un farero jubilado que enseña el faro a los visitantes una vez al mes. Les explicó que, antes de que existieran los aparatos de navegación por satélite, los barcos se guiaban por la luz de los faros para no chocar contra las rocas. Cada faro tiene su propio ritmo de destellos, como si fuera su firma, y así los marineros sabían dónde estaban aunque fuera de noche.\n—¿Y ahora ya no sirven? —preguntó Lucía.\n—Todavía sirven —respondió Andrés—. Si un aparato se estropea, la luz del faro sigue ahí.\nAl bajar, Lucía apuntó en su libreta el ritmo de destellos del faro: uno largo y dos cortos. Quería contárselo el lunes a su clase."
   },
   {
     "id": "5è_cas-5-4_q3",
@@ -10873,36 +10867,21 @@ const QUESTIONS = [
     "tema": "Comprensión lectora",
     "dificultat": 2,
     "nivell": "normal",
-    "tipus": "veritat_fals",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "El texto dice que Pablo riega por la mañana, antes de que el sol caliente la tierra.",
-    "pregunta": "Según el texto, Pablo riega por la tarde, cuando hace más calor.",
-    "resposta_correcta": false,
-    "text": "Cada mañana, Pablo sale al huerto de su abuelo con una regadera. Riega los tomates y las lechugas antes de que el sol caliente la tierra, porque así el agua no se evapora tan deprisa. Su abuelo le ha enseñado que las plantas necesitan agua, luz y paciencia. Esta semana han aparecido las primeras flores amarillas en las tomateras."
+    "explicacio": "El texto no lo dice directamente, pero se deduce: después de resbalar, Marcos entendió que correr por un camino con piedras sueltas era peligroso.",
+    "pregunta": "¿Por qué Marcos caminó junto a los demás sin protestar después de resbalar?",
+    "opcions": [
+      "Porque entendió que correr allí era peligroso",
+      "Porque su madre le prohibió volver a ir de excursión con ellos",
+      "Porque ya habían llegado arriba del faro",
+      "Porque Lucía le pidió que la esperara"
+    ],
+    "resposta_correcta": "Porque entendió que correr allí era peligroso",
+    "text": "El sábado por la mañana, Lucía y su hermano Marcos subieron con su madre al faro de Cabo Roig. El camino era estrecho y estaba lleno de piedras sueltas, así que su madre les pidió que fueran despacio y que no se separaran. Marcos, que siempre quería llegar el primero, se adelantó corriendo y, en una curva, resbaló. Por suerte, solo se hizo un rasguño en la rodilla. Desde ese momento caminó junto a los demás sin protestar.\nDesde lo alto, el mar parecía mucho más grande que desde la playa. Arriba los esperaba Andrés, un farero jubilado que enseña el faro a los visitantes una vez al mes. Les explicó que, antes de que existieran los aparatos de navegación por satélite, los barcos se guiaban por la luz de los faros para no chocar contra las rocas. Cada faro tiene su propio ritmo de destellos, como si fuera su firma, y así los marineros sabían dónde estaban aunque fuera de noche.\n—¿Y ahora ya no sirven? —preguntó Lucía.\n—Todavía sirven —respondió Andrés—. Si un aparato se estropea, la luz del faro sigue ahí.\nAl bajar, Lucía apuntó en su libreta el ritmo de destellos del faro: uno largo y dos cortos. Quería contárselo el lunes a su clase."
   },
   {
     "id": "5è_cas-5-4_q4",
-    "curs": "5è",
-    "cicle": "superior",
-    "materia": "cas",
-    "tema": "Comprensión lectora",
-    "dificultat": 1,
-    "nivell": "normal",
-    "tipus": "test",
-    "origen": "curriculum_base",
-    "explicacio": "El texto lo dice: así el agua no se evapora tan deprisa.",
-    "pregunta": "Según el texto, ¿por qué es mejor regar a esa hora?",
-    "opcions": [
-      "Para que el agua no se evapore tan deprisa",
-      "Porque su abuelo duerme la siesta",
-      "Porque las lechugas no soportan la luz",
-      "Porque por la tarde no hay agua"
-    ],
-    "resposta_correcta": "Para que el agua no se evapore tan deprisa",
-    "text": "Cada mañana, Pablo sale al huerto de su abuelo con una regadera. Riega los tomates y las lechugas antes de que el sol caliente la tierra, porque así el agua no se evapora tan deprisa. Su abuelo le ha enseñado que las plantas necesitan agua, luz y paciencia. Esta semana han aparecido las primeras flores amarillas en las tomateras."
-  },
-  {
-    "id": "5è_cas-5-4_q5",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
@@ -10911,16 +10890,31 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Las tomateras echan flores y el sol ya calienta la tierra: pasa en primavera o a principios de verano.",
-    "pregunta": "¿En qué época del año crees que pasa la historia?",
+    "explicacio": "Una firma sirve para saber quién ha escrito algo. El ritmo de destellos sirve para saber qué faro es, y así los marineros sabían dónde estaban.",
+    "pregunta": "En el texto, ¿qué quiere decir que el ritmo de destellos de cada faro es «como si fuera su firma»?",
     "opcions": [
-      "En primavera o a principios de verano",
-      "En pleno invierno",
-      "A finales de otoño",
-      "Durante una nevada"
+      "Que sirve para reconocer cada faro",
+      "Que el farero firma un papel cada noche",
+      "Que los destellos forman letras en el cielo",
+      "Que todos los faros brillan de la misma manera"
     ],
-    "resposta_correcta": "En primavera o a principios de verano",
-    "text": "Cada mañana, Pablo sale al huerto de su abuelo con una regadera. Riega los tomates y las lechugas antes de que el sol caliente la tierra, porque así el agua no se evapora tan deprisa. Su abuelo le ha enseñado que las plantas necesitan agua, luz y paciencia. Esta semana han aparecido las primeras flores amarillas en las tomateras."
+    "resposta_correcta": "Que sirve para reconocer cada faro",
+    "text": "El sábado por la mañana, Lucía y su hermano Marcos subieron con su madre al faro de Cabo Roig. El camino era estrecho y estaba lleno de piedras sueltas, así que su madre les pidió que fueran despacio y que no se separaran. Marcos, que siempre quería llegar el primero, se adelantó corriendo y, en una curva, resbaló. Por suerte, solo se hizo un rasguño en la rodilla. Desde ese momento caminó junto a los demás sin protestar.\nDesde lo alto, el mar parecía mucho más grande que desde la playa. Arriba los esperaba Andrés, un farero jubilado que enseña el faro a los visitantes una vez al mes. Les explicó que, antes de que existieran los aparatos de navegación por satélite, los barcos se guiaban por la luz de los faros para no chocar contra las rocas. Cada faro tiene su propio ritmo de destellos, como si fuera su firma, y así los marineros sabían dónde estaban aunque fuera de noche.\n—¿Y ahora ya no sirven? —preguntó Lucía.\n—Todavía sirven —respondió Andrés—. Si un aparato se estropea, la luz del faro sigue ahí.\nAl bajar, Lucía apuntó en su libreta el ritmo de destellos del faro: uno largo y dos cortos. Quería contárselo el lunes a su clase."
+  },
+  {
+    "id": "5è_cas-5-4_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Comprensión lectora",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "El texto no lo dice directamente, pero hay pistas: Lucía pregunta a Andrés, apunta el ritmo de destellos en su libreta y quiere contárselo a su clase.",
+    "pregunta": "Del texto se deduce que a Lucía le interesó la visita al faro.",
+    "resposta_correcta": true,
+    "text": "El sábado por la mañana, Lucía y su hermano Marcos subieron con su madre al faro de Cabo Roig. El camino era estrecho y estaba lleno de piedras sueltas, así que su madre les pidió que fueran despacio y que no se separaran. Marcos, que siempre quería llegar el primero, se adelantó corriendo y, en una curva, resbaló. Por suerte, solo se hizo un rasguño en la rodilla. Desde ese momento caminó junto a los demás sin protestar.\nDesde lo alto, el mar parecía mucho más grande que desde la playa. Arriba los esperaba Andrés, un farero jubilado que enseña el faro a los visitantes una vez al mes. Les explicó que, antes de que existieran los aparatos de navegación por satélite, los barcos se guiaban por la luz de los faros para no chocar contra las rocas. Cada faro tiene su propio ritmo de destellos, como si fuera su firma, y así los marineros sabían dónde estaban aunque fuera de noche.\n—¿Y ahora ya no sirven? —preguntó Lucía.\n—Todavía sirven —respondió Andrés—. Si un aparato se estropea, la luz del faro sigue ahí.\nAl bajar, Lucía apuntó en su libreta el ritmo de destellos del faro: uno largo y dos cortos. Quería contárselo el lunes a su clase."
   },
   {
     "id": "5è_cas-5-4_q6",
@@ -10930,12 +10924,18 @@ const QUESTIONS = [
     "tema": "Comprensión lectora",
     "dificultat": 3,
     "nivell": "normal",
-    "tipus": "veritat_fals",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Si las plantas necesitan «paciencia», hay que esperar a que crezcan: no dan fruto de un día para otro.",
-    "pregunta": "El texto sugiere que cuidar un huerto requiere esperar, porque las plantas no crecen de un día para otro.",
-    "resposta_correcta": true,
-    "text": "Cada mañana, Pablo sale al huerto de su abuelo con una regadera. Riega los tomates y las lechugas antes de que el sol caliente la tierra, porque así el agua no se evapora tan deprisa. Su abuelo le ha enseñado que las plantas necesitan agua, luz y paciencia. Esta semana han aparecido las primeras flores amarillas en las tomateras."
+    "explicacio": "La idea principal resume todo el texto: la visita al faro y lo que aprenden allí. El rasguño de Marcos y la libreta de Lucía son detalles.",
+    "pregunta": "¿Cuál es la idea principal del texto?",
+    "opcions": [
+      "Una visita a un faro donde aprenden para qué sirve",
+      "Marcos se hace un rasguño en la rodilla",
+      "Cómo funcionan los aparatos de navegación por satélite",
+      "Lucía escribe en su libreta lo que hará el lunes"
+    ],
+    "resposta_correcta": "Una visita a un faro donde aprenden para qué sirve",
+    "text": "El sábado por la mañana, Lucía y su hermano Marcos subieron con su madre al faro de Cabo Roig. El camino era estrecho y estaba lleno de piedras sueltas, así que su madre les pidió que fueran despacio y que no se separaran. Marcos, que siempre quería llegar el primero, se adelantó corriendo y, en una curva, resbaló. Por suerte, solo se hizo un rasguño en la rodilla. Desde ese momento caminó junto a los demás sin protestar.\nDesde lo alto, el mar parecía mucho más grande que desde la playa. Arriba los esperaba Andrés, un farero jubilado que enseña el faro a los visitantes una vez al mes. Les explicó que, antes de que existieran los aparatos de navegación por satélite, los barcos se guiaban por la luz de los faros para no chocar contra las rocas. Cada faro tiene su propio ritmo de destellos, como si fuera su firma, y así los marineros sabían dónde estaban aunque fuera de noche.\n—¿Y ahora ya no sirven? —preguntó Lucía.\n—Todavía sirven —respondió Andrés—. Si un aparato se estropea, la luz del faro sigue ahí.\nAl bajar, Lucía apuntó en su libreta el ritmo de destellos del faro: uno largo y dos cortos. Quería contárselo el lunes a su clase."
   },
   {
     "id": "5è_cas-5-5_q1",
