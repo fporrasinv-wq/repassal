@@ -1352,7 +1352,9 @@ function renderPath() {
     ])
   );
 
-  const path = el("div", { class: "path" });
+  // Camí cap a la Acròpolis: la primera lliçó és a baix de tot i el temple és dalt de tot.
+  const path = el("div", { class: "path path-acropolis" });
+  const rows = [];
   let nextFound = false;
   subject.lessons.forEach((lesson, idx) => {
     const unlocked = isLessonUnlocked(subject, idx);
@@ -1377,11 +1379,16 @@ function renderPath() {
 
     const rowWrap = el("div", { class: "lesson-wrap", style: `transform: translateX(${offset})` }, [
       isNext ? el("div", { class: "start-bubble" }, "Vine!") : null,
+      isNext ? el("img", { class: `walker ${offset === "-70px" ? "walker-right" : "walker-left"}`, src: "img/skhole.png", alt: "Professor Skhole", draggable: "false" }) : null,
       node,
       el("div", { class: "lesson-label" }, lesson.title)
     ]);
-    path.appendChild(rowWrap);
+    rows.push(rowWrap);
   });
+
+  const allDone = subject.lessons.length > 0 && subject.lessons.every((l) => lessonProgress(l.key).stars > 0);
+  path.appendChild(templeCard(subject, allDone));
+  rows.reverse().forEach((r) => path.appendChild(r));
 
   wrap.appendChild(path);
 
@@ -1394,6 +1401,25 @@ function renderPath() {
   }
 
   return wrap;
+}
+
+/* Temple del final del camí (només decoratiu: no es pot prémer). */
+function templeCard(subject, reached) {
+  const sand = "#E8D2A0", night = "#0E1442";
+  const cols = [14, 30, 46, 62, 78].map((x) => `<rect x="${x}" y="30" width="8" height="38" fill="${reached ? sand : "#F3F1EA"}" stroke="${night}" stroke-width="1.6"/>`).join("");
+  const svg =
+    `<svg viewBox="0 0 100 84" width="120" height="100" aria-hidden="true">` +
+    `<polygon points="50,4 96,28 4,28" fill="${reached ? "#FFD23F" : "#F3F1EA"}" stroke="${night}" stroke-width="2" stroke-linejoin="round"/>` +
+    cols +
+    `<rect x="6" y="68" width="88" height="8" fill="${reached ? sand : "#F3F1EA"}" stroke="${night}" stroke-width="1.6"/>` +
+    `<rect x="2" y="76" width="96" height="6" fill="${reached ? sand : "#F3F1EA"}" stroke="${night}" stroke-width="1.6"/>` +
+    `</svg>`;
+  const name = subject.id === "mat" ? "Temple de Pitàgores" : "Temple final";
+  return el("div", { class: `temple ${reached ? "reached" : ""}`, role: "img", "aria-label": name }, [
+    el("div", { class: "temple-svg", html: svg }),
+    el("div", { class: "temple-name" }, name),
+    el("div", { class: "temple-sub" }, reached ? "Has arribat al temple! 🎉" : "Puja fins dalt completant totes les lliçons")
+  ]);
 }
 
 /* ---------------- Pantalla: lliçó en curs ---------------- */

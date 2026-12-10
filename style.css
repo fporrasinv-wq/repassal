@@ -762,3 +762,24 @@ body.visual-gran .mistake-item { padding: 12px 0; border-bottom-width: 2px; font
 .results-img { height: 150px; width: auto; display: block; margin: 0 auto 4px; }
 .results-emoji { font-size: 2.2rem; line-height: 1; }
 body.visual-gran .mascot-box .mascot-img { width: 64px; height: 64px; }
+
+/* Camí cap a l'Acròpolis: turó de sorra amb el temple al cim */
+.path-acropolis { position: relative; background: linear-gradient(#E8EEFF 0%, #FFF6DC 70%); }
+.path-acropolis::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 150px; bottom: 0;
+  background: linear-gradient(#EAD9AF, #F3E6C4);
+  clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
+  opacity: .75;
+  pointer-events: none;
+}
+.path-acropolis > * { position: relative; z-index: 1; }
+.temple { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 26px; padding: 0 16px; }
+.temple-name { font-weight: 800; color: var(--night); margin-top: 4px; }
+.temple-sub { font-size: 0.85rem; color: var(--ink-light); font-weight: 600; max-width: 260px; }
+.temple.reached .temple-name { color: var(--brand-dark); }
+.walker { position: absolute; top: 4px; height: 92px; width: auto; pointer-events: none; z-index: 2; }
+.walker-left { right: calc(50% + 52px); }
+.walker-right { left: calc(50% + 52px); }
+.lesson-wrap { position: relative; }
