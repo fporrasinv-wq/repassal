@@ -21,43 +21,43 @@ const SUBJECTS_META = [
     "materia": "mat",
     "name": "Matemàtiques",
     "icon": "🔢",
-    "color": "#58cc02",
-    "colorDark": "#4caf00"
+    "color": "#1E9BE8",
+    "colorDark": "#1580C2"
   },
   {
     "materia": "cat",
     "name": "Llengua catalana",
     "icon": "📚",
-    "color": "#1cb0f6",
-    "colorDark": "#0a91d1"
+    "color": "#7C5CFC",
+    "colorDark": "#6044D6"
   },
   {
     "materia": "cas",
     "name": "Llengua castellana",
     "icon": "🇪🇸",
-    "color": "#f94144",
-    "colorDark": "#d92d30"
+    "color": "#E15252",
+    "colorDark": "#BC3A3A"
   },
   {
     "materia": "eng",
     "name": "Anglès",
     "icon": "🇬🇧",
-    "color": "#4361ee",
-    "colorDark": "#2f43c9"
+    "color": "#FFC400",
+    "colorDark": "#D9A600"
   },
   {
     "materia": "soc",
     "name": "Ciències socials",
     "icon": "🗺️",
-    "color": "#ff9600",
-    "colorDark": "#e08600"
+    "color": "#E8650F",
+    "colorDark": "#C2500A"
   },
   {
     "materia": "nat",
     "name": "Ciències naturals",
     "icon": "🌱",
-    "color": "#ce82ff",
-    "colorDark": "#a855f7"
+    "color": "#2E9E63",
+    "colorDark": "#23794A"
   }
 ];
 

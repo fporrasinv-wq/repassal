@@ -984,7 +984,7 @@ function renderProfileSelect() {
 
   wrap.appendChild(
     el("div", { class: "topbar" }, [
-      el("div", { class: "brand" }, "🤖 Repassa'l!"),
+      el("div", { class: "brand" }, "Skoleo"),
       el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
     ])
   );
@@ -1161,7 +1161,7 @@ function renderTopStats() {
   return el("div", { class: "stats-row" }, [
     state.parentMode ? el("div", { class: "stat-pill parent-mode-badge", title: "Mode pares actiu: totes les lliçons desbloquejades" }, "👪 Mode pares") : null,
     el("div", { class: "stat-pill" }, `🔥 ${state.streak}`),
-    el("div", { class: "stat-pill" }, `⭐ ${state.xp}`),
+    el("div", { class: "stat-pill", title: "skoleos" }, [el("span", { class: "skoleo-coin" }, "S"), ` ${state.xp}`]),
     el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
   ]);
 }
@@ -1170,7 +1170,7 @@ function renderHome() {
   const wrap = el("div", {});
   wrap.appendChild(
     el("div", { class: "topbar" }, [
-      el("div", { class: "brand" }, "🤖 Repassa'l!"),
+      el("div", { class: "brand" }, "Skoleo"),
       renderTopStats()
     ])
   );
@@ -1512,7 +1512,7 @@ function renderResults() {
   }
   if (isRepas) {
     wrap.appendChild(
-      el("div", { class: "feedback-sub" }, "Un repàs no canvia les estrelles ni el progrés de cap lliçó, però sí suma XP i manté la ratxa.")
+      el("div", { class: "feedback-sub" }, "Un repàs no canvia les estrelles ni el progrés de cap lliçó, però sí suma skoleos i manté la ratxa.")
     );
   } else {
     wrap.appendChild(el("div", { class: "stars-row" }, "⭐".repeat(stars) + "☆".repeat(3 - stars)));
@@ -1520,7 +1520,7 @@ function renderResults() {
 
   wrap.appendChild(
     el("div", { class: "results-stats" }, [
-      el("div", { class: "results-stat" }, [el("div", { class: "val" }, `+${session.xpEarned}`), el("div", { class: "lbl" }, "XP")]),
+      el("div", { class: "results-stat" }, [el("div", { class: "val" }, `+${session.xpEarned}`), el("div", { class: "lbl" }, "skoleos")]),
       el("div", { class: "results-stat" }, [el("div", { class: "val" }, `${accuracyPct}%`), el("div", { class: "lbl" }, "Encert")]),
       el("div", { class: "results-stat" }, [el("div", { class: "val" }, `${session.hearts}`), el("div", { class: "lbl" }, "Vides")])
     ])
