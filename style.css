@@ -4,8 +4,15 @@
   --ink: #3c3c3c;
   --ink-light: #777;
   --border: #e5e5e5;
-  --green: #58cc02;
-  --green-dark: #4caf00;
+  --brand: #2A3BDB;
+  --brand-dark: #1F2DB0;
+  --brand-soft: #E8EAFF;
+  --night: #0E1442;
+  --gold: #FFD23F;
+  --ok: #2E9E63;
+  --ok-dark: #23794A;
+  --green: var(--brand);
+  --green-dark: var(--brand-dark);
   --blue: #1cb0f6;
   --red: #ff4b4b;
   --yellow: #ffc800;
@@ -204,7 +211,7 @@ button {
   gap: 6px;
   box-shadow: var(--shadow);
 }
-.profile-card.current { border-color: var(--green); background: #f2fff0; }
+.profile-card.current { border-color: var(--green); background: var(--brand-soft); }
 
 .profile-card-main {
   flex: 1;
@@ -286,8 +293,8 @@ button {
 .profile-badge {
   font-size: 0.72rem;
   font-weight: 800;
-  color: var(--green-dark);
-  background: #d7ffb8;
+  color: var(--brand-dark);
+  background: var(--brand-soft);
   border-radius: 999px;
   padding: 3px 9px;
 }
@@ -450,7 +457,7 @@ button {
 
 .option-btn:active { transform: translateY(1px); }
 .option-btn.selected { border-color: var(--blue); background: #ddf4ff; }
-.option-btn.correct { border-color: var(--green); background: #d7ffb8; color: var(--green-dark); }
+.option-btn.correct { border-color: var(--ok); background: #d7ffb8; color: var(--ok-dark); }
 .option-btn.incorrect { border-color: var(--red); background: #ffdfe0; color: #c40000; }
 .option-btn.hint-disabled { opacity: 0.35; text-decoration: line-through; }
 .option-btn:disabled { cursor: default; }
@@ -484,7 +491,7 @@ button {
   color: var(--ink);
 }
 .fill-input:focus { outline: none; border-color: var(--blue); }
-.fill-input.correct { border-color: var(--green); background: #d7ffb8; }
+.fill-input.correct { border-color: var(--ok); background: #d7ffb8; }
 .fill-input.incorrect { border-color: var(--red); background: #ffdfe0; }
 
 .hint-line { margin-top: 10px; font-size: 0.9rem; font-weight: 700; color: var(--orange); text-align: center; }
@@ -500,7 +507,7 @@ button {
   gap: 8px;
   margin-bottom: 18px;
 }
-.order-answer.correct { border-style: solid; border-color: var(--green); background: #d7ffb8; }
+.order-answer.correct { border-style: solid; border-color: var(--ok); background: #d7ffb8; }
 .order-answer.incorrect { border-style: solid; border-color: var(--red); background: #ffdfe0; }
 
 .order-placeholder { color: var(--ink-light); font-size: 0.95rem; padding: 8px 4px; }
@@ -537,7 +544,7 @@ button {
   font-family: inherit;
 }
 .match-item.selected { border-color: var(--blue); background: #ddf4ff; }
-.match-item.matched { border-color: var(--green); background: #d7ffb8; color: var(--green-dark); }
+.match-item.matched { border-color: var(--ok); background: #d7ffb8; color: var(--ok-dark); }
 .match-item.wrong-flash { border-color: var(--red); background: #ffdfe0; animation: shake .4s ease; }
 
 /* ---------- Bottom action bar ---------- */
@@ -555,7 +562,7 @@ button {
 
 .feedback-text { flex: 1; }
 .feedback-title { font-weight: 800; font-size: 1.05rem; }
-.feedback-title.ok { color: var(--green-dark); }
+.feedback-title.ok { color: var(--ok-dark); }
 .feedback-title.bad { color: #c40000; }
 .feedback-sub { font-size: 0.85rem; color: var(--ink-light); }
 .feedback-explain { font-size: 0.85rem; color: var(--ink-light); margin-top: 4px; font-style: italic; }
@@ -600,7 +607,7 @@ button {
 .mistake-item { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
 .mistake-item:last-child { border-bottom: none; }
 .mistake-item .mq { font-weight: 700; margin-bottom: 4px; }
-.mistake-item .ma { color: var(--green-dark); font-weight: 700; }
+.mistake-item .ma { color: var(--ok-dark); font-weight: 700; }
 
 .actions-col { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
 
@@ -709,4 +716,20 @@ body.visual-gran .mistake-item { padding: 12px 0; border-bottom-width: 2px; font
   body.visual-gran .lesson-node { width: 78px; height: 78px; font-size: 1.9rem; }
   body.visual-gran .q-text { font-size: 1.25rem; }
   body.visual-gran .match-item { font-size: 0.9rem; padding: 12px 6px; }
+}
+
+/* Moneda de skoleos: cercle daurat amb la S (vora i lletra en blau nit) */
+.skoleo-coin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--night);
+  color: var(--night);
+  font-weight: 800;
+  font-size: 0.8em;
+  line-height: 1;
 }
