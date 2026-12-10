@@ -8341,6 +8341,246 @@ const QUESTIONS = [
     ]
   },
   {
+    "id": "5è_mat-5-6_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Operacions i càlcul",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "Posa les comes una sota l'altra i suma: 12,50 + 3,75 = 16,25.",
+    "pregunta": "12,5 + 3,75 = ?",
+    "resposta_correcta": "16,25",
+    "respostes_acceptades": [
+      "16,25",
+      "16.25"
+    ]
+  },
+  {
+    "id": "5è_mat-5-6_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Operacions i càlcul",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "4,6 × 3 = 13,8. Multiplica 46 × 3 = 138 i després posa la coma deixant una xifra decimal.",
+    "pregunta": "4,6 × 3 = ?",
+    "resposta_correcta": "13,8",
+    "respostes_acceptades": [
+      "13,8",
+      "13.8",
+      "13,80",
+      "13.80"
+    ]
+  },
+  {
+    "id": "5è_mat-5-6_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Operacions i càlcul",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Primer es fa la multiplicació i després la resta: 3 × 4 = 12, i 20 − 12 = 8.",
+    "pregunta": "Quin és el resultat de 20 − 3 × 4?",
+    "opcions": [
+      "8",
+      "68",
+      "17",
+      "12"
+    ],
+    "resposta_correcta": "8"
+  },
+  {
+    "id": "5è_mat-5-6_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Operacions i càlcul",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Primer es fa el que hi ha dins del parèntesi: 5 + 3 = 8, i després 8 × 2 = 16.",
+    "pregunta": "Quin és el resultat de (5 + 3) × 2?",
+    "opcions": [
+      "16",
+      "11",
+      "13",
+      "10"
+    ],
+    "resposta_correcta": "16"
+  },
+  {
+    "id": "5è_mat-5-6_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Operacions i càlcul",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "",
+    "pregunta": "Relaciona cada potència amb el seu valor.",
+    "parelles": [
+      {
+        "a": "5²",
+        "b": "25"
+      },
+      {
+        "a": "2³",
+        "b": "8"
+      },
+      {
+        "a": "10²",
+        "b": "100"
+      },
+      {
+        "a": "3³",
+        "b": "27"
+      }
+    ]
+  },
+  {
+    "id": "5è_mat-5-6_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Operacions i càlcul",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Elevar al quadrat és multiplicar dos factors iguals al nombre: 6² = 6 × 6 = 36. No és 6 × 2 = 12.",
+    "pregunta": "6² (sis al quadrat) és igual a 36.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_mat-5-7_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Resolució de problemes",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "Primer sumes el que costa tot: 18 + 25 = 43 €. Després restes: 50 − 43 = 7 €.",
+    "pregunta": "Una samarreta costa 18 € i uns pantalons, 25 €. Si pagues amb un bitllet de 50 €, quants euros et tornen?",
+    "resposta_correcta": "7",
+    "respostes_acceptades": [
+      "7",
+      "7 €",
+      "7 euros",
+      "7,00",
+      "7,00 €",
+      "set",
+      "set euros"
+    ]
+  },
+  {
+    "id": "5è_mat-5-7_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Resolució de problemes",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Si 3 quaderns costen 6 €, 1 quadern costa 6 ÷ 3 = 2 €. Per tant, 5 quaderns costen 5 × 2 = 10 €.",
+    "pregunta": "Si 3 quaderns costen 6 €, quant costen 5 quaderns?",
+    "opcions": [
+      "10 €",
+      "8 €",
+      "11 €",
+      "30 €"
+    ],
+    "resposta_correcta": "10 €"
+  },
+  {
+    "id": "5è_mat-5-7_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Resolució de problemes",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Cada centímetre del plànol són 100 m a la realitat: 4 × 100 = 400 m.",
+    "pregunta": "En un plànol, 1 cm representa 100 m a la realitat. Dues cases estan a 4 cm de distància en el plànol. A quina distància estan a la realitat?",
+    "opcions": [
+      "400 m",
+      "104 m",
+      "40 m",
+      "4 m"
+    ],
+    "resposta_correcta": "400 m"
+  },
+  {
+    "id": "5è_mat-5-7_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Resolució de problemes",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "Primer restes els que baixen: 45 − 12 = 33. Després sumes els que pugen: 33 + 8 = 41.",
+    "pregunta": "Un autobús porta 45 passatgers. A la primera parada en baixen 12 i en pugen 8. Quants passatgers porta ara?",
+    "resposta_correcta": "41",
+    "respostes_acceptades": [
+      "41",
+      "41 passatgers",
+      "quaranta-un",
+      "quaranta-un passatgers"
+    ]
+  },
+  {
+    "id": "5è_mat-5-7_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Resolució de problemes",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El pastís té 8 trossos i en mengem 3: en queden 8 − 3 = 5. Per tant, queden 5 de 8 trossos, és a dir, 5/8.",
+    "pregunta": "Un pastís es talla en 8 trossos iguals. Si en mengem 3, quina fracció del pastís queda?",
+    "opcions": [
+      "5/8",
+      "3/8",
+      "3/5",
+      "5/3"
+    ],
+    "resposta_correcta": "5/8"
+  },
+  {
+    "id": "5è_mat-5-7_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Resolució de problemes",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "3 × 2,50 = 7,50 €, que és més de 7 €. Per això l'afirmació és falsa.",
+    "pregunta": "Si 1 kg de pomes costa 2,50 €, 3 kg de pomes costen menys de 7 €.",
+    "resposta_correcta": false
+  },
+  {
     "id": "6è_mat-6-1_q1",
     "curs": "6è",
     "cicle": "superior",
