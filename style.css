@@ -735,10 +735,12 @@ body.visual-gran .mistake-item { padding: 12px 0; border-bottom-width: 2px; font
 }
 
 /* Fulles de llorer (vides) */
-.laurel { fill: var(--night); }
-.laurel .vein { stroke: #fff; stroke-width: 1.4; fill: none; stroke-linecap: round; }
-.laurel.lost { fill: #d6d9e6; }
-.laurel.lost .vein { stroke: #f4f5fa; }
+.laurel .blade { fill: #3FA34D; stroke: #25712F; stroke-width: 1; stroke-linejoin: round; }
+.laurel .vein { stroke: #BFE8B8; stroke-width: 1; fill: none; stroke-linecap: round; }
+.laurel .stem { stroke: #25712F; stroke-width: 1.6; fill: none; stroke-linecap: round; }
+.laurel.lost .blade { fill: #E1E4EC; stroke: #C3C8D6; }
+.laurel.lost .vein { stroke: #F4F5FA; }
+.laurel.lost .stem { stroke: #C3C8D6; }
 
 /* Explicació del Professor Skhole abans de la lliçó */
 .intro-area { padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
