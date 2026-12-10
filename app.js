@@ -98,6 +98,15 @@ function speak(text) {
 
 /* ---------------- Perfils ---------------- */
 
+/* Enllaç al formulari de suggeriments (Google Forms). Buit = el botó mostra «Aviat». */
+const FEEDBACK_URL = "";
+
+function feedbackButton() {
+  return FEEDBACK_URL
+    ? el("a", { class: "btn btn-outline btn-full feedback-btn", href: FEEDBACK_URL, target: "_blank", rel: "noopener" }, "💬 Suggeriments i errors")
+    : el("button", { class: "btn btn-outline btn-full feedback-btn", disabled: "true" }, "💬 Suggeriments (aviat)");
+}
+
 const PROFILES_KEY = "repassal_profiles_v1";
 const CURRENT_PROFILE_KEY = "repassal_current_profile_v1";
 
@@ -1204,16 +1213,35 @@ function renderProfileSelect() {
     el("button", { class: "btn btn-primary btn-full", onclick: submitNewProfile }, "Comença a jugar")
   ]);
   wrap.appendChild(form);
+  wrap.appendChild(el("div", { class: "feedback-box" }, feedbackButton()));
 
   return wrap;
 }
 
 /* ---------------- Pantalla: inici ---------------- */
 
+/* Ratxa: una columna grega que guanya un bloc cada dia (7 dies = columna completa amb capitell). */
+function streakColumn(days) {
+  const n = Math.max(0, Math.min(7, days | 0));
+  const sand = "#E8D2A0", night = "#0E1442", empty = "#F3F1EA";
+  let svg = `<svg class="streak-col" viewBox="0 0 24 34" width="20" height="28" aria-hidden="true">`;
+  // base
+  svg += `<rect x="3" y="30" width="18" height="3" rx="1" fill="${n > 0 ? sand : empty}" stroke="${night}" stroke-width="1.2"/>`;
+  // 5 blocs de fust (dies 2-6)
+  for (let i = 0; i < 5; i++) {
+    const y = 25 - i * 4.4;
+    svg += `<rect x="6" y="${y}" width="12" height="4.4" fill="${n >= i + 2 ? sand : empty}" stroke="${night}" stroke-width="1"/>`;
+  }
+  // capitell (dia 7)
+  svg += `<rect x="3" y="1" width="18" height="3.5" rx="1" fill="${n >= 7 ? sand : empty}" stroke="${night}" stroke-width="1.2"/>`;
+  svg += `</svg>`;
+  return svg;
+}
+
 function renderTopStats() {
   return el("div", { class: "stats-row" }, [
     state.parentMode ? el("div", { class: "stat-pill parent-mode-badge", title: "Mode pares actiu: totes les lliçons desbloquejades" }, "👪 Mode pares") : null,
-    el("div", { class: "stat-pill" }, `🔥 ${state.streak}`),
+    el("div", { class: "stat-pill", title: "Ratxa de dies", html: `${streakColumn(state.streak)}<span>${state.streak}</span>` }),
     el("div", { class: "stat-pill", title: "skoleos" }, [el("span", { class: "skoleo-coin" }, "S"), ` ${state.xp}`]),
     el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
   ]);
@@ -1283,6 +1311,7 @@ function renderHome() {
   });
   wrap.appendChild(grid);
 
+  wrap.appendChild(el("div", { class: "feedback-box" }, feedbackButton()));
   wrap.appendChild(
     el("div", { class: "footer-note" }, [
       document.createTextNode("Contingut basat en el currículum d'Educació Primària de la Generalitat de Catalunya."),
