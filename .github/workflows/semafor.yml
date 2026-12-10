@@ -1,0 +1,49 @@
+# Semàfor: comprovacions automàtiques a cada PR cap a main.
+# Verd = el contingut passa el validador i l'app arrenca.
+# Vermell = no fusionis: obre el detall per veure què falla.
+name: Semàfor
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprovar:
+    name: Contingut i arrencada de l'app
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Sintaxi dels fitxers JavaScript
+        run: |
+          for f in app.js data/*.js tools/*.js tools/lib/*.js; do
+            node --check "$f"
+          done
+
+      - name: Validador del contingut (0 errors)
+        run: node tools/validar.js
+
+      - name: L'app arrenca en un navegador
+        run: |
+          DOM=$(timeout 60 google-chrome --headless=new --no-sandbox --disable-gpu \
+            --virtual-time-budget=5000 --dump-dom "file://$PWD/index.html" 2>/dev/null)
+          if echo "$DOM" | grep -q '<div id="app"></div>'; then
+            echo "ERROR: la pantalla inicial és buida (l'app no s'ha pintat)."
+            exit 1
+          fi
+          if ! echo "$DOM" | grep -q 'id="app"'; then
+            echo "ERROR: no s'ha trobat l'element #app."
+            exit 1
+          fi
+          echo "OK: l'app ha pintat la pantalla inicial."
