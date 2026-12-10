@@ -10193,6 +10193,10 @@ const QUESTIONS = [
       "Texto narrativo",
       "texto narrativo",
       "El texto narrativo",
+      "Es narrativo",
+      "es narrativo",
+      "Es un texto narrativo",
+      "es un texto narrativo",
       "Narración",
       "narración",
       "Narracion",
@@ -10200,7 +10204,9 @@ const QUESTIONS = [
       "La narración",
       "La narracion",
       "Una narración",
-      "Es una narración"
+      "Una narracion",
+      "Es una narración",
+      "Es una narracion"
     ]
   },
   {
@@ -10222,13 +10228,20 @@ const QUESTIONS = [
       "Texto descriptivo",
       "texto descriptivo",
       "El texto descriptivo",
+      "Es descriptivo",
+      "es descriptivo",
+      "Es un texto descriptivo",
+      "es un texto descriptivo",
       "Descripción",
       "descripción",
       "Descripcion",
       "descripcion",
       "La descripción",
       "La descripcion",
-      "Una descripción"
+      "Una descripción",
+      "Una descripcion",
+      "Es una descripción",
+      "Es una descripcion"
     ]
   },
   {
@@ -10241,9 +10254,9 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "Las recetas y los manuales de instrucciones son textos instructivos: explican paso a paso cómo hacer algo.",
-    "pregunta": "En un texto instructivo, como una receta, los pasos se explican en el orden en que hay que seguirlos.",
-    "resposta_correcta": true
+    "explicacio": "El texto expositivo informa sobre un tema. Contar una historia con personajes es propio del texto narrativo.",
+    "pregunta": "Un texto expositivo sirve para contar una historia con personajes.",
+    "resposta_correcta": false
   },
   {
     "id": "5è_cas-5-1_q4",
@@ -10275,13 +10288,13 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "«Primero», «después» y «por último» son palabras que ordenan los pasos de un texto instructivo.",
-    "pregunta": "¿Qué palabra suele usarse para ordenar los pasos en un texto instructivo?",
+    "explicacio": "«Primero», «después» y «por último» ordenan los pasos de un texto instructivo. «Había una vez» abre un cuento; «además» y «por ejemplo» no marcan orden.",
+    "pregunta": "¿Qué palabra o expresión suele usarse para ordenar los pasos en un texto instructivo?",
     "opcions": [
       "Primero",
-      "Érase una vez",
-      "Muy señor mío",
-      "En mi opinión"
+      "Había una vez",
+      "Además",
+      "Por ejemplo"
     ],
     "resposta_correcta": "Primero"
   },
@@ -10326,15 +10339,15 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Cómo se llaman las líneas de un poema?",
+    "explicacio": "El narrador es quien cuenta la historia en un cuento o en una novela. No es lo mismo que el autor.",
+    "pregunta": "¿Cómo se llama quien cuenta la historia en un cuento o en una novela?",
     "opcions": [
-      "Versos",
-      "Párrafos",
-      "Actos",
-      "Capítulos"
+      "El narrador",
+      "El poeta",
+      "El actor",
+      "El editor"
     ],
-    "resposta_correcta": "Versos"
+    "resposta_correcta": "El narrador"
   },
   {
     "id": "5è_cas-5-2_q2",
@@ -10346,7 +10359,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Las acotaciones son las notas del autor del teatro: indican gestos, movimientos o decorado y no las dice el actor en voz alta.",
     "pregunta": "En una obra de teatro, ¿cómo se llaman las notas que indican lo que hacen los personajes y cómo se mueven, sin que se digan en voz alta?",
     "opcions": [
       "Las acotaciones",
@@ -10366,7 +10379,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "Los actos y las escenas son partes de una obra de teatro. Un poema se organiza en versos y estrofas.",
+    "explicacio": "Los actos y las escenas son las partes en que se divide una obra de teatro, no un poema.",
     "pregunta": "Un poema se organiza en actos y escenas.",
     "resposta_correcta": false
   },
@@ -10385,7 +10398,7 @@ const QUESTIONS = [
     "parelles": [
       {
         "a": "Género narrativo",
-        "b": "Una novela de aventuras"
+        "b": "Una fábula con animales que hablan"
       },
       {
         "a": "Género lírico",
@@ -10420,11 +10433,11 @@ const QUESTIONS = [
       },
       {
         "a": "Rima",
-        "b": "Coincidencia de sonidos al final de los versos"
+        "b": "Coincidencia de sonidos al final de los versos, desde la última vocal acentuada"
       },
       {
         "a": "Poema",
-        "b": "Texto escrito en verso"
+        "b": "Obra literaria, normalmente en verso, que expresa sentimientos o ideas"
       }
     ]
   },
@@ -10459,7 +10472,7 @@ const QUESTIONS = [
     "tipus": "emparellar",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "Relaciona cada palabra con el tipo de palabra que es según dónde lleva el acento.",
+    "pregunta": "Relaciona cada palabra con el tipo de palabra que es según dónde lleva el golpe de voz.",
     "parelles": [
       {
         "a": "Camión",
@@ -10485,15 +10498,15 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "En castellano las preguntas llevan el signo de apertura (¿) y el de cierre (?).",
-    "pregunta": "¿Qué frase está escrita correctamente?",
+    "explicacio": "«Lápiz» es llana y no acaba en vocal, -n ni -s, por eso lleva tilde. «Mesa» es llana y acaba en vocal; «reloj» y «pared» son agudas y no acaban en vocal, -n ni -s.",
+    "pregunta": "¿Cuál de estas palabras lleva tilde?",
     "opcions": [
-      "¿Dónde vives?",
-      "Dónde vives?",
-      "¿Dónde vives",
-      "Dónde vives¿"
+      "lápiz",
+      "mesa",
+      "reloj",
+      "pared"
     ],
-    "resposta_correcta": "¿Dónde vives?"
+    "resposta_correcta": "lápiz"
   },
   {
     "id": "5è_cas-5-3_q3",
@@ -10519,7 +10532,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "«A ver» (preposición + verbo) se usa para mirar, comprobar o preguntar. «Haber» es un verbo auxiliar o impersonal: «ha habido», «va a haber».",
+    "explicacio": "«A ver» (a + ver) se usa para mirar, comprobar o expresar curiosidad o reto («¡A ver quién llega primero!»). «Haber» es un verbo: «ha habido», «va a haber».",
     "pregunta": "Elige la opción correcta: «¡___ quién llega primero a la meta!»",
     "opcions": [
       "A ver",
@@ -10539,15 +10552,15 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Almohada se escribe con h intermedia.",
-    "pregunta": "¿Cuál de estas palabras está bien escrita?",
+    "explicacio": "«Pequeño» es el adjetivo: dice cómo es el perro. «Perro» es el nombre, «ladra» es el verbo y «El» es el artículo.",
+    "pregunta": "En la frase «El perro pequeño ladra», ¿qué palabra es un adjetivo?",
     "opcions": [
-      "Almohada",
-      "Almoada",
-      "Almuhada",
-      "Halmohada"
+      "pequeño",
+      "perro",
+      "ladra",
+      "El"
     ],
-    "resposta_correcta": "Almohada"
+    "resposta_correcta": "pequeño"
   },
   {
     "id": "5è_cas-5-3_q6",
@@ -10560,7 +10573,7 @@ const QUESTIONS = [
     "tipus": "ordenar",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "Ordena las palabras para formar una frase bien construida.",
+    "pregunta": "Ordena las palabras para formar una frase, empezando por el sujeto.",
     "elements_ordre_correcte": [
       "Los",
       "pájaros",
@@ -10637,8 +10650,8 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Por qué riega Pablo antes de que caliente el sol?",
+    "explicacio": "El texto lo dice: así el agua no se evapora tan deprisa.",
+    "pregunta": "Según el texto, ¿por qué es mejor regar a esa hora?",
     "opcions": [
       "Para que el agua no se evapore tan deprisa",
       "Porque su abuelo duerme la siesta",
@@ -10658,15 +10671,15 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Qué ha aparecido esta semana en las tomateras?",
+    "explicacio": "Las tomateras echan flores y el sol ya calienta la tierra: pasa en primavera o a principios de verano.",
+    "pregunta": "¿En qué época del año crees que pasa la historia?",
     "opcions": [
-      "Las primeras flores amarillas",
-      "Los primeros tomates rojos",
-      "Unas hojas secas",
-      "Unos insectos"
+      "En primavera o a principios de verano",
+      "En pleno invierno",
+      "A finales de otoño",
+      "Durante una nevada"
     ],
-    "resposta_correcta": "Las primeras flores amarillas",
+    "resposta_correcta": "En primavera o a principios de verano",
     "text": "Cada mañana, Pablo sale al huerto de su abuelo con una regadera. Riega los tomates y las lechugas antes de que el sol caliente la tierra, porque así el agua no se evapora tan deprisa. Su abuelo le ha enseñado que las plantas necesitan agua, luz y paciencia. Esta semana han aparecido las primeras flores amarillas en las tomateras."
   },
   {
@@ -10679,8 +10692,8 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "El texto dice que el abuelo le ha enseñado que las plantas necesitan agua, luz y paciencia.",
-    "pregunta": "Se puede deducir que el abuelo de Pablo le ha enseñado a cuidar las plantas.",
+    "explicacio": "Si las plantas necesitan «paciencia», hay que esperar a que crezcan: no dan fruto de un día para otro.",
+    "pregunta": "El texto sugiere que cuidar un huerto requiere esperar, porque las plantas no crecen de un día para otro.",
     "resposta_correcta": true,
     "text": "Cada mañana, Pablo sale al huerto de su abuelo con una regadera. Riega los tomates y las lechugas antes de que el sol caliente la tierra, porque así el agua no se evapora tan deprisa. Su abuelo le ha enseñado que las plantas necesitan agua, luz y paciencia. Esta semana han aparecido las primeras flores amarillas en las tomateras."
   },
@@ -10694,13 +10707,13 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "¿Qué frase es más adecuada para pedir ayuda con educación a la directora del colegio?",
+    "explicacio": "Con la directora se usa un registro formal: «podría» y «por favor» son más corteses que «puedes» o las órdenes.",
+    "pregunta": "¿Qué frase es la más formal para pedir ayuda a la directora del colegio?",
     "opcions": [
       "¿Podría ayudarme, por favor?",
-      "¡Ayúdame ya!",
-      "Oye, ven aquí",
-      "Dame eso"
+      "¿Me puedes ayudar?",
+      "Ayúdame, anda",
+      "Oye, necesito ayuda"
     ],
     "resposta_correcta": "¿Podría ayudarme, por favor?"
   },
@@ -10714,8 +10727,8 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "Hablar despacio y con claridad ayuda a que el público te entienda.",
-    "pregunta": "Para hacer una exposición oral conviene hablar muy deprisa para acabar antes.",
+    "explicacio": "Conviene tener un guion y mirar al público. Leer todo sin levantar la vista hace que la gente pierda la atención.",
+    "pregunta": "En una exposición oral es mejor leer el texto entero sin mirar al público.",
     "resposta_correcta": false
   },
   {
@@ -10755,13 +10768,13 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Si no has entendido algo de lo que dice un compañero, ¿qué es mejor hacer?",
+    "explicacio": "Pedir que lo repitan o lo expliquen de otra manera es la forma más clara de entender de verdad.",
+    "pregunta": "Un compañero explica algo y no lo has entendido. ¿Qué es lo mejor?",
     "opcions": [
       "Pedirle que lo repita o lo explique de otra manera",
-      "Interrumpirle gritando",
-      "Fingir que lo has entendido",
-      "Cambiar de tema"
+      "Asentir con la cabeza para no quedar mal",
+      "Decir que sí para no interrumpir",
+      "Corregirle sin haberlo entendido"
     ],
     "resposta_correcta": "Pedirle que lo repita o lo explique de otra manera"
   },
@@ -10775,13 +10788,13 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Respetar los turnos de palabra es hablar cuando te toca y escuchar sin interrumpir, aunque tengas una buena idea.",
     "pregunta": "En un debate, ¿qué significa respetar los turnos de palabra?",
     "opcions": [
       "Hablar solo cuando te toca, sin interrumpir",
-      "Hablar siempre el primero",
-      "Hablar a la vez que los demás",
-      "No hablar nunca"
+      "Hablar cuando tienes una buena idea, aunque otro esté hablando",
+      "Hablar a la vez que los demás, en voz baja",
+      "No hablar si no estás de acuerdo"
     ],
     "resposta_correcta": "Hablar solo cuando te toca, sin interrumpir"
   },
@@ -10795,9 +10808,9 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "Levantar la mano es un gesto: forma parte de la comunicación no verbal, no de la escrita.",
-    "pregunta": "Levantar la mano para pedir la palabra es un tipo de comunicación escrita.",
-    "resposta_correcta": false
+    "explicacio": "Un gesto, como fruncir el ceño, es comunicación no verbal: comunica algo sin palabras.",
+    "pregunta": "Un gesto, como fruncir el ceño, puede comunicar algo aunque no se diga ninguna palabra.",
+    "resposta_correcta": true
   },
   {
     "id": "6è_cas-6-1_q1",
