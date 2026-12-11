@@ -103,8 +103,8 @@ function speak(text) {
 
 /* ---------------- Perfils ---------------- */
 
-/* Enllaç al formulari de suggeriments (Google Forms). Buit = el botó mostra «Aviat». */
-const FEEDBACK_URL = "";
+/* Enllaç al formulari de suggeriments (Google Forms). Buit = el botó surt desactivat amb «(aviat)». */
+const FEEDBACK_URL = "https://forms.gle/phFi1P81wyuumGdn8";
 
 function feedbackButton() {
   return FEEDBACK_URL
