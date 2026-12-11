@@ -153,8 +153,6 @@ button {
 .mascot-box .emoji { font-size: 2rem; flex-shrink: 0; }
 .mascot-box .mascot-img { width: 56px; height: 56px; object-fit: contain; flex-shrink: 0; }
 .mascot-box .mascot-text { flex: 1; }
-.mascot-box .speak-btn { background: none; border: none; font-size: 1.2rem; flex-shrink: 0; padding: 2px; opacity: .7; }
-.mascot-box .speak-btn:active { opacity: 1; }
 
 /* ---------- Nivells / Repàs ---------- */
 .level-up-box {
@@ -675,7 +673,6 @@ body.visual-gran .subject-card .name { font-size: 1.1rem; }
 body.visual-gran .subject-card .sub { font-size: 0.85rem; }
 body.visual-gran .mascot-box { padding: 14px 16px; border-width: 3px; font-size: 1rem; }
 body.visual-gran .mascot-box .emoji { font-size: 2.4rem; }
-body.visual-gran .mascot-box .speak-btn { font-size: 1.3rem; }
 body.visual-gran .path-header, body.visual-gran .lesson-header { padding: 16px 16px; }
 body.visual-gran .back-btn { width: 46px; height: 46px; font-size: 1.2rem; border-width: 3px; }
 body.visual-gran .path-title { font-size: 1.3rem; }

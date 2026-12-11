@@ -158,3 +158,6 @@
   - Provat: `node --check app.js`; `validar.js` 0 errors, 90 avisos; `provar-resposta.js` OK; captura en mida mòbil del botó actiu amb l'enllaç correcte.
   - Provat també: el formulari existeix i és el bo (títol «Skoleo - Avisa'ns», 3 preguntes, no demana iniciar sessió), llegit amb el lector web.
   - NO provat: tocar el botó des d'un mòbil real.
+- Sesión 34, Bloc skhole-sense-veu: a la pantalla principal, el quadre del Professor Skhole ja no té el botó 🔊 ni emojis al final de les frases (Tico: la veu del navegador sonava robòtica a l'iPhone i les icones no lligaven amb l'estil de l'app). S'eliminen les funcions de veu (`hasSpeech`, `speak`) que ja no feia servir res i els tres estils `.speak-btn` de `style.css`. La veu de l'anglès oral, quan es faci, anirà amb àudios gravats.
+  - Provat: `node --check app.js`; `validar.js` 0 errors, 90 avisos; `provar-resposta.js` OK; captura en mida mòbil de la pantalla principal (cap botó `.speak-btn`, frase sense emoji) i entrada a una matèria sense errors a la consola.
+  - NO provat: mòbil real.
