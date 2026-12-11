@@ -13,12 +13,12 @@ function skholeImg(cls, full) {
 }
 
 const MASCOT_MESSAGES = [
-  "Hola! Sóc el Professor Skhole! 🏛️",
-  "Vinga, juguem junts! 🎮",
-  "Tu pots fer-ho molt bé! 💪",
-  "Cada exercici suma skoleos! 🪙",
-  "Anem a aprendre jugant! 📚",
-  "M'agrada molt jugar amb tu! 🙌"
+  "Hola! Sóc el Professor Skhole!",
+  "Vinga, juguem junts!",
+  "Tu pots fer-ho molt bé!",
+  "Cada exercici suma skoleos!",
+  "Anem a aprendre jugant!",
+  "M'agrada molt jugar amb tu!"
 ];
 
 /* ---------------- Sound engine (Web Audio, sense fitxers externs) ---------------- */
@@ -81,24 +81,6 @@ function playHint() { tone(700, 0, 0.1, "sine", 0.08); tone(950, 0.08, 0.12, "si
 function playComplete(perfect) {
   const notes = perfect ? [523, 659, 784, 1047, 1319] : [523, 659, 784];
   notes.forEach((f, i) => tone(f, i * 0.11, 0.2, "triangle", 0.13));
-}
-
-/* ---------------- Speech (mascota) ---------------- */
-
-function hasSpeech() {
-  return typeof window !== "undefined" && "speechSynthesis" in window;
-}
-
-function speak(text) {
-  if (!hasSpeech()) return;
-  try {
-    window.speechSynthesis.cancel();
-    const clean = text.replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, "").trim();
-    const u = new SpeechSynthesisUtterance(clean);
-    u.lang = "ca-ES";
-    u.rate = 0.95;
-    window.speechSynthesis.speak(u);
-  } catch (e) {}
 }
 
 /* ---------------- Perfils ---------------- */
@@ -1276,10 +1258,7 @@ function renderHome() {
   wrap.appendChild(
     el("div", { class: "mascot-box" }, [
       skholeImg("mascot-img"),
-      el("div", { class: "mascot-text" }, MASCOT_MESSAGES[mascotMsgIndex]),
-      hasSpeech()
-        ? el("button", { class: "speak-btn", title: "Escolta el Professor Skhole", onclick: () => speak(MASCOT_MESSAGES[mascotMsgIndex]) }, "🔊")
-        : null
+      el("div", { class: "mascot-text" }, MASCOT_MESSAGES[mascotMsgIndex])
     ])
   );
 
