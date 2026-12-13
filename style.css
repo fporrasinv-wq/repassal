@@ -137,6 +137,20 @@ button {
 
 .subject-card .sub { font-size: 0.8rem; color: var(--ink-light); font-weight: 600; }
 
+/* ---------- Properament ---------- */
+.properament { margin-top: 4px; }
+.properament-title { padding: 6px 20px 0; font-weight: 800; font-size: 1.05rem; color: var(--ink-light); }
+.properament-grid { padding-top: 10px; }
+.properament-card { background: #EEF0F4; box-shadow: none; border-bottom: 5px solid #D5D9E2; }
+.properament-card .name { color: #6B7184; }
+.properament-icon { filter: grayscale(1); opacity: 0.55; animation: none; font-size: 1.8rem; }
+.properament-overlay { position: fixed; inset: 0; background: rgba(14, 20, 66, 0.45); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+.properament-modal { background: var(--card); border-radius: 20px; padding: 24px 20px 18px; max-width: 380px; width: 100%; text-align: center; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+.properament-modal-icon { font-size: 3rem; }
+.properament-modal h2 { margin: 0; color: var(--night); }
+.properament-modal p { margin: 0 0 6px; line-height: 1.45; color: var(--ink); }
+.properament-fet { padding: 12px; border-radius: 14px; background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+
 /* ---------- Mascot ---------- */
 .mascot-box {
   margin: 10px 20px 0;

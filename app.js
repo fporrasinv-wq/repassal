@@ -1200,12 +1200,8 @@ function renderProfileSelect() {
             el(
               "div",
               { class: "curs-options" },
-              CURSOS.map((c) =>
-                el(
-                  "button",
-                  { class: `curs-btn ${p.curs === c.id ? "selected" : ""}`, onclick: () => changeProfileCurs(p.id, c.id) },
-                  [el("div", { class: "curs-btn-label" }, c.label), el("div", { class: "curs-btn-sub" }, c.edat)]
-                )
+              cursosAmbProperament().map(({ c, actiu }) =>
+                cursButton(c, actiu, p.curs === c.id, () => changeProfileCurs(p.id, c.id))
               )
             ),
             el("div", { class: "curs-edit-label nivell-edit-label" }, "Quin nivell de dificultat?"),
@@ -1247,19 +1243,12 @@ function renderProfileSelect() {
     el(
       "div",
       { class: "curs-options" },
-      CURSOS.map((c) =>
-        el(
-          "button",
-          {
-            class: `curs-btn ${newProfileDraft.curs === c.id ? "selected" : ""}`,
-            onclick: () => {
-              newProfileDraft.curs = c.id;
-              if (!isNivellAvailable(c.id, newProfileDraft.nivell)) newProfileDraft.nivell = "normal";
-              render();
-            }
-          },
-          [el("div", { class: "curs-btn-label" }, c.label), el("div", { class: "curs-btn-sub" }, c.edat)]
-        )
+      cursosAmbProperament().map(({ c, actiu }) =>
+        cursButton(c, actiu, newProfileDraft.curs === c.id, () => {
+          newProfileDraft.curs = c.id;
+          if (!isNivellAvailable(c.id, newProfileDraft.nivell)) newProfileDraft.nivell = "normal";
+          render();
+        })
       )
     ),
     el("div", { class: "curs-edit-label nivell-edit-label" }, "Nivell de dificultat"),
@@ -1313,6 +1302,115 @@ function renderTopStats() {
     el("div", { class: "stat-pill", title: "Ratxa de dies", html: `${streakColumn(state.streak)}<span>${state.streak}</span>` }),
     el("div", { class: "stat-pill", title: "skoleos" }, [el("span", { class: "skoleo-coin" }, "S"), ` ${state.xp}`]),
     el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
+  ]);
+}
+
+/* ---------------- Properament ----------------
+   Funcionalitats que arribaran en properes fases, en gris. En tocar-ne
+   una s'explica què serà i l'infant pot dir «Ho vull!»: queda desat al
+   perfil i, si hi ha prova activa, es mesura (interes_funcio).
+   No s'hi posen dates ni res que no estigui previst per a les fases 1-2. */
+const PROPERAMENT = [
+  {
+    id: "mascotes",
+    icona: "🐱🐉🦊",
+    titol: "Les mascotes",
+    text: "Guarda els teus skoleos! Aviat podràs adoptar un gat, un drac o una guineu, donar-li menjar i veure com creix amb tu."
+  },
+  {
+    id: "propostes",
+    icona: "📚",
+    titol: "Les teves propostes",
+    text: "Aviat podràs repassar el que fas a classe: la teva família hi pujarà les propostes i Skoleo et prepararà exercicis."
+  }
+];
+
+let properamentObert = null;
+
+/* Cursos que encara no tenen contingut: surten al selector en gris amb
+   «Properament» i no es poden triar. Quan tinguin preguntes, s'han
+   d'afegir a CURSOS (data/meta.js) i treure d'aquí. */
+const CURSOS_PROPERAMENT = [
+  { id: "2n", label: "2n de primària", edat: "7-8 anys" },
+  { id: "3r", label: "3r de primària", edat: "8-9 anys" }
+];
+
+function cursosAmbProperament() {
+  const ordre = ["1r", "2n", "3r", "4t", "5è", "6è"];
+  const tots = CURSOS.map((c) => ({ c, actiu: true })).concat(
+    CURSOS_PROPERAMENT.filter((p) => !CURSOS.some((c) => c.id === p.id)).map((c) => ({ c, actiu: false }))
+  );
+  const pos = (id) => (ordre.indexOf(id) === -1 ? 99 : ordre.indexOf(id));
+  return tots.sort((a, b) => pos(a.c.id) - pos(b.c.id));
+}
+
+function cursButton(c, actiu, selected, onPick) {
+  if (!actiu) {
+    return el("button", { class: "curs-btn disabled curs-properament", disabled: "true" }, [
+      el("div", { class: "curs-btn-label" }, c.label),
+      el("div", { class: "curs-btn-sub" }, "🔒 Properament")
+    ]);
+  }
+  return el("button", { class: `curs-btn ${selected ? "selected" : ""}`, onclick: onPick }, [
+    el("div", { class: "curs-btn-label" }, c.label),
+    el("div", { class: "curs-btn-sub" }, c.edat)
+  ]);
+}
+
+function properamentVolKey(id) {
+  return `skoleo_vull__${profile ? profile.id : "cap"}__${id}`;
+}
+
+function obrePropera(id) {
+  playClick();
+  properamentObert = id;
+  render();
+}
+
+function tancaPropera() {
+  properamentObert = null;
+  render();
+}
+
+function volPropera(id) {
+  localStorage.setItem(properamentVolKey(id), "1");
+  mesura("interes_funcio", { dades: { funcio: id } });
+  playCorrect();
+  render();
+}
+
+function renderProperament() {
+  const box = el("div", { class: "properament" }, [
+    el("div", { class: "properament-title" }, "Properament"),
+    el(
+      "div",
+      { class: "subject-grid properament-grid" },
+      PROPERAMENT.map((f) =>
+        el("button", { class: "subject-card properament-card", onclick: () => obrePropera(f.id) }, [
+          el("div", { class: "icon properament-icon" }, f.icona),
+          el("div", { class: "name" }, f.titol),
+          el("div", { class: "sub" }, localStorage.getItem(properamentVolKey(f.id)) === "1" ? "👍 Ho vols!" : "🔒 Aviat")
+        ])
+      )
+    )
+  ]);
+  return box;
+}
+
+function renderProperamentModal() {
+  const f = PROPERAMENT.find((x) => x.id === properamentObert);
+  if (!f) return null;
+  const jaHoVol = localStorage.getItem(properamentVolKey(f.id)) === "1";
+  return el("div", { class: "properament-overlay", onclick: (e) => { if (e.target === e.currentTarget) tancaPropera(); } }, [
+    el("div", { class: "properament-modal" }, [
+      el("div", { class: "properament-modal-icon" }, f.icona),
+      el("h2", {}, f.titol),
+      el("p", {}, f.text),
+      jaHoVol
+        ? el("div", { class: "properament-fet" }, "👍 Apuntat! Quan arribi, ho veuràs aquí.")
+        : el("button", { class: "btn btn-primary btn-full", onclick: () => volPropera(f.id) }, "👍 Ho vull!"),
+      el("button", { class: "btn btn-outline btn-full", onclick: tancaPropera }, "Tanca")
+    ])
   ]);
 }
 
@@ -1380,8 +1478,11 @@ function renderHome() {
     grid.appendChild(card);
   });
   wrap.appendChild(grid);
+  wrap.appendChild(renderProperament());
 
   wrap.appendChild(el("div", { class: "feedback-box" }, feedbackButton()));
+  const modal = renderProperamentModal();
+  if (modal) wrap.appendChild(modal);
   wrap.appendChild(
     el("div", { class: "footer-note" }, [
       document.createTextNode("Contingut basat en el currículum d'Educació Primària de la Generalitat de Catalunya."),
