@@ -279,6 +279,11 @@ function activateProfile(p, opts) {
   subjects = subjectsForCurs(p.curs, profileNivell(p));
   setCurrentProfileId(p.id);
   applyCursVisual(p.curs);
+  try {
+    if (window.SkoleoMesura) window.SkoleoMesura.perfilActiu(p);
+  } catch (e) {
+    /* res */
+  }
   if (!opts || opts.goHomeAfter !== false) {
     mascotMsgIndex = Math.floor(Math.random() * MASCOT_MESSAGES.length);
     nav = { view: "home" };
@@ -540,7 +545,18 @@ function shuffle(arr) {
   return a;
 }
 
+/* Mesura de les proves amb famílies (telemetria.js). Sense enllaç de
+   prova no fa res; i si falla, l'app continua igual. */
+function mesura(tipus, extra) {
+  try {
+    if (window.SkoleoMesura) window.SkoleoMesura.registra(tipus, extra);
+  } catch (e) {
+    /* res */
+  }
+}
+
 function recordQuestionStat(id, wasCorrect) {
+  mesura("resposta", { materia: session && session.subjectId, dades: { q: id, ok: !!wasCorrect, repas: !!(session && session.isRepas) } });
   if (!state.qstats) state.qstats = {};
   const s = state.qstats[id] || { seen: 0, wrong: 0, okStreak: 0, lastISO: null };
   s.seen += 1;
@@ -606,8 +622,10 @@ function startLesson(subjectId, lessonKey) {
     hintDisabled: [],
     hintShown: false,
     matchState: null,
-    introKey: introKeyFor(subjectId, lesson.title)
+    introKey: introKeyFor(subjectId, lesson.title),
+    t0: Date.now()
   };
+  mesura("leccio_inici", { materia: subjectId, leccio: lesson.title, dades: { nivell: profileNivell(profile) } });
   session.showIntro = !!(session.introKey && !(state.introsSeen || {})[session.introKey]);
   nav = { view: "lesson" };
   render();
@@ -740,8 +758,10 @@ function startRepas(subjectFilter) {
     hintUsed: false,
     hintDisabled: [],
     hintShown: false,
-    matchState: null
+    matchState: null,
+    t0: Date.now()
   };
+  mesura("leccio_inici", { materia: subjectFilter || "totes", leccio: "repas" });
   nav = { view: "lesson" };
   render();
 }
@@ -985,6 +1005,22 @@ function finishLesson(opts) {
   session.outOfHearts = outOfHearts;
   session.answeredCount = answeredCount;
 
+  const loc = session.lessonKey ? findLessonLocation(session.lessonKey) : null;
+  mesura("leccio_fi", {
+    materia: session.subjectId || "totes",
+    leccio: session.isRepas ? "repas" : loc && loc.lesson ? loc.lesson.title : null,
+    dades: {
+      encerts: session.correctCount,
+      errors: session.mistakes.length,
+      preguntes: total,
+      respostes: answeredCount,
+      estrelles: stars,
+      vides: session.hearts,
+      sense_vides: outOfHearts,
+      durada_s: session.t0 ? Math.round((Date.now() - session.t0) / 1000) : null
+    }
+  });
+
   if (!outOfHearts) playComplete(stars === 3);
 
   nav = { view: "results" };
@@ -1207,6 +1243,9 @@ function renderProfileSelect() {
   ]);
   wrap.appendChild(form);
   wrap.appendChild(el("div", { class: "feedback-box" }, feedbackButton()));
+  if (window.SkoleoMesura && window.SkoleoMesura.actiu()) {
+    wrap.appendChild(el("div", { class: "prova-activa" }, `🔬 Prova de Skoleo activa · codi de família ${window.SkoleoMesura.codi()}`));
+  }
 
   return wrap;
 }

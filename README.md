@@ -82,6 +82,9 @@ I després visitar `http://localhost:8000`.
   (`LESSON_META`), els cursos disponibles amb els seus paràmetres
   visuals (`CURSOS`) i els nivells de dificultat disponibles
   (`NIVELLS`).
+- `telemetria.js` — mesura d'ús anònima per a les proves amb famílies.
+  Només s'activa amb un enllaç de prova (`?f=CODI`); vegeu
+  `documentos/mesura-proves.md`.
 
 ## El banc de preguntes (`data/questions.js`)
 

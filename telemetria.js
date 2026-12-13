@@ -1,0 +1,261 @@
+/* Mesura d'ús per a les proves amb famílies (fase 0).
+
+   Principis:
+   - Només s'envia res si l'app s'ha obert amb un enllaç personal de
+     prova (?f=CODI). Sense codi, totes les funcions d'aquest fitxer no
+     fan res i l'app funciona exactament igual que abans.
+   - El codi de família és anònim. No s'envia mai el nom del perfil, ni
+     el que l'infant escriu a les respostes, ni cap identificador del
+     dispositiu. Cada perfil s'identifica amb un número aleatori.
+   - Els esdeveniments es desen en una cua local i s'envien en lots a
+     la taula `esdeveniments` de Supabase (UE). Si no hi ha connexió es
+     reintenta més tard. Cap error d'aquest fitxer pot aturar l'app.
+   - Per desactivar la mesura en un dispositiu: obrir l'app amb ?f=off.
+
+   La base de dades només accepta insercions amb un codi actiu i ningú
+   no pot llegir-ne les dades des de fora (vegeu documentos/mesura-proves.md). */
+
+(function () {
+  const URL_API = "https://frsbzifciaqvtrefohcc.supabase.co/rest/v1/esdeveniments";
+  const CLAU_PUBLICA = "sb_publishable_L0hTrK4_bCswqFucnm-ASw_MwFJFrhV";
+  const VERSIO = "f0-2026-12";
+
+  const CLAU_CODI = "skoleo_codi_familia";
+  const CLAU_PERFILS = "skoleo_perfils_anonims";
+  const CLAU_CUA = "skoleo_cua_mesura";
+  const MAX_CUA = 500;
+  const MAX_LOT = 50;
+  const MAX_ERRORS_SESSIO = 10;
+  const PAUSA_NOVA_OBERTURA_MS = 30 * 60 * 1000;
+
+  const TIPUS = ["obrir", "tancar", "leccio_inici", "leccio_fi", "resposta", "error_app", "interes_funcio"];
+
+  function llegeix(clau, perDefecte) {
+    try {
+      const raw = localStorage.getItem(clau);
+      return raw ? JSON.parse(raw) : perDefecte;
+    } catch (e) {
+      return perDefecte;
+    }
+  }
+
+  function desa(clau, valor) {
+    try {
+      localStorage.setItem(clau, JSON.stringify(valor));
+    } catch (e) {
+      /* emmagatzematge ple o bloquejat: no fem res */
+    }
+  }
+
+  /* ---- Codi de família: ve de l'enllaç i es recorda al dispositiu ---- */
+
+  function llegeixCodiDeLEnllac() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (!params.has("f")) return;
+      const valor = (params.get("f") || "").trim().toUpperCase();
+      if (valor === "OFF") {
+        localStorage.removeItem(CLAU_CODI);
+        localStorage.removeItem(CLAU_CUA);
+      } else if (/^[A-Z0-9]{4,8}$/.test(valor)) {
+        desa(CLAU_CODI, valor);
+      }
+      // Treiem el codi de la barra d'adreces perquè no surti en captures
+      // ni es comparteixi sense voler. Queda desat al dispositiu.
+      params.delete("f");
+      const resta = params.toString();
+      const nova = window.location.pathname + (resta ? "?" + resta : "") + window.location.hash;
+      window.history.replaceState(null, "", nova);
+    } catch (e) {
+      /* res */
+    }
+  }
+
+  llegeixCodiDeLEnllac();
+
+  function codi() {
+    const c = llegeix(CLAU_CODI, null);
+    return typeof c === "string" && /^[A-Z0-9]{4,8}$/.test(c) ? c : null;
+  }
+
+  function perfilAnonim(perfilId) {
+    if (!perfilId) return null;
+    const mapa = llegeix(CLAU_PERFILS, {});
+    if (!mapa[perfilId]) {
+      let id = "";
+      const lletres = "abcdefghijkmnpqrstuvwxyz23456789";
+      const bytes = new Uint8Array(10);
+      (window.crypto || window.msCrypto).getRandomValues(bytes);
+      bytes.forEach((b) => (id += lletres[b % lletres.length]));
+      mapa[perfilId] = id;
+      desa(CLAU_PERFILS, mapa);
+    }
+    return mapa[perfilId];
+  }
+
+  /* ---- Context del perfil actiu (l'app el comunica) ---- */
+
+  let perfilActual = null; // { id, curs }
+  let iniciVisible = Date.now();
+  let amagatDes = null;
+  let obertaPerPerfil = {};
+  let errorsSessio = 0;
+
+  function text(valor, max) {
+    if (valor === undefined || valor === null) return null;
+    return String(valor).slice(0, max);
+  }
+
+  /* ---- Cua i enviament ---- */
+
+  let enviant = false;
+  let temporitzador = null;
+
+  function afegeix(fila) {
+    const cua = llegeix(CLAU_CUA, []);
+    cua.push(fila);
+    while (cua.length > MAX_CUA) cua.shift();
+    desa(CLAU_CUA, cua);
+    clearTimeout(temporitzador);
+    temporitzador = setTimeout(envia, 2000);
+  }
+
+  function envia(alTancar) {
+    if (!codi()) return;
+    if (enviant && !alTancar) return;
+    const cua = llegeix(CLAU_CUA, []);
+    if (cua.length === 0) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    const lot = cua.slice(0, MAX_LOT);
+    enviant = true;
+    let resposta;
+    try {
+      resposta = fetch(URL_API, {
+        method: "POST",
+        keepalive: !!alTancar,
+        headers: {
+          apikey: CLAU_PUBLICA,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify(lot)
+      });
+    } catch (e) {
+      enviant = false;
+      return;
+    }
+    resposta
+      .then((r) => {
+        // 2xx: enviat. 4xx: el servidor el rebutja (per exemple, codi
+        // desactivat) i reintentar no servirà: el descartem igualment.
+        // 5xx o sense resposta: es queda a la cua per a més tard.
+        if (r.ok || (r.status >= 400 && r.status < 500)) {
+          const actual = llegeix(CLAU_CUA, []);
+          desa(CLAU_CUA, actual.slice(lot.length));
+          enviant = false;
+          if (actual.length > lot.length) setTimeout(envia, 500);
+        } else {
+          enviant = false;
+        }
+      })
+      .catch(() => {
+        enviant = false;
+      });
+  }
+
+  /* ---- API pública ---- */
+
+  function registra(tipus, extra) {
+    try {
+      if (!codi() || TIPUS.indexOf(tipus) === -1) return;
+      const e = extra || {};
+      // Els errors tècnics poden passar abans de triar perfil.
+      const perfil = perfilActual ? perfilAnonim(perfilActual.id) : tipus === "error_app" ? "senseperfil" : null;
+      if (!perfil) return;
+      afegeix({
+        codi: codi(),
+        perfil,
+        curs: perfilActual ? text(perfilActual.curs, 10) : null,
+        tipus,
+        materia: text(e.materia, 20),
+        leccio: text(e.leccio, 60),
+        dades: e.dades || {},
+        client_ts: new Date().toISOString(),
+        versio: VERSIO
+      });
+    } catch (err) {
+      /* la mesura no pot trencar mai l'app */
+    }
+  }
+
+  function perfilActiu(perfil) {
+    try {
+      perfilActual = perfil ? { id: perfil.id, curs: perfil.curs } : null;
+      if (!perfilActual || !codi()) return;
+      if (!obertaPerPerfil[perfilActual.id]) {
+        obertaPerPerfil[perfilActual.id] = true;
+        iniciVisible = Date.now();
+        registra("obrir");
+      }
+    } catch (err) {
+      /* res */
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    try {
+      if (!codi()) return;
+      if (document.visibilityState === "hidden") {
+        amagatDes = Date.now();
+        if (perfilActual) {
+          registra("tancar", { dades: { durada_s: Math.round((Date.now() - iniciVisible) / 1000) } });
+        }
+        envia(true);
+      } else {
+        const llarga = amagatDes && Date.now() - amagatDes > PAUSA_NOVA_OBERTURA_MS;
+        iniciVisible = Date.now();
+        amagatDes = null;
+        if (llarga && perfilActual) registra("obrir");
+      }
+    } catch (err) {
+      /* res */
+    }
+  });
+
+  window.addEventListener("online", () => envia());
+
+  function errorApp(missatge, fitxer, linia) {
+    if (!codi() || errorsSessio >= MAX_ERRORS_SESSIO) return;
+    errorsSessio += 1;
+    const nomFitxer = fitxer ? String(fitxer).split("/").pop().split("?")[0] : null;
+    registra("error_app", { dades: { missatge: text(missatge, 200), fitxer: text(nomFitxer, 40), linia: linia || null } });
+  }
+
+  window.addEventListener("error", (ev) => {
+    try {
+      errorApp(ev.message, ev.filename, ev.lineno);
+    } catch (err) {
+      /* res */
+    }
+  });
+
+  window.addEventListener("unhandledrejection", (ev) => {
+    try {
+      const r = ev.reason;
+      errorApp(r && r.message ? r.message : String(r), null, null);
+    } catch (err) {
+      /* res */
+    }
+  });
+
+  window.SkoleoMesura = {
+    actiu: () => !!codi(),
+    codi,
+    perfilActiu,
+    registra,
+    envia
+  };
+
+  // En obrir, intentem buidar el que hagi quedat pendent d'altres dies.
+  setTimeout(envia, 3000);
+})();
