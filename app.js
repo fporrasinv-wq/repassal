@@ -1106,7 +1106,40 @@ function el(tag, attrs = {}, children = []) {
    famílies sàpiguen en tot moment que aquest dispositiu participa en la prova. */
 function provaActivaAvis() {
   if (!(window.SkoleoMesura && window.SkoleoMesura.actiu())) return null;
+  if (window.SkoleoMesura.acabada()) return provaAcabadaAvis();
   return el("div", { class: "prova-activa" }, `🔬 Prova de Skoleo activa · codi de família ${window.SkoleoMesura.codi()}`);
+}
+
+/* Final de la prova (data a telemetria.js, FI_PROVA). Només ho veuen
+   les famílies que tenen codi. No bloqueja res: es pot continuar
+   jugant igual. Si ENQUESTA_URL té enllaç, mostra el botó de l'enquesta. */
+const ENQUESTA_URL = "";
+const AVIS_FI_KEY = "skoleo_avis_fi_prova_tancat";
+
+function provaAcabadaAvis() {
+  if (localStorage.getItem(AVIS_FI_KEY)) return null;
+  return el("div", { class: "avis-fi-prova" }, [
+    el("div", { class: "avis-fi-titol" }, "🎉 La prova de Skoleo ha acabat"),
+    el(
+      "div",
+      { class: "avis-fi-text" },
+      "Moltes gràcies per participar-hi! Podeu continuar jugant tant com vulgueu. Des d'ara l'app ja no recull cap dada d'ús."
+    ),
+    ENQUESTA_URL
+      ? el("a", { class: "btn btn-primary btn-full", href: ENQUESTA_URL, target: "_blank", rel: "noopener" }, "📝 Responeu l'enquesta final (5 minuts)")
+      : null,
+    el(
+      "button",
+      {
+        class: "btn btn-outline btn-full avis-fi-tancar",
+        onclick: () => {
+          localStorage.setItem(AVIS_FI_KEY, "1");
+          render();
+        }
+      },
+      "D'acord"
+    )
+  ]);
 }
 
 /* A l'iPhone i l'iPad, Safari pot esborrar les dades d'una web que no

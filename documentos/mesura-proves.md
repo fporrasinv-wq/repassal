@@ -82,6 +82,14 @@ from public.esdeveniments where codi <> 'TEST'
 group by codi, perfil order by dies desc;
 ```
 
+## Final de la prova
+
+- La data de final és `FI_PROVA` a `telemetria.js` (ara: 8 de gener de 2027 a les 00:00, hora de Catalunya). Per allargar o escurçar la prova, n'hi ha prou de canviar aquesta data.
+- A partir d'aquell moment, les famílies amb codi veuen a la pantalla principal i a la de triar perfil l'avís «🎉 La prova de Skoleo ha acabat», amb un botó «D'acord» que l'amaga per sempre en aquell dispositiu. L'app es pot continuar fent servir igual.
+- Des del final ja no es registra cap esdeveniment nou; només s'acaba d'enviar el que hagués quedat a la cua d'abans.
+- Si `ENQUESTA_URL` (`app.js`) té un enllaç, l'avís mostra el botó «📝 Responeu l'enquesta final (5 minuts)». Buit, no surt.
+- Qui no té codi de família no veu cap avís.
+
 ## Conservació
 
 Fins al final de les proves (fase 3) i com a màxim 12 mesos. Després
