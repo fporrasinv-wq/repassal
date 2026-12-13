@@ -11,6 +11,9 @@
      la taula `esdeveniments` de Supabase (UE). Si no hi ha connexió es
      reintenta més tard. Cap error d'aquest fitxer pot aturar l'app.
    - Per desactivar la mesura en un dispositiu: obrir l'app amb ?f=off.
+   - La prova té una data de final (FI_PROVA). A partir d'aquell moment
+     ja no es registra res de nou (només s'acaba d'enviar el que hagués
+     quedat a la cua) i l'app mostra l'avís de final de prova.
 
    La base de dades només accepta insercions amb un codi actiu i ningú
    no pot llegir-ne les dades des de fora (vegeu documentos/mesura-proves.md). */
@@ -27,6 +30,9 @@
   const MAX_LOT = 50;
   const MAX_ERRORS_SESSIO = 10;
   const PAUSA_NOVA_OBERTURA_MS = 30 * 60 * 1000;
+
+  // Final de la prova de la fase 0: 8 de gener de 2027 a les 00:00, hora de Catalunya.
+  const FI_PROVA = new Date("2027-01-08T00:00:00+01:00");
 
   const TIPUS = ["obrir", "tancar", "leccio_inici", "leccio_fi", "resposta", "error_app", "interes_funcio"];
 
@@ -83,6 +89,10 @@
   function codi() {
     const c = llegeix(CLAU_CODI, null);
     return typeof c === "string" && /^[A-Z0-9]{4,8}$/.test(c) ? c : null;
+  }
+
+  function acabada() {
+    return Date.now() >= FI_PROVA.getTime();
   }
 
   function perfilAnonim(perfilId) {
@@ -174,7 +184,7 @@
 
   function registra(tipus, extra) {
     try {
-      if (!codi() || TIPUS.indexOf(tipus) === -1) return;
+      if (!codi() || acabada() || TIPUS.indexOf(tipus) === -1) return;
       const e = extra || {};
       // Els errors tècnics poden passar abans de triar perfil.
       const perfil = perfilActual ? perfilAnonim(perfilActual.id) : tipus === "error_app" ? "senseperfil" : null;
@@ -257,6 +267,7 @@
 
   window.SkoleoMesura = {
     actiu: () => !!codi(),
+    acabada: () => !!codi() && acabada(),
     codi,
     perfilActiu,
     registra,
