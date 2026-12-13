@@ -166,6 +166,39 @@ function cursInfo(cursId) {
   return CURSOS.find((c) => c.id === cursId) || CURSOS[0];
 }
 
+/* Cursos oberts a la prova actual. Un interruptor per curs: true = es
+   pot triar i jugar; false = surt al selector en gris amb
+   «🔒 Properament». Per reobrir un curs que ja té preguntes (1r, 4t,
+   6è) n'hi ha prou de posar-lo a true. Fase 0 (Nadal 2026): només 5è;
+   1r queda tancat perquè encara no hi ha lectura en veu alta.
+   Un perfil que ja tenia un curs tancat el conserva, amb el progrés, i hi
+   pot continuar jugant; només no s'hi pot canviar de nou. */
+const CURSOS_OBERTS = {
+  "1r": false,
+  "2n": false,
+  "3r": false,
+  "4t": false,
+  "5è": true,
+  "6è": false
+};
+
+/* Cursos que encara no tenen contingut: només en guardem el nom per
+   mostrar-los al selector. Quan tinguin preguntes, s'han d'afegir a
+   CURSOS (data/meta.js), treure d'aquí i obrir a CURSOS_OBERTS. */
+const CURSOS_PROPERAMENT = [
+  { id: "2n", label: "2n de primària", edat: "7-8 anys" },
+  { id: "3r", label: "3r de primària", edat: "8-9 anys" }
+];
+
+function cursObert(id) {
+  return CURSOS_OBERTS[id] === true && CURSOS.some((c) => c.id === id);
+}
+
+function primerCursObert() {
+  const c = CURSOS.find((x) => cursObert(x.id));
+  return (c || CURSOS[0]).id;
+}
+
 /* ---------------- Contingut derivat (data/questions.js + data/meta.js) ---------------- */
 
 function lessonKeyFor(curs, materiaId, tema, nivell) {
@@ -245,7 +278,7 @@ let subjects = [];
 let nav = { view: "profile-select" };
 let session = null;
 let mascotMsgIndex = Math.floor(Math.random() * MASCOT_MESSAGES.length);
-let newProfileDraft = { name: "", curs: CURSOS[0].id, nivell: "normal" };
+let newProfileDraft = { name: "", curs: primerCursObert(), nivell: "normal" };
 let editingProfileId = null;
 let parentChallenge = null;
 
@@ -373,7 +406,7 @@ function toggleParentModeForProfile(id) {
 function changeProfileCurs(id, newCurs) {
   const profiles = loadProfiles();
   const p = profiles.find((x) => x.id === id);
-  if (!p || p.curs === newCurs) return;
+  if (!p || p.curs === newCurs || !cursObert(newCurs)) return;
   p.curs = newCurs;
   if (!isNivellAvailable(newCurs, profileNivell(p))) p.nivell = "normal";
   saveProfiles(profiles);
@@ -408,7 +441,7 @@ function submitNewProfile() {
   const name = (newProfileDraft.name || "").trim();
   if (!name) return;
   const p = createProfile(name, newProfileDraft.curs, newProfileDraft.nivell);
-  newProfileDraft = { name: "", curs: CURSOS[0].id, nivell: "normal" };
+  newProfileDraft = { name: "", curs: primerCursObert(), nivell: "normal" };
   playComplete(false);
   activateProfile(p);
   render();
@@ -1327,17 +1360,9 @@ const PROPERAMENT = [
 
 let properamentObert = null;
 
-/* Cursos que encara no tenen contingut: surten al selector en gris amb
-   «Properament» i no es poden triar. Quan tinguin preguntes, s'han
-   d'afegir a CURSOS (data/meta.js) i treure d'aquí. */
-const CURSOS_PROPERAMENT = [
-  { id: "2n", label: "2n de primària", edat: "7-8 anys" },
-  { id: "3r", label: "3r de primària", edat: "8-9 anys" }
-];
-
 function cursosAmbProperament() {
   const ordre = ["1r", "2n", "3r", "4t", "5è", "6è"];
-  const tots = CURSOS.map((c) => ({ c, actiu: true })).concat(
+  const tots = CURSOS.map((c) => ({ c, actiu: cursObert(c.id) })).concat(
     CURSOS_PROPERAMENT.filter((p) => !CURSOS.some((c) => c.id === p.id)).map((c) => ({ c, actiu: false }))
   );
   const pos = (id) => (ordre.indexOf(id) === -1 ? 99 : ordre.indexOf(id));
@@ -1346,7 +1371,7 @@ function cursosAmbProperament() {
 
 function cursButton(c, actiu, selected, onPick) {
   if (!actiu) {
-    return el("button", { class: "curs-btn disabled curs-properament", disabled: "true" }, [
+    return el("button", { class: `curs-btn disabled curs-properament ${selected ? "selected" : ""}`, disabled: "true" }, [
       el("div", { class: "curs-btn-label" }, c.label),
       el("div", { class: "curs-btn-sub" }, "🔒 Properament")
     ]);
