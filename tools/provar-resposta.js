@@ -189,6 +189,10 @@ cap("d) Control negatiu: clau d'una altra pregunta com a resposta de l'alumne");
     if (r.id === q.id) return;
     [r.resposta_correcta, ...r.respostes_acceptades].forEach((f) => {
       n++;
+      // Si la sonda és la mateixa xifra que la clau de q amb la unitat de l'enunciat (p. ex. "30 €"
+      // per a una pregunta «(en €)» amb clau 30), acceptar-la és correcte: no és una falsa acceptació.
+      const xifra = String(f).trim().match(/^-?\d+(?:[.,]\d+)?/);
+      if (xifra && xifra[0].replace(",", ".") === String(q.resposta_correcta).trim().replace(",", ".")) return;
       if (nova(q, f) && !antiga(q, f)) noves.push(q.id + " <- " + r.id + " " + JSON.stringify(f));
     });
   }));
@@ -213,7 +217,9 @@ cap("e) Escombrat d'unitats sobre claus numèriques (número + unitat)");
   });
   const esperades = [
     "4t_mat-6_q3 cm", "4t_mat-6_q7 cm²", "4t_mat-6_q7 cm2", "5è_mat-5-4_q2 cm", "5è_mat-5-4_q4 cm²", "5è_mat-5-4_q4 cm2", "6è_mat-6-3_q5 €", "6è_mat-6-3_q5 euros",
-    "5è_mat-5-7_q1 €", "5è_mat-5-7_q1 euros"
+    "5è_mat-5-7_q1 €", "5è_mat-5-7_q1 euros",
+    // nivell Difícil de 5è: unitat a l'enunciat («(en cm)», «(en cm²)», «(en €)», «quants km»)
+    "5è_mat-5-4_d_q1 cm", "5è_mat-5-4_d_q4 cm²", "5è_mat-5-4_d_q4 cm2", "5è_mat-5-7_d_q1 €", "5è_mat-5-7_d_q1 euros", "5è_mat-5-7_d_q6 km"
   ];
   const trobades = [...new Set(acceptades.map((s) => { const m = s.match(/^(\S+) "-?[\d.,]+\s?(.*)"$/); return m[1] + " " + m[2]; }))].sort();
   console.log(`  ${sondes} sondes (amb la llista mínima, perquè es vegi només la regla); combinacions número+unitat acceptades: ${trobades.length}`);
