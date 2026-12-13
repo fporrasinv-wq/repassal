@@ -8,7 +8,8 @@ consulten o s'esborren les dades.
 
 - **Només amb enllaç de prova.** L'app només envia dades si s'ha obert
   amb un enllaç personal del tipus `https://fporrasinv-wq.github.io/repassal/?f=CODI`.
-  El codi es desa al dispositiu i es treu de la barra d'adreces. Sense
+  El codi es desa al dispositiu i la barra d'adreces el manté
+  (`?f=CODI`) perquè la icona de la pantalla d'inici també el porti. Sense
   codi, `telemetria.js` no fa res i l'app funciona igual que abans.
 - **Anònim.** El codi de família no conté cap dada personal; la
   correspondència codi ↔ família no es desa ni al repositori ni a la

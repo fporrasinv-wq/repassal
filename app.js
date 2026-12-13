@@ -1069,6 +1069,42 @@ function el(tag, attrs = {}, children = []) {
 
 /* ---------------- Pantalla: selecció de perfil ---------------- */
 
+/* Avís de prova activa (telemetria.js): visible a dalt perquè les
+   famílies sàpiguen en tot moment que aquest dispositiu participa en la prova. */
+function provaActivaAvis() {
+  if (!(window.SkoleoMesura && window.SkoleoMesura.actiu())) return null;
+  return el("div", { class: "prova-activa" }, `🔬 Prova de Skoleo activa · codi de família ${window.SkoleoMesura.codi()}`);
+}
+
+/* A l'iPhone i l'iPad, Safari pot esborrar les dades d'una web que no
+   s'obre en 7 dies, i l'app afegida a la pantalla d'inici té el seu
+   propi emmagatzematge. Per això, si s'obre des de Safari, recomanem
+   instal·lar-la i obrir-la sempre des de la icona. */
+const AVIS_IOS_KEY = "skoleo_avis_ios_tancat";
+
+function esIOSSenseInstallar() {
+  try {
+    const ua = navigator.userAgent || "";
+    const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const instal = window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    return ios && !instal;
+  } catch (e) {
+    return false;
+  }
+}
+
+function avisInstallarIOS() {
+  if (!esIOSSenseInstallar() || localStorage.getItem(AVIS_IOS_KEY) === "1") return null;
+  return el("div", { class: "avis-ios" }, [
+    el("div", { class: "avis-ios-text" }, [
+      el("strong", {}, "📱 Instal·la Skoleo"),
+      document.createElement("br"),
+      document.createTextNode("Toca el botó de compartir ⬆️ i després «Afegeix a la pantalla d'inici». Obre-la sempre des de la icona: així no es perdrà el progrés.")
+    ]),
+    el("button", { class: "btn btn-outline avis-ios-btn", onclick: () => { localStorage.setItem(AVIS_IOS_KEY, "1"); render(); } }, "D'acord")
+  ]);
+}
+
 function renderProfileSelect() {
   const wrap = el("div", { class: "profile-screen" });
   const profiles = loadProfiles();
@@ -1086,6 +1122,10 @@ function renderProfileSelect() {
       el("p", {}, "Tria el teu perfil o crea'n un de nou")
     ])
   );
+  const avisProva = provaActivaAvis();
+  if (avisProva) wrap.appendChild(avisProva);
+  const avisIOS = avisInstallarIOS();
+  if (avisIOS) wrap.appendChild(avisIOS);
 
   if (profile) {
     wrap.appendChild(
@@ -1243,9 +1283,6 @@ function renderProfileSelect() {
   ]);
   wrap.appendChild(form);
   wrap.appendChild(el("div", { class: "feedback-box" }, feedbackButton()));
-  if (window.SkoleoMesura && window.SkoleoMesura.actiu()) {
-    wrap.appendChild(el("div", { class: "prova-activa" }, `🔬 Prova de Skoleo activa · codi de família ${window.SkoleoMesura.codi()}`));
-  }
 
   return wrap;
 }
@@ -1293,6 +1330,10 @@ function renderHome() {
       el("p", {}, `${cursInfo(profile.curs).label} · Currículum de Catalunya`)
     ])
   );
+  const avisProva = provaActivaAvis();
+  if (avisProva) wrap.appendChild(avisProva);
+  const avisIOS = avisInstallarIOS();
+  if (avisIOS) wrap.appendChild(avisIOS);
 
   wrap.appendChild(
     el("div", { class: "mascot-box" }, [
