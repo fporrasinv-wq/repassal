@@ -1,0 +1,23 @@
+# Netlify només serveix vistes prèvies; no és la web de les famílies.
+# La web de les famílies és GitHub Pages, publicada des de main.
+#
+# Què publica Netlify (tot gratuït, 0 crèdits):
+#   - Una vista prèvia per a cada PR (enllaç al comentari del PR).
+#   - La branca fase1, a una adreça fixa (branch deploy).
+# Què NO publica: main. Cada publicació de producció gasta 15 crèdits
+# del pla gratuït, i si s'acaben Netlify atura tots els llocs del compte.
+
+[build]
+  publish = "."
+  command = ""
+
+# Producció (main) a Netlify: sempre cancel·lada. «exit 0» vol dir
+# «no cal construir»; una publicació cancel·lada no gasta crèdits.
+[context.production]
+  ignore = "exit 0"
+
+# Que cap cercador indexi les còpies de Netlify.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

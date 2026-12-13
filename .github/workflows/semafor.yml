@@ -1,13 +1,13 @@
-# Semàfor: comprovacions automàtiques a cada PR cap a main.
+# Semàfor: comprovacions automàtiques a cada PR cap a main o cap a fase1.
 # Verd = el contingut passa el validador i l'app arrenca.
 # Vermell = no fusionis: obre el detall per veure què falla.
 name: Semàfor
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, fase1]
   push:
-    branches: [main]
+    branches: [main, fase1]
   workflow_dispatch:
 
 permissions:
