@@ -754,7 +754,10 @@ body.visual-gran .mistake-item { padding: 12px 0; border-bottom-width: 2px; font
 /* Ratxa (columna grega) i suggeriments */
 .stat-pill .streak-col { vertical-align: middle; margin-right: 4px; }
 .feedback-box { padding: 12px 16px 0; }
-.prova-activa { padding: 10px 16px 18px; text-align: center; font-size: 0.8rem; color: #5a6185; }
+.prova-activa { margin: 0 16px 12px; padding: 6px 12px; border-radius: 10px; background: #EEF0FD; color: #2A3BDB; text-align: center; font-size: 0.8rem; font-weight: 700; }
+.avis-ios { margin: 0 16px 14px; padding: 12px 14px; border-radius: 20px; background: #FFF6D6; border: 2px solid #FFD23F; display: flex; gap: 10px; align-items: center; font-size: 0.9rem; color: #0E1442; }
+.avis-ios-text { flex: 1; line-height: 1.35; }
+.avis-ios-btn { flex: none; padding: 8px 14px; }
 .feedback-btn { text-decoration: none; text-align: center; display: block; }
 
 /* Professor Skhole a la pantalla de resultats */

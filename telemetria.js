@@ -52,20 +52,27 @@
   function llegeixCodiDeLEnllac() {
     try {
       const params = new URLSearchParams(window.location.search);
-      if (!params.has("f")) return;
-      const valor = (params.get("f") || "").trim().toUpperCase();
-      if (valor === "OFF") {
-        localStorage.removeItem(CLAU_CODI);
-        localStorage.removeItem(CLAU_CUA);
-      } else if (/^[A-Z0-9]{4,8}$/.test(valor)) {
-        desa(CLAU_CODI, valor);
+      if (params.has("f")) {
+        const valor = (params.get("f") || "").trim().toUpperCase();
+        if (valor === "OFF") {
+          localStorage.removeItem(CLAU_CODI);
+          localStorage.removeItem(CLAU_CUA);
+        } else if (/^[A-Z0-9]{4,8}$/.test(valor)) {
+          desa(CLAU_CODI, valor);
+        }
       }
-      // Treiem el codi de la barra d'adreces perquè no surti en captures
-      // ni es comparteixi sense voler. Queda desat al dispositiu.
+      // La barra d'adreces mostra sempre ?f=CODI si el dispositiu en té un
+      // (i res si no): si la família afegeix l'app a la pantalla d'inici, la
+      // icona obre aquesta adreça i el codi arriba també a l'app instal·lada,
+      // que a l'iPhone no comparteix emmagatzematge amb Safari.
+      const desat = llegeix(CLAU_CODI, null);
       params.delete("f");
+      if (typeof desat === "string" && /^[A-Z0-9]{4,8}$/.test(desat)) params.set("f", desat);
       const resta = params.toString();
       const nova = window.location.pathname + (resta ? "?" + resta : "") + window.location.hash;
-      window.history.replaceState(null, "", nova);
+      if (nova !== window.location.pathname + window.location.search + window.location.hash) {
+        window.history.replaceState(null, "", nova);
+      }
     } catch (e) {
       /* res */
     }
