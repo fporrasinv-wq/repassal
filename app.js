@@ -1160,12 +1160,8 @@ function renderProfileSelect() {
             el(
               "div",
               { class: "curs-options" },
-              CURSOS.map((c) =>
-                el(
-                  "button",
-                  { class: `curs-btn ${p.curs === c.id ? "selected" : ""}`, onclick: () => changeProfileCurs(p.id, c.id) },
-                  [el("div", { class: "curs-btn-label" }, c.label), el("div", { class: "curs-btn-sub" }, c.edat)]
-                )
+              cursosAmbProperament().map(({ c, actiu }) =>
+                cursButton(c, actiu, p.curs === c.id, () => changeProfileCurs(p.id, c.id))
               )
             ),
             el("div", { class: "curs-edit-label nivell-edit-label" }, "Quin nivell de dificultat?"),
@@ -1207,19 +1203,12 @@ function renderProfileSelect() {
     el(
       "div",
       { class: "curs-options" },
-      CURSOS.map((c) =>
-        el(
-          "button",
-          {
-            class: `curs-btn ${newProfileDraft.curs === c.id ? "selected" : ""}`,
-            onclick: () => {
-              newProfileDraft.curs = c.id;
-              if (!isNivellAvailable(c.id, newProfileDraft.nivell)) newProfileDraft.nivell = "normal";
-              render();
-            }
-          },
-          [el("div", { class: "curs-btn-label" }, c.label), el("div", { class: "curs-btn-sub" }, c.edat)]
-        )
+      cursosAmbProperament().map(({ c, actiu }) =>
+        cursButton(c, actiu, newProfileDraft.curs === c.id, () => {
+          newProfileDraft.curs = c.id;
+          if (!isNivellAvailable(c.id, newProfileDraft.nivell)) newProfileDraft.nivell = "normal";
+          render();
+        })
       )
     ),
     el("div", { class: "curs-edit-label nivell-edit-label" }, "Nivell de dificultat"),
@@ -1300,6 +1289,36 @@ const PROPERAMENT = [
 ];
 
 let properamentObert = null;
+
+/* Cursos que encara no tenen contingut: surten al selector en gris amb
+   «Properament» i no es poden triar. Quan tinguin preguntes, s'han
+   d'afegir a CURSOS (data/meta.js) i treure d'aquí. */
+const CURSOS_PROPERAMENT = [
+  { id: "2n", label: "2n de primària", edat: "7-8 anys" },
+  { id: "3r", label: "3r de primària", edat: "8-9 anys" }
+];
+
+function cursosAmbProperament() {
+  const ordre = ["1r", "2n", "3r", "4t", "5è", "6è"];
+  const tots = CURSOS.map((c) => ({ c, actiu: true })).concat(
+    CURSOS_PROPERAMENT.filter((p) => !CURSOS.some((c) => c.id === p.id)).map((c) => ({ c, actiu: false }))
+  );
+  const pos = (id) => (ordre.indexOf(id) === -1 ? 99 : ordre.indexOf(id));
+  return tots.sort((a, b) => pos(a.c.id) - pos(b.c.id));
+}
+
+function cursButton(c, actiu, selected, onPick) {
+  if (!actiu) {
+    return el("button", { class: "curs-btn disabled curs-properament", disabled: "true" }, [
+      el("div", { class: "curs-btn-label" }, c.label),
+      el("div", { class: "curs-btn-sub" }, "🔒 Properament")
+    ]);
+  }
+  return el("button", { class: `curs-btn ${selected ? "selected" : ""}`, onclick: onPick }, [
+    el("div", { class: "curs-btn-label" }, c.label),
+    el("div", { class: "curs-btn-sub" }, c.edat)
+  ]);
+}
 
 function properamentVolKey(id) {
   return `skoleo_vull__${profile ? profile.id : "cap"}__${id}`;
