@@ -1279,6 +1279,85 @@ function renderTopStats() {
   ]);
 }
 
+/* ---------------- Properament ----------------
+   Funcionalitats que arribaran en properes fases, en gris. En tocar-ne
+   una s'explica què serà i l'infant pot dir «Ho vull!»: queda desat al
+   perfil i, si hi ha prova activa, es mesura (interes_funcio).
+   No s'hi posen dates ni res que no estigui previst per a les fases 1-2. */
+const PROPERAMENT = [
+  {
+    id: "mascotes",
+    icona: "🐱🐉🦊",
+    titol: "Les mascotes",
+    text: "Guarda els teus skoleos! Aviat podràs adoptar un gat, un drac o una guineu, donar-li menjar i veure com creix amb tu."
+  },
+  {
+    id: "propostes",
+    icona: "📚",
+    titol: "Les teves propostes",
+    text: "Aviat podràs repassar el que fas a classe: la teva família hi pujarà les propostes i Skoleo et prepararà exercicis."
+  }
+];
+
+let properamentObert = null;
+
+function properamentVolKey(id) {
+  return `skoleo_vull__${profile ? profile.id : "cap"}__${id}`;
+}
+
+function obrePropera(id) {
+  playClick();
+  properamentObert = id;
+  render();
+}
+
+function tancaPropera() {
+  properamentObert = null;
+  render();
+}
+
+function volPropera(id) {
+  localStorage.setItem(properamentVolKey(id), "1");
+  mesura("interes_funcio", { dades: { funcio: id } });
+  playCorrect();
+  render();
+}
+
+function renderProperament() {
+  const box = el("div", { class: "properament" }, [
+    el("div", { class: "properament-title" }, "Properament"),
+    el(
+      "div",
+      { class: "subject-grid properament-grid" },
+      PROPERAMENT.map((f) =>
+        el("button", { class: "subject-card properament-card", onclick: () => obrePropera(f.id) }, [
+          el("div", { class: "icon properament-icon" }, f.icona),
+          el("div", { class: "name" }, f.titol),
+          el("div", { class: "sub" }, localStorage.getItem(properamentVolKey(f.id)) === "1" ? "👍 Ho vols!" : "🔒 Aviat")
+        ])
+      )
+    )
+  ]);
+  return box;
+}
+
+function renderProperamentModal() {
+  const f = PROPERAMENT.find((x) => x.id === properamentObert);
+  if (!f) return null;
+  const jaHoVol = localStorage.getItem(properamentVolKey(f.id)) === "1";
+  return el("div", { class: "properament-overlay", onclick: (e) => { if (e.target === e.currentTarget) tancaPropera(); } }, [
+    el("div", { class: "properament-modal" }, [
+      el("div", { class: "properament-modal-icon" }, f.icona),
+      el("h2", {}, f.titol),
+      el("p", {}, f.text),
+      jaHoVol
+        ? el("div", { class: "properament-fet" }, "👍 Apuntat! Quan arribi, ho veuràs aquí.")
+        : el("button", { class: "btn btn-primary btn-full", onclick: () => volPropera(f.id) }, "👍 Ho vull!"),
+      el("button", { class: "btn btn-outline btn-full", onclick: tancaPropera }, "Tanca")
+    ])
+  ]);
+}
+
 function renderHome() {
   const wrap = el("div", {});
   wrap.appendChild(
@@ -1339,8 +1418,11 @@ function renderHome() {
     grid.appendChild(card);
   });
   wrap.appendChild(grid);
+  wrap.appendChild(renderProperament());
 
   wrap.appendChild(el("div", { class: "feedback-box" }, feedbackButton()));
+  const modal = renderProperamentModal();
+  if (modal) wrap.appendChild(modal);
   wrap.appendChild(
     el("div", { class: "footer-note" }, [
       document.createTextNode("Contingut basat en el currículum d'Educació Primària de la Generalitat de Catalunya."),
