@@ -1106,7 +1106,40 @@ function el(tag, attrs = {}, children = []) {
    famílies sàpiguen en tot moment que aquest dispositiu participa en la prova. */
 function provaActivaAvis() {
   if (!(window.SkoleoMesura && window.SkoleoMesura.actiu())) return null;
+  if (window.SkoleoMesura.acabada()) return provaAcabadaAvis();
   return el("div", { class: "prova-activa" }, `🔬 Prova de Skoleo activa · codi de família ${window.SkoleoMesura.codi()}`);
+}
+
+/* Final de la prova (data a telemetria.js, FI_PROVA). Només ho veuen
+   les famílies que tenen codi. No bloqueja res: es pot continuar
+   jugant igual. Si ENQUESTA_URL té enllaç, mostra el botó de l'enquesta. */
+const ENQUESTA_URL = "";
+const AVIS_FI_KEY = "skoleo_avis_fi_prova_tancat";
+
+function provaAcabadaAvis() {
+  if (localStorage.getItem(AVIS_FI_KEY)) return null;
+  return el("div", { class: "avis-fi-prova" }, [
+    el("div", { class: "avis-fi-titol" }, "🎉 La prova de Skoleo ha acabat"),
+    el(
+      "div",
+      { class: "avis-fi-text" },
+      "Moltes gràcies per participar-hi! Podeu continuar jugant tant com vulgueu. Des d'ara l'app ja no recull cap dada d'ús."
+    ),
+    ENQUESTA_URL
+      ? el("a", { class: "btn btn-primary btn-full", href: ENQUESTA_URL, target: "_blank", rel: "noopener" }, "📝 Responeu l'enquesta final (5 minuts)")
+      : null,
+    el(
+      "button",
+      {
+        class: "btn btn-outline btn-full avis-fi-tancar",
+        onclick: () => {
+          localStorage.setItem(AVIS_FI_KEY, "1");
+          render();
+        }
+      },
+      "D'acord"
+    )
+  ]);
 }
 
 /* A l'iPhone i l'iPad, Safari pot esborrar les dades d'una web que no
@@ -1124,6 +1157,45 @@ function esIOSSenseInstallar() {
   } catch (e) {
     return false;
   }
+}
+
+/* A l'app instal·lada (icona de la pantalla d'inici) sense codi de prova:
+   permet escriure'l a mà. Només surt en mode instal·lat i es pot tancar. */
+const AVIS_CODI_KEY = "skoleo_avis_codi_tancat";
+
+function esAppInstallada() {
+  try {
+    return window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  } catch (e) {
+    return false;
+  }
+}
+
+function demanaCodiProva() {
+  if (!window.SkoleoMesura || window.SkoleoMesura.actiu() || !esAppInstallada() || localStorage.getItem(AVIS_CODI_KEY) === "1") return null;
+  const input = el("input", { class: "codi-prova-input", id: "codi-prova-input", maxlength: "8", autocapitalize: "characters", autocomplete: "off", placeholder: "CODI" });
+  const error = el("div", { class: "codi-prova-error" }, "");
+  const activa = () => {
+    if (window.SkoleoMesura.estableixCodi(input.value)) {
+      if (profile) window.SkoleoMesura.perfilActiu(profile);
+      render();
+    } else {
+      error.textContent = "Aquest codi no és vàlid. Copia'l del missatge (6 lletres o xifres).";
+    }
+  };
+  return el("div", { class: "codi-prova" }, [
+    el("div", { class: "codi-prova-text" }, [
+      el("strong", {}, "🔬 Participeu a la prova de Skoleo?"),
+      document.createElement("br"),
+      document.createTextNode("Escriviu aquí el codi de família del missatge (és al final de l'enllaç, després de «f=»).")
+    ]),
+    el("div", { class: "codi-prova-fila" }, [
+      input,
+      el("button", { class: "btn btn-primary", onclick: activa }, "Activa")
+    ]),
+    error,
+    el("button", { class: "btn btn-outline btn-full", onclick: () => { localStorage.setItem(AVIS_CODI_KEY, "1"); render(); } }, "No participem a la prova")
+  ]);
 }
 
 function avisInstallarIOS() {
@@ -1159,6 +1231,8 @@ function renderProfileSelect() {
   if (avisProva) wrap.appendChild(avisProva);
   const avisIOS = avisInstallarIOS();
   if (avisIOS) wrap.appendChild(avisIOS);
+  const codiProva = demanaCodiProva();
+  if (codiProva) wrap.appendChild(codiProva);
 
   if (profile) {
     wrap.appendChild(
@@ -1457,6 +1531,8 @@ function renderHome() {
   if (avisProva) wrap.appendChild(avisProva);
   const avisIOS = avisInstallarIOS();
   if (avisIOS) wrap.appendChild(avisIOS);
+  const codiProva = demanaCodiProva();
+  if (codiProva) wrap.appendChild(codiProva);
 
   wrap.appendChild(
     el("div", { class: "mascot-box" }, [

@@ -11,6 +11,9 @@
      la taula `esdeveniments` de Supabase (UE). Si no hi ha connexió es
      reintenta més tard. Cap error d'aquest fitxer pot aturar l'app.
    - Per desactivar la mesura en un dispositiu: obrir l'app amb ?f=off.
+   - La prova té una data de final (FI_PROVA). A partir d'aquell moment
+     ja no es registra res de nou (només s'acaba d'enviar el que hagués
+     quedat a la cua) i l'app mostra l'avís de final de prova.
 
    La base de dades només accepta insercions amb un codi actiu i ningú
    no pot llegir-ne les dades des de fora (vegeu documentos/mesura-proves.md). */
@@ -27,6 +30,9 @@
   const MAX_LOT = 50;
   const MAX_ERRORS_SESSIO = 10;
   const PAUSA_NOVA_OBERTURA_MS = 30 * 60 * 1000;
+
+  // Final de la prova de la fase 0: 8 de gener de 2027 a les 00:00, hora de Catalunya.
+  const FI_PROVA = new Date("2027-01-08T00:00:00+01:00");
 
   const TIPUS = ["obrir", "tancar", "leccio_inici", "leccio_fi", "resposta", "error_app", "interes_funcio"];
 
@@ -80,9 +86,57 @@
 
   llegeixCodiDeLEnllac();
 
+  /* Algunes versions de l'iPhone, en afegir l'app a la pantalla d'inici,
+     obren la icona sense el ?f=CODI. Per reforçar-ho, si el dispositiu té
+     codi, substituïm el manifest per un d'igual però amb start_url que
+     porta el codi. Si el navegador no ho fa servir, no passa res: queda
+     el camí manual (escriure el codi a l'app). */
+  function manifestAmbCodi() {
+    try {
+      const c = llegeix(CLAU_CODI, null);
+      const link = document.querySelector('link[rel="manifest"]');
+      if (!link || typeof c !== "string" || !/^[A-Z0-9]{4,8}$/.test(c)) return;
+      const base = new URL("./", window.location.href).href;
+      const icona = (nom, mida, extra) => Object.assign({ src: base + "img/" + nom, sizes: mida, type: "image/png" }, extra || {});
+      const m = {
+        name: "Skoleo",
+        short_name: "Skoleo",
+        description: "Repassa el currículum de primària jugant.",
+        lang: "ca",
+        display: "standalone",
+        id: base,
+        scope: base,
+        start_url: base + "?f=" + c,
+        background_color: "#FFFFFF",
+        theme_color: "#2A3BDB",
+        icons: [icona("icona-192.png", "192x192"), icona("icona-512.png", "512x512"), icona("icona-maskable-512.png", "512x512", { purpose: "maskable" })]
+      };
+      link.setAttribute("href", "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m)));
+    } catch (e) {
+      /* res */
+    }
+  }
+
+  manifestAmbCodi();
+
+  /* Camí manual: la família escriu el codi dins de l'app (p. ex. a l'app
+     instal·lada de l'iPhone si la icona no l'ha portat). */
+  function estableixCodi(valor) {
+    const v = String(valor || "").trim().toUpperCase();
+    if (!/^[A-Z0-9]{4,8}$/.test(v)) return false;
+    desa(CLAU_CODI, v);
+    llegeixCodiDeLEnllac();
+    manifestAmbCodi();
+    return true;
+  }
+
   function codi() {
     const c = llegeix(CLAU_CODI, null);
     return typeof c === "string" && /^[A-Z0-9]{4,8}$/.test(c) ? c : null;
+  }
+
+  function acabada() {
+    return Date.now() >= FI_PROVA.getTime();
   }
 
   function perfilAnonim(perfilId) {
@@ -174,7 +228,7 @@
 
   function registra(tipus, extra) {
     try {
-      if (!codi() || TIPUS.indexOf(tipus) === -1) return;
+      if (!codi() || acabada() || TIPUS.indexOf(tipus) === -1) return;
       const e = extra || {};
       // Els errors tècnics poden passar abans de triar perfil.
       const perfil = perfilActual ? perfilAnonim(perfilActual.id) : tipus === "error_app" ? "senseperfil" : null;
@@ -233,6 +287,9 @@
 
   function errorApp(missatge, fitxer, linia) {
     if (!codi() || errorsSessio >= MAX_ERRORS_SESSIO) return;
+    // «Script error.» sense fitxer ve de codi d'un altre origen (p. ex. extensions
+    // de Safari): el navegador n'amaga el detall i no és un error de Skoleo.
+    if (String(missatge || "").trim() === "Script error." && !fitxer) return;
     errorsSessio += 1;
     const nomFitxer = fitxer ? String(fitxer).split("/").pop().split("?")[0] : null;
     registra("error_app", { dades: { missatge: text(missatge, 200), fitxer: text(nomFitxer, 40), linia: linia || null } });
@@ -257,7 +314,9 @@
 
   window.SkoleoMesura = {
     actiu: () => !!codi(),
+    acabada: () => !!codi() && acabada(),
     codi,
+    estableixCodi,
     perfilActiu,
     registra,
     envia

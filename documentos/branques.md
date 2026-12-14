@@ -13,8 +13,10 @@ al 8 de gener de 2027), el repositori té dues branques de treball.
 - **Va a `main`** (el PR apunta a `main`): només el que necessita la
   prova de la fase 0. Arranjaments d'errors que veuen les famílies,
   contingut de 5è, el nivell Difícil, l'avís de fi de prova, la mesura.
-  Cada canvi a `main` el veuen els infants de seguida (GitHub Pages no
-  té memòria cau), per això ha de ser petit i provat.
+  Cada canvi a `main` arriba als infants en pocs minuts: GitHub Pages
+  publica en 1 o 2 minuts i guarda una còpia (memòria cau) d'uns 10
+  minuts, així que en uns 10 minuts tothom té la versió nova. Per això
+  ha de ser petit i provat, i no es pot desfer a l'instant.
 - **Va a `fase1`** (el PR apunta a `fase1`): tot el que és nou de la
   fase 1 (funcions noves, disseny nou, cursos nous...). Les famílies no
   ho veuen fins que Tico ho decideixi.
@@ -28,6 +30,22 @@ Cada PR, vagi a `main` o a `fase1`, té la seva vista prèvia a Netlify:
 el comentari de Netlify al PR porta l'enllaç «Deploy Preview». Obre-la
 al mòbil abans de fusionar. Sense el codi `?f=` la mesura no envia res,
 així que provar a la vista prèvia no embruta les dades de la prova.
+
+## Configuració de Netlify (es fa una sola vegada, a mà)
+
+`netlify.toml` no pot dir a Netlify quines branques ha de publicar: això
+es tria al tauler de Netlify. Després de connectar el repositori:
+
+1. *Project configuration* → *Build & deploy* → *Continuous deployment*
+   → *Branches and deploy contexts* → **Configure**.
+2. *Production branch*: `main` (Netlify la cancel·la sempre, vegeu
+   `netlify.toml`).
+3. *Branch deploys*: **Let me add individual branches** i afegir
+   `fase1` a mà. Sense aquest pas, `fase1` no té adreça pròpia a Netlify
+   (els PR sí que tenen vista prèvia).
+4. *Deploy Previews*: **Any pull request against your production
+   branch / branch deploy branches**, perquè també en tinguin els PR
+   cap a `fase1`.
 
 ## Copiar un arranjament de main a fase1
 
