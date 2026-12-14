@@ -82,6 +82,11 @@ from public.esdeveniments where codi <> 'TEST'
 group by codi, perfil order by dies desc;
 ```
 
+## L'app instal·lada a l'iPhone i el codi
+
+- L'app de la icona de la pantalla d'inici té emmagatzematge propi a l'iPhone: el codi ha d'arribar-hi per l'adreça (?f=CODI).
+- En una prova real (13 de desembre), la icona va obrir l'app sense el codi. Per això, des de llavors: (1) si el dispositiu té codi, `telemetria.js` substitueix el manifest per un d'igual amb `start_url` que porta `?f=CODI`; (2) si l'app s'obre instal·lada i sense codi, mostra una caixa per escriure'l a mà («Participeu a la prova de Skoleo?»), que es pot tancar amb «No participem a la prova».
+
 ## Final de la prova
 
 - La data de final és `FI_PROVA` a `telemetria.js` (ara: 8 de gener de 2027 a les 00:00, hora de Catalunya). Per allargar o escurçar la prova, n'hi ha prou de canviar aquesta data.
