@@ -287,6 +287,9 @@
 
   function errorApp(missatge, fitxer, linia) {
     if (!codi() || errorsSessio >= MAX_ERRORS_SESSIO) return;
+    // «Script error.» sense fitxer ve de codi d'un altre origen (p. ex. extensions
+    // de Safari): el navegador n'amaga el detall i no és un error de Skoleo.
+    if (String(missatge || "").trim() === "Script error." && !fitxer) return;
     errorsSessio += 1;
     const nomFitxer = fitxer ? String(fitxer).split("/").pop().split("?")[0] : null;
     registra("error_app", { dades: { missatge: text(missatge, 200), fitxer: text(nomFitxer, 40), linia: linia || null } });
