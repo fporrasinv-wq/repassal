@@ -3,15 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Skoleo · Educació Primària</title>
+<!-- Títol curt: Chrome a l'iPhone sembla que l'usa com a nom de la icona en afegir-la
+     a la pantalla d'inici (no llegeix apple-mobile-web-app-title). -->
+<title>Skoleo</title>
 <meta name="description" content="Repassa el currículum de primària jugant: tria el teu perfil i el teu curs.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%23FFD23F%22 stroke=%22%230E1442%22 stroke-width=%228%22/><text x=%2250%22 y=%2271%22 font-size=%2260%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%230E1442%22>S</text></svg>">
+<!-- Icona en PNG abans que la SVG: Chrome a l'iPhone sembla que no fa servir la SVG
+     i, sense PNG, posa una lletra grisa genèrica a la pantalla d'inici. -->
+<link rel="icon" type="image/png" sizes="192x192" href="img/icona-192.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%23FFD23F%22 stroke=%22%230E1442%22 stroke-width=%228%22/><text x=%2250%22 y=%2271%22 font-size=%2260%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%230E1442%22>S</text></svg>">
 <!-- App instal·lable: sense "start_url" al manifest, així la icona de la
      pantalla d'inici obre l'adreça on s'ha afegit (amb el codi de prova ?f=,
      si n'hi ha). A l'iPhone, l'app instal·lada té el seu propi emmagatzematge
      i Safari no l'esborra al cap de 7 dies sense ús. -->
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<link rel="apple-touch-icon-precomposed" sizes="180x180" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#2A3BDB">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
