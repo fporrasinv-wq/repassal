@@ -1159,6 +1159,45 @@ function esIOSSenseInstallar() {
   }
 }
 
+/* A l'app instal·lada (icona de la pantalla d'inici) sense codi de prova:
+   permet escriure'l a mà. Només surt en mode instal·lat i es pot tancar. */
+const AVIS_CODI_KEY = "skoleo_avis_codi_tancat";
+
+function esAppInstallada() {
+  try {
+    return window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  } catch (e) {
+    return false;
+  }
+}
+
+function demanaCodiProva() {
+  if (!window.SkoleoMesura || window.SkoleoMesura.actiu() || !esAppInstallada() || localStorage.getItem(AVIS_CODI_KEY) === "1") return null;
+  const input = el("input", { class: "codi-prova-input", id: "codi-prova-input", maxlength: "8", autocapitalize: "characters", autocomplete: "off", placeholder: "CODI" });
+  const error = el("div", { class: "codi-prova-error" }, "");
+  const activa = () => {
+    if (window.SkoleoMesura.estableixCodi(input.value)) {
+      if (profile) window.SkoleoMesura.perfilActiu(profile);
+      render();
+    } else {
+      error.textContent = "Aquest codi no és vàlid. Copia'l del missatge (6 lletres o xifres).";
+    }
+  };
+  return el("div", { class: "codi-prova" }, [
+    el("div", { class: "codi-prova-text" }, [
+      el("strong", {}, "🔬 Participeu a la prova de Skoleo?"),
+      document.createElement("br"),
+      document.createTextNode("Escriviu aquí el codi de família del missatge (és al final de l'enllaç, després de «f=»).")
+    ]),
+    el("div", { class: "codi-prova-fila" }, [
+      input,
+      el("button", { class: "btn btn-primary", onclick: activa }, "Activa")
+    ]),
+    error,
+    el("button", { class: "btn btn-outline btn-full", onclick: () => { localStorage.setItem(AVIS_CODI_KEY, "1"); render(); } }, "No participem a la prova")
+  ]);
+}
+
 function avisInstallarIOS() {
   if (!esIOSSenseInstallar() || localStorage.getItem(AVIS_IOS_KEY) === "1") return null;
   return el("div", { class: "avis-ios" }, [
@@ -1192,6 +1231,8 @@ function renderProfileSelect() {
   if (avisProva) wrap.appendChild(avisProva);
   const avisIOS = avisInstallarIOS();
   if (avisIOS) wrap.appendChild(avisIOS);
+  const codiProva = demanaCodiProva();
+  if (codiProva) wrap.appendChild(codiProva);
 
   if (profile) {
     wrap.appendChild(
@@ -1490,6 +1531,8 @@ function renderHome() {
   if (avisProva) wrap.appendChild(avisProva);
   const avisIOS = avisInstallarIOS();
   if (avisIOS) wrap.appendChild(avisIOS);
+  const codiProva = demanaCodiProva();
+  if (codiProva) wrap.appendChild(codiProva);
 
   wrap.appendChild(
     el("div", { class: "mascot-box" }, [
