@@ -137,10 +137,14 @@ llegint la progressió que el propi document mostra dins 5è i 6è (què
 és un saber més bàsic i què és més avançat), no amb una heurística de
 posició.
 
-Ciències socials i Ciències naturals comparteixen font oficial
-("Coneixement del Medi Natural, Social i Cultural"): la part "Cultura
-científica" es va assignar a Ciències naturals i la part "Societats i
-territoris" a Ciències socials.
+Els noms de les matèries es basen en les àrees de l'article 8 del Decret
+175/2022, escurçats perquè càpiguen a la targeta: Matemàtiques, Llengua
+catalana i Llengua castellana (oficialment "... i Literatura") i Llengua
+anglesa (oficialment "Llengua Estrangera"). L'àrea oficial "Coneixement
+del medi natural, social i cultural" a l'app es mostra separada en dues
+matèries: la part "Cultura científica" és Medi natural (`nat`) i la part
+"Societats i territoris" és Medi social i cultural (`soc`). Fins al 15 de desembre de 2026 es deien "Anglès",
+"Ciències naturals" i "Ciències socials".
 
 ## Ampliar continguts
 

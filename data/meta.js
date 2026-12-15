@@ -40,21 +40,21 @@ const SUBJECTS_META = [
   },
   {
     "materia": "eng",
-    "name": "Anglès",
+    "name": "Llengua anglesa",
     "icon": "🇬🇧",
     "color": "#FFC400",
     "colorDark": "#D9A600"
   },
   {
     "materia": "soc",
-    "name": "Ciències socials",
+    "name": "Medi social i cultural",
     "icon": "🗺️",
     "color": "#E8650F",
     "colorDark": "#C2500A"
   },
   {
     "materia": "nat",
-    "name": "Ciències naturals",
+    "name": "Medi natural",
     "icon": "🌱",
     "color": "#2E9E63",
     "colorDark": "#23794A"
