@@ -681,8 +681,8 @@ const LESSON_META = [
   {
     "curs": "5è",
     "materia": "cas",
-    "tema": "Tipos de textos",
-    "icona": "📝",
+    "tema": "Ortografía: b, v, g, j y h",
+    "icona": "🔤",
     "ordre": 0,
     "lessonId": "cas-5-1"
   },
@@ -697,8 +697,8 @@ const LESSON_META = [
   {
     "curs": "5è",
     "materia": "cas",
-    "tema": "Ortografía y gramática básicas",
-    "icona": "✏️",
+    "tema": "La tilde y los signos ¿? ¡!",
+    "icona": "❓",
     "ordre": 2,
     "lessonId": "cas-5-3"
   },
@@ -713,8 +713,8 @@ const LESSON_META = [
   {
     "curs": "5è",
     "materia": "cas",
-    "tema": "Comunicación oral",
-    "icona": "🗣️",
+    "tema": "Palabras que se confunden",
+    "icona": "🔀",
     "ordre": 4,
     "lessonId": "cas-5-5"
   },
