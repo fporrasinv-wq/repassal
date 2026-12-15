@@ -137,15 +137,15 @@ llegint la progressió que el propi document mostra dins 5è i 6è (què
 és un saber més bàsic i què és més avançat), no amb una heurística de
 posició.
 
-Els noms de les matèries segueixen les àrees de l'article 8 del Decret
-175/2022: Matemàtiques, Llengua catalana i literatura, Llengua castellana
-i literatura i Llengua estrangera (a 5è, l'anglès; la bandera ho indica). L'àrea oficial "Coneixement
+Els noms de les matèries es basen en les àrees de l'article 8 del Decret
+175/2022, escurçats perquè càpiguen a la targeta: Matemàtiques, Llengua
+catalana i Llengua castellana (oficialment "... i Literatura") i Llengua
+anglesa (oficialment "Llengua Estrangera"). L'àrea oficial "Coneixement
 del medi natural, social i cultural" a l'app es mostra separada en dues
 matèries: la part "Cultura científica" és Coneixement del medi natural
 (`nat`) i la part "Societats i territoris" és Coneixement del medi social
-i cultural (`soc`). Fins al 15 de desembre de 2026 es deien "Llengua
-catalana", "Llengua castellana", "Anglès", "Ciències naturals" i
-"Ciències socials".
+i cultural (`soc`). Fins al 15 de desembre de 2026 es deien "Anglès",
+"Ciències naturals" i "Ciències socials".
 
 ## Ampliar continguts
 

@@ -26,21 +26,21 @@ const SUBJECTS_META = [
   },
   {
     "materia": "cat",
-    "name": "Llengua catalana i literatura",
+    "name": "Llengua catalana",
     "icon": "📚",
     "color": "#7C5CFC",
     "colorDark": "#6044D6"
   },
   {
     "materia": "cas",
-    "name": "Llengua castellana i literatura",
+    "name": "Llengua castellana",
     "icon": "🇪🇸",
     "color": "#E15252",
     "colorDark": "#BC3A3A"
   },
   {
     "materia": "eng",
-    "name": "Llengua estrangera",
+    "name": "Llengua anglesa",
     "icon": "🇬🇧",
     "color": "#FFC400",
     "colorDark": "#D9A600"
