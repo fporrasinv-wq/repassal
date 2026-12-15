@@ -26,35 +26,35 @@ const SUBJECTS_META = [
   },
   {
     "materia": "cat",
-    "name": "Llengua catalana",
+    "name": "Llengua catalana i literatura",
     "icon": "📚",
     "color": "#7C5CFC",
     "colorDark": "#6044D6"
   },
   {
     "materia": "cas",
-    "name": "Llengua castellana",
+    "name": "Llengua castellana i literatura",
     "icon": "🇪🇸",
     "color": "#E15252",
     "colorDark": "#BC3A3A"
   },
   {
     "materia": "eng",
-    "name": "Anglès",
+    "name": "Llengua estrangera (anglès)",
     "icon": "🇬🇧",
     "color": "#FFC400",
     "colorDark": "#D9A600"
   },
   {
     "materia": "soc",
-    "name": "Medi social i cultural",
+    "name": "Coneixement del medi social i cultural",
     "icon": "🗺️",
     "color": "#E8650F",
     "colorDark": "#C2500A"
   },
   {
     "materia": "nat",
-    "name": "Medi natural",
+    "name": "Coneixement del medi natural",
     "icon": "🌱",
     "color": "#2E9E63",
     "colorDark": "#23794A"
