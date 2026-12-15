@@ -142,9 +142,8 @@ Els noms de les matèries es basen en les àrees de l'article 8 del Decret
 catalana i Llengua castellana (oficialment "... i Literatura") i Llengua
 anglesa (oficialment "Llengua Estrangera"). L'àrea oficial "Coneixement
 del medi natural, social i cultural" a l'app es mostra separada en dues
-matèries: la part "Cultura científica" és Coneixement del medi natural
-(`nat`) i la part "Societats i territoris" és Coneixement del medi social
-i cultural (`soc`). Fins al 15 de desembre de 2026 es deien "Anglès",
+matèries: la part "Cultura científica" és Medi natural (`nat`) i la part
+"Societats i territoris" és Medi social i cultural (`soc`). Fins al 15 de desembre de 2026 es deien "Anglès",
 "Ciències naturals" i "Ciències socials".
 
 ## Ampliar continguts

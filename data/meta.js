@@ -47,14 +47,14 @@ const SUBJECTS_META = [
   },
   {
     "materia": "soc",
-    "name": "Coneixement del medi social i cultural",
+    "name": "Medi social i cultural",
     "icon": "🗺️",
     "color": "#E8650F",
     "colorDark": "#C2500A"
   },
   {
     "materia": "nat",
-    "name": "Coneixement del medi natural",
+    "name": "Medi natural",
     "icon": "🌱",
     "color": "#2E9E63",
     "colorDark": "#23794A"
