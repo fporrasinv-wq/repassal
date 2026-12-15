@@ -196,3 +196,6 @@
 - Sesión 45, Bloc noms-medi-curts (15 de desembre): per decisió de Tico, les dues matèries de Medi es diuen ara **Medi natural** i **Medi social i cultural** (sense «Coneixement del», perquè les targetes quedin més curtes). Només canvia el nom a `data/meta.js` i el README.
   - Provat: Playwright amb iPhone simulat (5 de 5: surten els noms, cap d'antic, la matèria s'obre sense errors).
   - NO provat: mòbil real.
+- Sesión 46, Bloc netlify-fase1 (Tico, 13 de desembre): vistes prèvies a Netlify i branca `fase1`. `netlify.toml` fa que Netlify publiqui només vistes prèvies de PR i la branca `fase1` (0 crèdits) i que cancel·li sempre la producció de `main` (15 crèdits cadascuna; si s'acaben els 300 del pla gratuït s'aturen tots els llocs del compte). Tot el que serveix Netlify porta `X-Robots-Tag: noindex`. La web de les famílies segueix sent GitHub Pages. El Semàfor ara també comprova els PR cap a `fase1`. Nou `documentos/branques.md`: què va a `main` i què a `fase1`, i com portar un arranjament de `main` a `fase1`.
+  - Provat: `validar.js` 0 errors; `netlify.toml` i `semafor.yml` llegits amb Python sense errors; el Semàfor en verd al PR i a la branca `fase1`.
+  - NO provat: que Netlify cancel·li `main` i publiqui les vistes prèvies i `fase1` (es prova en connectar el repositori a Netlify).

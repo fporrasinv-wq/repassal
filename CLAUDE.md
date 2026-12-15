@@ -5,6 +5,11 @@
   correcto.
 - **Ramas**: nunca hagas push a `main`. Trabaja en una rama por bloque
   y abre un PR; Tico lo fusiona. `main` es lo que ven los niños.
+- **Rama `fase1`**: durante la prueba con familias (20 dic - 8 ene),
+  lo nuevo de la fase 1 va en PR contra `fase1`; a `main` solo van
+  arreglos y cambios de la prueba. Pon «[main]» o «[fase1]» al inicio
+  del título del PR. Detalle y cómo copiar un arreglo de `main` a
+  `fase1`: `documentos/branques.md`.
 - `documentos/pendientes.md` **no existe en este repo a propósito**
   (el backlog es privado). No lo recrees ni lo actualices. Tampoco
   escribas en ningún archivo del repo notas de negocio, ingresos o
