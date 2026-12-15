@@ -139,7 +139,7 @@ posició.
 
 Els noms de les matèries segueixen les àrees de l'article 8 del Decret
 175/2022: Matemàtiques, Llengua catalana i literatura, Llengua castellana
-i literatura i Llengua estrangera (anglès). L'àrea oficial "Coneixement
+i literatura i Llengua estrangera (a 5è, l'anglès; la bandera ho indica). L'àrea oficial "Coneixement
 del medi natural, social i cultural" a l'app es mostra separada en dues
 matèries: la part "Cultura científica" és Coneixement del medi natural
 (`nat`) i la part "Societats i territoris" és Coneixement del medi social

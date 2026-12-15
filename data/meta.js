@@ -40,7 +40,7 @@ const SUBJECTS_META = [
   },
   {
     "materia": "eng",
-    "name": "Llengua estrangera (anglès)",
+    "name": "Llengua estrangera",
     "icon": "🇬🇧",
     "color": "#FFC400",
     "colorDark": "#D9A600"
