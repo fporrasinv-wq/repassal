@@ -765,6 +765,30 @@ body.visual-gran .mistake-item { padding: 12px 0; border-bottom-width: 2px; font
 .intro-text { font-size: 1.05rem; line-height: 1.45; }
 .intro-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; padding: 0 4px; }
 
+/* Explicació per passos (data/explicacions.js) */
+.expl-btn { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; background: var(--brand-soft); color: var(--brand-dark); border: 2px solid var(--brand); border-radius: 999px; padding: 5px 11px 5px 8px; font-weight: 800; font-size: 0.85rem; cursor: pointer; box-shadow: 0 3px 0 rgba(42,59,219,0.25); }
+.expl-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(42,59,219,0.25); }
+.expl-btn-ico { font-size: 1.05rem; line-height: 1; }
+.q-kicker-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.q-kicker-row .q-kicker { margin-bottom: 0; }
+.expl-open { color: var(--brand-dark); border-color: var(--brand); }
+.expl-header-title { flex: 1; font-weight: 800; color: var(--brand-dark); font-size: 1.05rem; }
+.expl-count { font-weight: 800; color: var(--ink-light); font-size: 0.95rem; }
+.expl-area { padding: 8px 16px 120px; display: flex; flex-direction: column; gap: 16px; }
+.expl-card { background: var(--card); border: 2px solid var(--border); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); touch-action: pan-y; }
+.expl-card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.expl-avatar { width: 56px; height: 56px; flex: 0 0 56px; border-radius: 50%; background: var(--brand-soft); border: 3px solid var(--brand); overflow: hidden; }
+.expl-kicker { font-size: 0.8rem; font-weight: 700; color: var(--ink-light); }
+.expl-title { font-size: 1.25rem; font-weight: 800; color: var(--night); line-height: 1.2; }
+.expl-text { font-size: 1.08rem; line-height: 1.5; }
+.expl-example { margin-top: 14px; background: #FFF8DC; border-left: 5px solid var(--gold); border-radius: 12px; padding: 12px 14px; font-size: 1.08rem; font-weight: 700; line-height: 1.6; white-space: pre-wrap; color: var(--night); }
+.expl-example.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 600; white-space: pre; overflow-x: auto; }
+.expl-dots { display: flex; justify-content: center; gap: 8px; }
+.expl-dot { width: 10px; height: 10px; border-radius: 50%; background: #d6d9e6; }
+.expl-dot.done { background: #9aa3e8; }
+.expl-dot.on { background: var(--brand); width: 26px; border-radius: 999px; }
+.bottom-bar-inner .expl-prev { flex: 0 0 auto; padding: 14px 16px; }
+
 /* Ratxa (columna grega) i suggeriments */
 .stat-pill .streak-col { vertical-align: middle; margin-right: 4px; }
 .feedback-box { padding: 12px 16px 0; }

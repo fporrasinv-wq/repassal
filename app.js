@@ -666,9 +666,117 @@ function startLesson(subjectId, lessonKey) {
 
 /* Explicació del Professor Skhole abans de la lliçó (data/intros.js). */
 function introKeyFor(subjectId, title) {
-  if (typeof INTROS === "undefined" || !profile) return null;
+  if (!profile) return null;
   const key = `${profile.curs}|${subjectId}|${title}`;
-  return INTROS[key] ? key : null;
+  if (explicacioDe(key)) return key;
+  return typeof INTROS !== "undefined" && INTROS[key] ? key : null;
+}
+
+/* Explicació per passos (data/explicacions.js). Si una lliçó en té,
+   la targeta d'inici mostra el resum i el botó «Explicació» obre els passos. */
+function explicacioDe(key) {
+  if (typeof EXPLICACIONS === "undefined" || !key) return null;
+  const e = EXPLICACIONS[key];
+  return e && Array.isArray(e.passos) && e.passos.length ? e : null;
+}
+
+function obreExplicacio(desDe) {
+  if (!session) return;
+  session.expl = { pas: 0, desDe };
+  playClick();
+  render();
+}
+
+function tancaExplicacio() {
+  if (!session || !session.expl) return;
+  const desDe = session.expl.desDe;
+  session.expl = null;
+  if (desDe === "intro") session.showIntro = true;
+  playClick();
+  render();
+}
+
+function canviaPas(delta) {
+  const e = session && session.expl && explicacioDe(session.introKey);
+  if (!e) return;
+  const nou = session.expl.pas + delta;
+  if (nou < 0 || nou >= e.passos.length) return;
+  session.expl.pas = nou;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function acabaExplicacio() {
+  if (!session || !session.expl) return;
+  const desDe = session.expl.desDe;
+  session.expl = null;
+  if (desDe === "intro") closeIntro();
+  else {
+    playClick();
+    render();
+  }
+}
+
+function renderExplicacio() {
+  const e = explicacioDe(session.introKey);
+  const subject = getSubject(session.subjectId);
+  const lesson = subject && subject.lessons.find((l) => l.key === session.lessonKey);
+  const n = e.passos.length;
+  const i = Math.min(session.expl.pas, n - 1);
+  const pas = e.passos[i];
+  const ultim = i === n - 1;
+  const desDeIntro = session.expl.desDe === "intro";
+
+  const wrap = el("div", { class: "expl-screen" });
+  wrap.appendChild(
+    el("div", { class: "lesson-header" }, [
+      el("button", { class: "back-btn", title: "Tanca l'explicació", onclick: tancaExplicacio }, "✕"),
+      el("div", { class: "expl-header-title" }, "📖 Explicació"),
+      el("div", { class: "expl-count" }, `${i + 1} / ${n}`)
+    ])
+  );
+
+  const card = el("div", { class: "expl-card pop" }, [
+    el("div", { class: "expl-card-top" }, [
+      el("div", { class: "expl-avatar" }, skholeImg("intro-img")),
+      el("div", {}, [
+        el("div", { class: "expl-kicker" }, lesson ? lesson.title : ""),
+        el("div", { class: "expl-title" }, pas.titol)
+      ])
+    ]),
+    el("div", { class: "expl-text" }, pas.text),
+    pas.exemple ? el("div", { class: `expl-example ${pas.mono ? "mono" : ""}` }, pas.exemple) : null
+  ]);
+  // Lliscar el dit cap a l'esquerra o la dreta també canvia de pas.
+  let x0 = null;
+  card.addEventListener("touchstart", (ev) => { x0 = ev.touches[0].clientX; }, { passive: true });
+  card.addEventListener("touchend", (ev) => {
+    if (x0 === null) return;
+    const dx = ev.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (dx < -50) canviaPas(1);
+    else if (dx > 50) canviaPas(-1);
+  });
+
+  const punts = el(
+    "div",
+    { class: "expl-dots" },
+    e.passos.map((_, k) => el("span", { class: `expl-dot ${k === i ? "on" : ""} ${k < i ? "done" : ""}` }))
+  );
+
+  wrap.appendChild(el("div", { class: "expl-area" }, [card, punts]));
+
+  wrap.appendChild(
+    el("div", { class: "bottom-bar" }, [
+      el("div", { class: "bottom-bar-inner" }, [
+        el("button", { class: "btn btn-outline expl-prev", disabled: i === 0 ? "true" : undefined, onclick: () => canviaPas(-1) }, "‹ Enrere"),
+        ultim
+          ? el("button", { class: "btn btn-primary btn-full", onclick: acabaExplicacio }, desDeIntro ? "Comencem!" : "Torna a la pregunta")
+          : el("button", { class: "btn btn-primary btn-full", onclick: () => canviaPas(1) }, "Següent ›")
+      ])
+    ])
+  );
+  return wrap;
 }
 
 function closeIntro() {
@@ -682,6 +790,7 @@ function closeIntro() {
 }
 
 function renderIntro() {
+  const expl = explicacioDe(session.introKey);
   const subject = getSubject(session.subjectId);
   const lesson = subject && subject.lessons.find((l) => l.key === session.lessonKey);
   const wrap = el("div", {});
@@ -698,9 +807,12 @@ function renderIntro() {
       el("div", { class: "intro-card pop" }, [
         el("div", { class: "intro-avatar" }, skholeImg("intro-img")),
         el("div", { class: "intro-who" }, "Professor Skhole t'explica"),
-        el("div", { class: "intro-text" }, INTROS[session.introKey])
+        el("div", { class: "intro-text" }, expl ? expl.resum : INTROS[session.introKey])
       ]),
-      el("button", { class: "btn btn-primary btn-full", onclick: closeIntro }, "Entesos, comencem!")
+      expl
+        ? el("button", { class: "btn btn-outline btn-full expl-open", onclick: () => obreExplicacio("intro") }, `📖 Veure l'explicació (${expl.passos.length} passos)`)
+        : null,
+      el("button", { class: "btn btn-primary btn-full", onclick: closeIntro }, expl ? "Comencem!" : "Entesos, comencem!")
     ])
   );
   return wrap;
@@ -1686,6 +1798,7 @@ function templeCard(subject, reached) {
 /* ---------------- Pantalla: lliçó en curs ---------------- */
 
 function renderLesson() {
+  if (session.expl && explicacioDe(session.introKey)) return renderExplicacio();
   if (session.showIntro) return renderIntro();
   const q = currentQuestion();
   const total = session.queue.length;
@@ -1697,13 +1810,23 @@ function renderLesson() {
     el("div", { class: "lesson-header" }, [
       el("button", { class: "back-btn", onclick: () => { const subjectId = session.subjectId; session = null; subjectId ? openSubject(subjectId) : goHome(); } }, "✕"),
       el("div", { class: "bar-track" }, [el("div", { class: "bar-fill", style: `width:${pct}%` })]),
-      session.introKey ? el("button", { class: "intro-btn", title: "Torna a veure l'explicació", onclick: () => { session.showIntro = true; render(); } }, "📜") : null,
+      session.introKey && !explicacioDe(session.introKey)
+        ? el("button", { class: "intro-btn", title: "Torna a veure l'explicació", onclick: () => { session.showIntro = true; render(); } }, "📜")
+        : null,
       laurelHearts(session.hearts)
     ])
   );
 
   const qArea = el("div", { class: "question-area" });
-  qArea.appendChild(el("div", { class: "q-kicker" }, `${session.isRepas ? "🔁 Repàs — " : ""}Pregunta ${session.idx + 1} de ${total}`));
+  const kicker = el("div", { class: "q-kicker" }, `${session.isRepas ? "🔁 Repàs — " : ""}Pregunta ${session.idx + 1} de ${total}`);
+  qArea.appendChild(
+    explicacioDe(session.introKey)
+      ? el("div", { class: "q-kicker-row" }, [
+          kicker,
+          el("button", { class: "expl-btn", title: "Explicació de la lliçó", onclick: () => obreExplicacio("lliçó") }, [el("span", { class: "expl-btn-ico" }, "📖"), el("span", { class: "expl-btn-txt" }, "Explicació")])
+        ])
+      : kicker
+  );
   if (q.text) qArea.appendChild(el("div", { class: "text-card" }, q.text));
   qArea.appendChild(el("div", { class: "q-text pop" }, q.pregunta));
 

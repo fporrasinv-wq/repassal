@@ -219,7 +219,9 @@ cap("e) Escombrat d'unitats sobre claus numèriques (número + unitat)");
     "4t_mat-6_q3 cm", "4t_mat-6_q7 cm²", "4t_mat-6_q7 cm2", "5è_mat-5-4_q2 cm", "5è_mat-5-4_q4 cm²", "5è_mat-5-4_q4 cm2", "6è_mat-6-3_q5 €", "6è_mat-6-3_q5 euros",
     "5è_mat-5-7_q1 €", "5è_mat-5-7_q1 euros",
     // nivell Difícil de 5è: unitat a l'enunciat («(en cm)», «(en cm²)», «(en €)», «quants km»)
-    "5è_mat-5-4_d_q1 cm", "5è_mat-5-4_d_q4 cm²", "5è_mat-5-4_d_q4 cm2", "5è_mat-5-7_d_q1 €", "5è_mat-5-7_d_q1 euros", "5è_mat-5-7_d_q6 km"
+    "5è_mat-5-4_d_q1 cm", "5è_mat-5-4_d_q4 cm²", "5è_mat-5-4_d_q4 cm2", "5è_mat-5-7_d_q1 €", "5è_mat-5-7_d_q1 euros", "5è_mat-5-7_d_q6 km",
+    // lliçó de mesura: «Quants metres…»
+    "5è_mat-5-8_d_q5 m"
   ];
   const trobades = [...new Set(acceptades.map((s) => { const m = s.match(/^(\S+) "-?[\d.,]+\s?(.*)"$/); return m[1] + " " + m[2]; }))].sort();
   console.log(`  ${sondes} sondes (amb la llista mínima, perquè es vegi només la regla); combinacions número+unitat acceptades: ${trobades.length}`);

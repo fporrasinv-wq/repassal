@@ -7756,16 +7756,17 @@ const QUESTIONS = [
     "tema": "Nombres decimals",
     "dificultat": 1,
     "nivell": "normal",
-    "tipus": "resposta_escrita",
+    "tipus": "test",
     "origen": "curriculum_base",
     "explicacio": "En 4,573 el 5 són dècimes, el 7 centèsimes i el 3 mil·lèsimes.",
     "pregunta": "En el nombre 4,573, quin ordre decimal ocupa la xifra 7?",
-    "resposta_correcta": "Centèsimes",
-    "respostes_acceptades": [
+    "opcions": [
+      "Dècimes",
       "Centèsimes",
-      "centèsimes",
-      "centesimes"
-    ]
+      "Mil·lèsimes",
+      "Unitats"
+    ],
+    "resposta_correcta": "Centèsimes"
   },
   {
     "id": "5è_mat-5-1_q2",
@@ -8579,6 +8580,130 @@ const QUESTIONS = [
     "explicacio": "3 × 2,50 = 7,50 €, que és més de 7 €. Per això l'afirmació és falsa.",
     "pregunta": "Si 1 kg de pomes costa 2,50 €, 3 kg de pomes costen menys de 7 €.",
     "resposta_correcta": false
+  },
+  {
+    "id": "5è_mat-5-8_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "El metre mesura la longitud, el gram la massa, el litre la capacitat i el metre quadrat la superfície.",
+    "pregunta": "Relaciona cada unitat amb el que mesura.",
+    "parelles": [
+      {
+        "a": "Metre (m)",
+        "b": "Longitud"
+      },
+      {
+        "a": "Gram (g)",
+        "b": "Massa"
+      },
+      {
+        "a": "Litre (l)",
+        "b": "Capacitat"
+      },
+      {
+        "a": "Metre quadrat (m²)",
+        "b": "Superfície"
+      }
+    ]
+  },
+  {
+    "id": "5è_mat-5-8_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "1 km = 1000 m. Per tant, 1,5 km = 1,5 × 1000 = 1500 m.",
+    "pregunta": "Quants metres són 1,5 km?",
+    "opcions": [
+      "1500 m",
+      "150 m",
+      "15 m",
+      "15 000 m"
+    ],
+    "resposta_correcta": "1500 m"
+  },
+  {
+    "id": "5è_mat-5-8_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "«Quilo» vol dir mil: 1 kg = 1000 g.",
+    "pregunta": "Un quilogram (1 kg) són 1000 grams.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_mat-5-8_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Les distàncies llargues es mesuren en quilòmetres. El centímetre és massa petit, i els quilograms i els litres no mesuren longituds.",
+    "pregunta": "Quina unitat és la més adequada per mesurar la distància entre dues ciutats?",
+    "opcions": [
+      "El quilòmetre",
+      "El centímetre",
+      "El quilogram",
+      "El litre"
+    ],
+    "resposta_correcta": "El quilòmetre"
+  },
+  {
+    "id": "5è_mat-5-8_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "Ho passem tot a centímetres: 25 mm = 2,5 cm; 3 dm = 30 cm; 40 cm; 1 m = 100 cm. Ordenades: 2,5 < 30 < 40 < 100.",
+    "pregunta": "Ordena les longituds de la més petita a la més gran.",
+    "elements_ordre_correcte": [
+      "25 mm",
+      "3 dm",
+      "40 cm",
+      "1 m"
+    ]
+  },
+  {
+    "id": "5è_mat-5-8_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "2 litres són 2000 mil·lilitres. 2000 ÷ 250 = 8 gots.",
+    "pregunta": "Una ampolla té 2 litres d'aigua. Quants gots de 250 mil·lilitres es poden omplir?",
+    "resposta_correcta": "8",
+    "respostes_acceptades": [
+      "8",
+      "8 gots",
+      "vuit",
+      "vuit gots"
+    ]
   },
   {
     "id": "6è_mat-6-1_q1",
@@ -9797,6 +9922,256 @@ const QUESTIONS = [
     "explicacio": "El to de veu i els gestos són comunicació no verbal, no comunicació escrita.",
     "pregunta": "El to de veu i els gestos són un tipus de comunicació escrita.",
     "resposta_correcta": false
+  },
+  {
+    "id": "5è_cat-5-6_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Entre vocals, el so sonor de «casa» s'escriu amb una sola «s».",
+    "pregunta": "Quina lletra falta? «A la ca_a de la meva àvia hi ha un jardí molt gran.»",
+    "opcions": [
+      "s",
+      "ss",
+      "ç",
+      "z"
+    ],
+    "resposta_correcta": "s"
+  },
+  {
+    "id": "5è_cat-5-6_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Entre vocals, el so sord de «passar» s'escriu amb «ss».",
+    "pregunta": "Quina lletra falta? «Hem de pa_ar el carrer pel pas de vianants.»",
+    "opcions": [
+      "ss",
+      "s",
+      "ç",
+      "z"
+    ],
+    "resposta_correcta": "ss"
+  },
+  {
+    "id": "5è_cat-5-6_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "La «ç» només va davant de «a», «o», «u» o a final de paraula. Davant de «e» i «i» s'escriu «c».",
+    "pregunta": "La lletra «ç» es pot escriure davant de «e» i de «i».",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_cat-5-6_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "«Plaça» porta «ç» davant de «a»; «zero» comença amb so sonor i porta «z»; «rosa» té so sonor entre vocals (s); «grossa» té so sord entre vocals (ss).",
+    "pregunta": "Relaciona cada paraula amb la lletra que hi falta.",
+    "parelles": [
+      {
+        "a": "pla_a (lloc ample d'un poble)",
+        "b": "ç"
+      },
+      {
+        "a": "_ero (el número 0)",
+        "b": "z"
+      },
+      {
+        "a": "ro_a (una flor)",
+        "b": "s"
+      },
+      {
+        "a": "gro_a (de mida gran)",
+        "b": "ss"
+      }
+    ]
+  },
+  {
+    "id": "5è_cat-5-6_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Cinema» comença amb so sord davant de «i» i s'escriu amb «c». La «ç» no va mai davant de «i».",
+    "pregunta": "Quina paraula està ben escrita?",
+    "opcions": [
+      "cinema",
+      "sinema",
+      "çinema",
+      "zinema"
+    ],
+    "resposta_correcta": "cinema"
+  },
+  {
+    "id": "5è_cat-5-6_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "El número 12 s'escriu «dotze», amb «z» després de la «t».",
+    "pregunta": "Escriu en lletres el número 12.",
+    "resposta_correcta": "dotze",
+    "respostes_acceptades": [
+      "dotze"
+    ]
+  },
+  {
+    "id": "5è_cat-5-7_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "És una pregunta, i les preguntes acaben amb el signe d'interrogació.",
+    "pregunta": "Quin signe falta al final? «Quants anys tens_»",
+    "opcions": [
+      "?",
+      "!",
+      ".",
+      ","
+    ],
+    "resposta_correcta": "?"
+  },
+  {
+    "id": "5è_cat-5-7_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "En una enumeració, els elements se separen amb comes, i davant de la «i» de l'últim element no hi va coma.",
+    "pregunta": "Quina oració està ben puntuada?",
+    "opcions": [
+      "He comprat llet, ous i farina.",
+      "He comprat llet ous, i farina.",
+      "He comprat, llet, ous i farina.",
+      "He comprat llet, ous, i, farina."
+    ],
+    "resposta_correcta": "He comprat llet, ous i farina."
+  },
+  {
+    "id": "5è_cat-5-7_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Després d'un punt comença una oració nova, i la primera paraula va amb majúscula.",
+    "pregunta": "Després d'un punt que tanca una oració, la paraula següent comença amb majúscula.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_cat-5-7_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "El punt tanca l'oració, l'interrogant marca la pregunta, els dos punts anuncien una llista i el guió introdueix el que diu un personatge.",
+    "pregunta": "Relaciona cada signe amb la seva funció.",
+    "parelles": [
+      {
+        "a": ".",
+        "b": "Es posa al final d'una oració que explica alguna cosa"
+      },
+      {
+        "a": "?",
+        "b": "Indica que es fa una pregunta"
+      },
+      {
+        "a": ":",
+        "b": "Va abans d'una llista de coses"
+      },
+      {
+        "a": "—",
+        "b": "Indica que parla un personatge"
+      }
+    ]
+  },
+  {
+    "id": "5è_cat-5-7_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El nom de la persona a qui parlem se separa amb una coma: «Lluís, vine a sopar.»",
+    "pregunta": "On ha d'anar la coma?",
+    "opcions": [
+      "Lluís, vine a sopar.",
+      "Lluís vine, a sopar.",
+      "Lluís vine a, sopar.",
+      "Lluís vine a sopar,."
+    ],
+    "resposta_correcta": "Lluís, vine a sopar."
+  },
+  {
+    "id": "5è_cat-5-7_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "És una exclamació, i les exclamacions acaben amb el signe d'exclamació (!).",
+    "pregunta": "Quin signe de puntuació falta al final? «Quina sorpresa tan bonica_»",
+    "resposta_correcta": "!",
+    "respostes_acceptades": [
+      "!",
+      "exclamació",
+      "signe d'exclamació",
+      "el signe d'exclamació",
+      "un signe d'exclamació",
+      "signe d'admiració",
+      "admiració"
+    ]
   },
   {
     "id": "6è_cat-6-1_q1",
@@ -11018,6 +11393,234 @@ const QUESTIONS = [
     ]
   },
   {
+    "id": "5è_cas-5-6_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Veloz» significa lo mismo que «rápido», así que es un sinónimo. «Rapidez» es de la misma familia, pero no es sinónimo.",
+    "pregunta": "¿Cuál es un sinónimo de «rápido»?",
+    "opcions": [
+      "veloz",
+      "lento",
+      "rapidez",
+      "alto"
+    ],
+    "resposta_correcta": "veloz"
+  },
+  {
+    "id": "5è_cas-5-6_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Lo contrario de «ancho» es «estrecho». «Anchura» es de la misma familia y «amplio» es un sinónimo.",
+    "pregunta": "¿Cuál es el antónimo de «ancho»?",
+    "opcions": [
+      "estrecho",
+      "anchura",
+      "amplio",
+      "largo"
+    ],
+    "resposta_correcta": "estrecho"
+  },
+  {
+    "id": "5è_cas-5-6_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Las tres palabras comparten la raíz «zapat-», así que son de la misma familia.",
+    "pregunta": "«Zapato», «zapatero» y «zapatería» son de la misma familia de palabras.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_cas-5-6_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Son sinónimos: significan lo mismo o casi lo mismo.",
+    "pregunta": "Relaciona cada palabra con su sinónimo.",
+    "parelles": [
+      {
+        "a": "empezar",
+        "b": "comenzar"
+      },
+      {
+        "a": "cara",
+        "b": "rostro"
+      },
+      {
+        "a": "terminar",
+        "b": "acabar"
+      },
+      {
+        "a": "coche",
+        "b": "automóvil"
+      }
+    ]
+  },
+  {
+    "id": "5è_cas-5-6_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Marinero», «submarino» y «maremoto» vienen de «mar». «Martillo» empieza igual, pero no tiene nada que ver con el mar.",
+    "pregunta": "¿Qué palabra NO es de la familia de «mar»?",
+    "opcions": [
+      "martillo",
+      "marinero",
+      "submarino",
+      "maremoto"
+    ],
+    "resposta_correcta": "martillo"
+  },
+  {
+    "id": "5è_cas-5-6_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "Con el prefijo «im-», «posible» se convierte en su antónimo: «imposible».",
+    "pregunta": "Escribe el antónimo de «posible» añadiendo el prefijo «im-».",
+    "resposta_correcta": "imposible",
+    "respostes_acceptades": [
+      "imposible"
+    ]
+  },
+  {
+    "id": "5è_cas-5-7_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Que la Luna gira alrededor de la Tierra se puede comprobar: es un hecho. Las otras frases dicen lo que piensa alguien.",
+    "pregunta": "¿Cuál de estas frases es un hecho?",
+    "opcions": [
+      "La Luna gira alrededor de la Tierra.",
+      "El fútbol es el deporte más divertido.",
+      "Los lunes son aburridos.",
+      "Creo que mañana hará buen tiempo."
+    ],
+    "resposta_correcta": "La Luna gira alrededor de la Tierra."
+  },
+  {
+    "id": "5è_cas-5-7_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Que unas películas sean «las mejores» depende de los gustos de cada uno: es una opinión. Las otras frases se pueden comprobar.",
+    "pregunta": "¿Cuál de estas frases es una opinión?",
+    "opcions": [
+      "Las películas de miedo son las mejores.",
+      "Barcelona está en Cataluña.",
+      "Un año tiene doce meses.",
+      "El agua hierve a 100 grados centígrados."
+    ],
+    "resposta_correcta": "Las películas de miedo son las mejores."
+  },
+  {
+    "id": "5è_cas-5-7_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "«Pienso que» indica que es lo que piensa una persona, y otra puede pensar diferente.",
+    "pregunta": "«Pienso que leer es divertido» es una opinión.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_cas-5-7_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«A mi parecer» presenta lo que piensa quien habla, igual que «en mi opinión».",
+    "pregunta": "¿Qué expresión sirve para dar una opinión?",
+    "opcions": [
+      "A mi parecer",
+      "Según el diccionario",
+      "El año pasado",
+      "Cada día"
+    ],
+    "resposta_correcta": "A mi parecer"
+  },
+  {
+    "id": "5è_cas-5-7_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Que un colegio sea «el más bonito» no se puede comprobar: es una opinión.",
+    "pregunta": "«Mi colegio es el más bonito del mundo» es un hecho.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_cas-5-7_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "«Emocionante» es un adjetivo que valora la película. Otra persona podría pensar que no lo es.",
+    "pregunta": "En la frase «Creo que la película es emocionante», ¿qué adjetivo expresa una valoración?",
+    "resposta_correcta": "emocionante",
+    "respostes_acceptades": [
+      "emocionante",
+      "es emocionante"
+    ]
+  },
+  {
     "id": "6è_cas-6-1_q1",
     "curs": "6è",
     "cicle": "superior",
@@ -12203,6 +12806,247 @@ const QUESTIONS = [
     "resposta_correcta": "Once upon a time, there was a small village."
   },
   {
+    "id": "5è_eng-5-6_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "The present continuous is «am / is / are» + verb with -ing: «She is dancing».",
+    "pregunta": "Ana is moving to the music. Choose the correct sentence about her.",
+    "opcions": [
+      "She is dancing now.",
+      "She dancing now.",
+      "She is dance now.",
+      "She are dancing now."
+    ],
+    "resposta_correcta": "She is dancing now."
+  },
+  {
+    "id": "5è_eng-5-6_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "«Look!» tells us it is happening now: «The baby is crying».",
+    "pregunta": "Complete: «Look! The baby ___ (cry).» Write two words.",
+    "resposta_correcta": "is crying",
+    "respostes_acceptades": [
+      "is crying",
+      "'s crying",
+      "’s crying"
+    ]
+  },
+  {
+    "id": "5è_eng-5-6_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "«am» + «eating» is the present continuous, and «now» tells us it is happening at this moment.",
+    "pregunta": "«I am eating an apple now» is in the present continuous.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_eng-5-6_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "We say «I am», «she is» and «they are».",
+    "pregunta": "Match each subject with the correct form of «be».",
+    "parelles": [
+      {
+        "a": "I",
+        "b": "am"
+      },
+      {
+        "a": "She",
+        "b": "is"
+      },
+      {
+        "a": "They",
+        "b": "are"
+      }
+    ]
+  },
+  {
+    "id": "5è_eng-5-6_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Swim» is short and ends in vowel + consonant, so the «m» doubles: «swimming».",
+    "pregunta": "What is the -ing form of «swim»?",
+    "opcions": [
+      "swimming",
+      "swiming",
+      "swimeing",
+      "swims"
+    ],
+    "resposta_correcta": "swimming"
+  },
+  {
+    "id": "5è_eng-5-6_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "In questions, «Are» goes before the subject: «Are you watching TV?».",
+    "pregunta": "Order the words to make a question.",
+    "elements_ordre_correcte": [
+      "Are",
+      "you",
+      "watching",
+      "TV"
+    ]
+  },
+  {
+    "id": "5è_eng-5-7_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "You buy bread at the «bakery».",
+    "pregunta": "Where do you buy bread?",
+    "opcions": [
+      "At the bakery",
+      "At the butcher's",
+      "At the library",
+      "At the chemist's"
+    ],
+    "resposta_correcta": "At the bakery"
+  },
+  {
+    "id": "5è_eng-5-7_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "To ask the price, we say «How much is it?».",
+    "pregunta": "You want to know the price of a T-shirt. What do you ask?",
+    "opcions": [
+      "How much is it?",
+      "How many is it?",
+      "How old is it?",
+      "Where is it?"
+    ],
+    "resposta_correcta": "How much is it?"
+  },
+  {
+    "id": "5è_eng-5-7_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "To ask for the price, we say «How much is it?». «Here you are» is what we say when we give something to someone.",
+    "pregunta": "You say «Here you are» when you ask for the price.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_eng-5-7_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "We say «a bar of chocolate», «a loaf of bread», «a bowl of soup» and «a bottle of juice».",
+    "pregunta": "Match each quantity with the food.",
+    "parelles": [
+      {
+        "a": "a bar of",
+        "b": "chocolate"
+      },
+      {
+        "a": "a loaf of",
+        "b": "bread"
+      },
+      {
+        "a": "a bowl of",
+        "b": "soup"
+      },
+      {
+        "a": "a bottle of",
+        "b": "juice"
+      }
+    ]
+  },
+  {
+    "id": "5è_eng-5-7_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "€3.50 is «three euros fifty».",
+    "pregunta": "How do you say €3.50 in English?",
+    "opcions": [
+      "three euros fifty",
+      "thirty-five euros",
+      "three euros five",
+      "three hundred and fifty euros"
+    ],
+    "resposta_correcta": "three euros fifty"
+  },
+  {
+    "id": "5è_eng-5-7_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "To ask for something politely in a shop, we say «Can I have…, please?».",
+    "pregunta": "Complete: «Can I h___ two apples, please?» Write the whole word.",
+    "resposta_correcta": "have",
+    "respostes_acceptades": [
+      "have"
+    ]
+  },
+  {
     "id": "6è_eng-6-1_q1",
     "curs": "6è",
     "cicle": "superior",
@@ -13382,6 +14226,265 @@ const QUESTIONS = [
     "resposta_correcta": false
   },
   {
+    "id": "5è_nat-5-6_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Quan el cos es posa en alerta (tremolor, cor accelerat) davant d'una cosa que ens preocupa, sentim por. Aquests nervis abans d'un examen són una forma de por.",
+    "pregunta": "La Júlia té un examen demà. Li tremolen les mans i el cor li va de pressa. Quina emoció sent, probablement?",
+    "opcions": [
+      "La por",
+      "L'alegria",
+      "El fàstic",
+      "La sorpresa"
+    ],
+    "resposta_correcta": "La por"
+  },
+  {
+    "id": "5è_nat-5-6_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Totes les emocions són normals, també la ràbia. El que importa és què en fem.",
+    "pregunta": "Sentir ràbia de vegades és normal.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_nat-5-6_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Tenir empatia és posar-se al lloc de l'altre: entendre que està trist i fer-li costat.",
+    "pregunta": "En Marc veu que un company plora perquè s'ha perdut el seu gos. Què vol dir tenir empatia en aquesta situació?",
+    "opcions": [
+      "Intentar entendre com se sent i fer-li costat",
+      "Riure's d'ell perquè plora",
+      "Fer veure que no l'ha vist",
+      "Dir-li que no n'hi ha per tant"
+    ],
+    "resposta_correcta": "Intentar entendre com se sent i fer-li costat"
+  },
+  {
+    "id": "5è_nat-5-6_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Guanyar dona alegria, que un amic se'n vagi lluny fa tristesa, un soroll estrany a les fosques fa por i un cabell a la sopa fa fàstic.",
+    "pregunta": "Relaciona cada emoció amb la situació que la pot provocar.",
+    "parelles": [
+      {
+        "a": "Alegria",
+        "b": "Guanyes el partit amb el teu equip"
+      },
+      {
+        "a": "Tristesa",
+        "b": "El teu millor amic se'n va a viure lluny"
+      },
+      {
+        "a": "Por",
+        "b": "Sents un soroll estrany a les fosques"
+      },
+      {
+        "a": "Fàstic",
+        "b": "Trobes un cabell a la sopa"
+      }
+    ]
+  },
+  {
+    "id": "5è_nat-5-6_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Respirar a poc a poc ajuda el cos a calmar-se. Cridar, trencar coses o insultar fa més mal i no soluciona res.",
+    "pregunta": "Quina és una bona manera de calmar-te quan estàs molt enfadat?",
+    "opcions": [
+      "Fer respiracions lentes i profundes",
+      "Cridar i donar cops",
+      "Trencar alguna cosa",
+      "Insultar qui t'ha fet enfadar"
+    ],
+    "resposta_correcta": "Fer respiracions lentes i profundes"
+  },
+  {
+    "id": "5è_nat-5-6_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "Quan alguna cosa ens fa molt contents, sentim alegria.",
+    "pregunta": "Com es diu l'emoció que sentim quan una cosa ens fa molt contents?",
+    "resposta_correcta": "alegria",
+    "respostes_acceptades": [
+      "alegria",
+      "l'alegria",
+      "l’alegria",
+      "felicitat",
+      "la felicitat",
+      "joia",
+      "contentesa"
+    ]
+  },
+  {
+    "id": "5è_nat-5-7_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Una contrasenya segura és llarga i barreja majúscules, minúscules, números i símbols.",
+    "pregunta": "Quina d'aquestes contrasenyes és més segura?",
+    "opcions": [
+      "Gat$Blau27!Lluna",
+      "123456",
+      "maria",
+      "contrasenya"
+    ],
+    "resposta_correcta": "Gat$Blau27!Lluna"
+  },
+  {
+    "id": "5è_nat-5-7_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "L'adreça és una dada personal: no l'has de donar a desconeguts, encara que semblin simpàtics.",
+    "pregunta": "És segur enviar l'adreça de casa teva a una persona que has conegut en un joc en línia.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_nat-5-7_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Els missatges que prometen premis i demanen dades solen ser enganys. No hi facis clic i avisa un adult.",
+    "pregunta": "Et surt un missatge: «Has guanyat una tauleta! Escriu aquí les dades dels teus pares.» Què has de fer?",
+    "opcions": [
+      "No fer-hi clic i avisar un adult",
+      "Escriure-hi les dades ràpidament",
+      "Enviar-lo a tots els amics",
+      "Fer-hi clic per comprovar si és veritat"
+    ],
+    "resposta_correcta": "No fer-hi clic i avisar un adult"
+  },
+  {
+    "id": "5è_nat-5-7_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Davant d'insults, guarda-ho i explica-ho; el telèfon és una dada personal i no s'ha de donar; les notícies, comprova-les; i després de molta estona de pantalla, fes una pausa.",
+    "pregunta": "Relaciona cada situació amb el que cal fer.",
+    "parelles": [
+      {
+        "a": "Algú t'insulta en un xat",
+        "b": "Guardar-ho i explicar-ho a un adult"
+      },
+      {
+        "a": "En un joc et demanen el número de telèfon",
+        "b": "No donar-lo"
+      },
+      {
+        "a": "Llegeixes una notícia increïble",
+        "b": "Comprovar-la en llocs fiables"
+      },
+      {
+        "a": "Fa dues hores que jugues",
+        "b": "Fer una pausa"
+      }
+    ]
+  },
+  {
+    "id": "5è_nat-5-7_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El teu personatge preferit no diu qui ets ni on vius. L'adreça, el telèfon i l'escola són dades personals.",
+    "pregunta": "Quina d'aquestes dades no diu qui ets ni on vius?",
+    "opcions": [
+      "El teu personatge preferit de dibuixos animats",
+      "L'adreça de casa",
+      "El número de telèfon",
+      "El nom de la teva escola"
+    ],
+    "resposta_correcta": "El teu personatge preferit de dibuixos animats"
+  },
+  {
+    "id": "5è_nat-5-7_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "L'assetjament que es fa per internet o pel mòbil s'anomena ciberassetjament.",
+    "pregunta": "Com es diu l'assetjament que es fa a través d'internet o del mòbil?",
+    "resposta_correcta": "ciberassetjament",
+    "respostes_acceptades": [
+      "ciberassetjament",
+      "el ciberassetjament",
+      "ciber-assetjament",
+      "ciber assetjament",
+      "ciberbullying",
+      "cyberbullying",
+      "assetjament digital",
+      "assetjament en línia",
+      "assetjament per internet",
+      "assetjament virtual"
+    ]
+  },
+  {
     "id": "6è_nat-6-1_q1",
     "curs": "6è",
     "cicle": "superior",
@@ -14527,6 +15630,260 @@ const QUESTIONS = [
     "explicacio": "A Catalunya i a l'Estat espanyol hi conviuen diverses llengües i cultures.",
     "pregunta": "A Catalunya i a l'Estat espanyol conviuen diverses llengües i cultures.",
     "resposta_correcta": true
+  },
+  {
+    "id": "5è_soc-5-6_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "La rotació és la volta que fa la Terra sobre ella mateixa, i dura unes 24 hores: un dia.",
+    "pregunta": "Quant tarda la Terra a fer una volta sencera sobre ella mateixa?",
+    "opcions": [
+      "Unes 24 hores",
+      "365 dies",
+      "Un mes",
+      "Una setmana"
+    ],
+    "resposta_correcta": "Unes 24 hores"
+  },
+  {
+    "id": "5è_soc-5-6_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "La Lluna no fa llum: reflecteix la llum del Sol.",
+    "pregunta": "La Lluna no fa llum pròpia: la llum que en veiem és la del Sol reflectida.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_soc-5-6_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Amb la rotació, la part de la Terra que mira el Sol és de dia i l'altra és de nit.",
+    "pregunta": "Quin moviment de la Terra provoca el dia i la nit?",
+    "opcions": [
+      "La rotació",
+      "La translació",
+      "El moviment de la Lluna",
+      "El moviment del Sol al voltant de la Terra"
+    ],
+    "resposta_correcta": "La rotació"
+  },
+  {
+    "id": "5è_soc-5-6_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "El Sol és una estrella, la Terra un planeta, la Lluna un satèl·lit i la Via Làctia una galàxia.",
+    "pregunta": "Relaciona cada nom amb el que és.",
+    "parelles": [
+      {
+        "a": "El Sol",
+        "b": "Estrella"
+      },
+      {
+        "a": "La Terra",
+        "b": "Planeta"
+      },
+      {
+        "a": "La Lluna",
+        "b": "Satèl·lit"
+      },
+      {
+        "a": "La Via Làctia",
+        "b": "Galàxia"
+      }
+    ]
+  },
+  {
+    "id": "5è_soc-5-6_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Júpiter és un planeta exterior, gegant i format sobretot per gasos. Mart, Venus i Mercuri són planetes interiors i rocosos.",
+    "pregunta": "Quin d'aquests planetes és un gegant format sobretot per gasos?",
+    "opcions": [
+      "Júpiter",
+      "Mart",
+      "Venus",
+      "Mercuri"
+    ],
+    "resposta_correcta": "Júpiter"
+  },
+  {
+    "id": "5è_soc-5-6_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "El sistema solar és dins de la Via Làctia.",
+    "pregunta": "Com es diu la galàxia on hi ha el sistema solar?",
+    "resposta_correcta": "Via Làctia",
+    "respostes_acceptades": [
+      "Via Làctia",
+      "la Via Làctia",
+      "Camí de Sant Jaume",
+      "el Camí de Sant Jaume"
+    ]
+  },
+  {
+    "id": "5è_soc-5-7_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Qui arriba d'un altre país per viure aquí és un immigrant.",
+    "pregunta": "La Daniela va néixer a Colòmbia i ara viu a Girona. Per a Catalunya, què és?",
+    "opcions": [
+      "Una immigrant",
+      "Una emigrant",
+      "Una turista",
+      "Una visitant"
+    ],
+    "resposta_correcta": "Una immigrant"
+  },
+  {
+    "id": "5è_soc-5-7_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Les ciutats (zones urbanes) tenen més serveis que els pobles petits (zones rurals).",
+    "pregunta": "A les zones rurals hi ha més serveis (hospitals, transport…) que a les ciutats.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_soc-5-7_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Si neixen més persones de les que moren, la població creix: 30 − 10 = 20 persones més.",
+    "pregunta": "En un poble hi ha hagut 30 naixements i 10 morts aquest any. Sense comptar les migracions, què ha passat amb la població?",
+    "opcions": [
+      "Ha augmentat",
+      "Ha disminuït",
+      "S'ha quedat igual",
+      "Ha baixat a la meitat"
+    ],
+    "resposta_correcta": "Ha augmentat"
+  },
+  {
+    "id": "5è_soc-5-7_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Les persones migren per trobar feina, per estudiar, per reunir-se amb la família o per fugir de guerres i desastres.",
+    "pregunta": "Relaciona cada cas amb el motiu de la migració.",
+    "parelles": [
+      {
+        "a": "En Joan se'n va a viure a Alemanya perquè l'han contractat en una fàbrica",
+        "b": "Trobar feina"
+      },
+      {
+        "a": "La Lúcia se'n va a viure a Barcelona per fer la carrera a la universitat",
+        "b": "Estudiar"
+      },
+      {
+        "a": "Una família surt del seu país perquè hi ha una guerra",
+        "b": "Fugir d'una guerra o d'un desastre"
+      },
+      {
+        "a": "L'Ahmed va a viure amb els seus pares, que ja viuen aquí",
+        "b": "Reunir-se amb la família"
+      }
+    ]
+  },
+  {
+    "id": "5è_soc-5-7_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El padró municipal és la llista dels habitants de cada municipi.",
+    "pregunta": "Quin document recull la llista d'habitants de cada municipi?",
+    "opcions": [
+      "El padró municipal",
+      "El passaport",
+      "El carnet de la biblioteca",
+      "El llibre de text"
+    ],
+    "resposta_correcta": "El padró municipal"
+  },
+  {
+    "id": "5è_soc-5-7_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "Qui se'n va del seu país per viure en un altre és un emigrant per al país d'on surt.",
+    "pregunta": "Per al país que deixa, com s'anomena la persona que se'n va a viure a un altre país?",
+    "resposta_correcta": "emigrant",
+    "respostes_acceptades": [
+      "emigrant",
+      "un emigrant",
+      "una emigrant",
+      "l'emigrant",
+      "l’emigrant",
+      "emigrants",
+      "persona emigrant",
+      "una persona emigrant"
+    ]
   },
   {
     "id": "6è_soc-6-1_q1",
@@ -15893,6 +17250,137 @@ const QUESTIONS = [
     ]
   },
   {
+    "id": "5è_mat-5-8_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Primer ho passem tot a la mateixa unitat: 750 g = 0,75 kg. Després sumem: 2,5 + 0,75 = 3,25 kg.",
+    "pregunta": "Quant pesen en total un meló de 2,5 kg i una bossa de 750 g?",
+    "opcions": [
+      "3,25 kg",
+      "752,5 g",
+      "10 kg",
+      "3,25 g"
+    ],
+    "resposta_correcta": "3,25 kg"
+  },
+  {
+    "id": "5è_mat-5-8_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "0,45 l són 450 ml, i 450 ml és menys que 500 ml. Per tant, és fals.",
+    "pregunta": "0,45 l és més que 500 ml.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_mat-5-8_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Per passar de mil·lilitres a litres es divideix entre 1000: 3500 ÷ 1000 = 3,5 l.",
+    "pregunta": "Una garrafa té 3500 ml d'aigua. Quants litres són?",
+    "opcions": [
+      "3,5 l",
+      "35 l",
+      "0,35 l",
+      "350 l"
+    ],
+    "resposta_correcta": "3,5 l"
+  },
+  {
+    "id": "5è_mat-5-8_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Multiplica segons les unitats que saltis: 2 m = 200 cm (×100), 3 kg = 3000 g (×1000), 5 l = 5000 ml (×1000) i 4 km = 4000 m (×1000).",
+    "pregunta": "Relaciona cada unitat amb la quantitat equivalent.",
+    "parelles": [
+      {
+        "a": "2 m",
+        "b": "200 cm"
+      },
+      {
+        "a": "3 kg",
+        "b": "3000 g"
+      },
+      {
+        "a": "5 l",
+        "b": "5000 ml"
+      },
+      {
+        "a": "4 km",
+        "b": "4000 m"
+      }
+    ]
+  },
+  {
+    "id": "5è_mat-5-8_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "Cada dia fa 750 + 750 = 1500 m. En 5 dies: 1500 × 5 = 7500 m.",
+    "pregunta": "La Marta camina 750 m per anar a l'escola i 750 m per tornar a casa. Quants metres camina en 5 dies d'escola?",
+    "resposta_correcta": "7500",
+    "respostes_acceptades": [
+      "7500",
+      "7.500",
+      "7 500",
+      "7500 m",
+      "7.500 m",
+      "7 500 m",
+      "7500m",
+      "7500 metres",
+      "7.500 metres",
+      "7 500 metres"
+    ]
+  },
+  {
+    "id": "5è_mat-5-8_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Per passar de metres a centímetres es multiplica per 100: 2,3 × 100 = 230 cm.",
+    "pregunta": "Quina mesura és igual que 2,3 m?",
+    "opcions": [
+      "230 cm",
+      "23 cm",
+      "2300 cm",
+      "0,23 cm"
+    ],
+    "resposta_correcta": "230 cm"
+  },
+  {
     "id": "5è_cat-5-1_d_q1",
     "curs": "5è",
     "cicle": "superior",
@@ -16469,6 +17957,238 @@ const QUESTIONS = [
     "resposta_correcta": true
   },
   {
+    "id": "5è_cat-5-6_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Casa» (s sonora entre vocals), «passeig» (ss sorda entre vocals) i «plaça» (ç davant de a).",
+    "pregunta": "Quina sèrie de paraules està ben escrita?",
+    "opcions": [
+      "casa, passeig, plaça",
+      "cassa, paseig, plaza",
+      "casa, paseig, plassa",
+      "caza, passeig, placa"
+    ],
+    "resposta_correcta": "casa, passeig, plaça"
+  },
+  {
+    "id": "5è_cat-5-6_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "«Començar» porta «ç» davant de «a», però a «comencem» va davant de «e» i es canvia per «c».",
+    "pregunta": "A «comencem» s'escriu «c» i no «ç» perquè va davant de «e».",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_cat-5-6_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Zebra» comença amb so sonor i s'escriu amb «z». A les altres no hi va «z»: «passar», «plaça» i «cosa».",
+    "pregunta": "En quina paraula falta una «z»?",
+    "opcions": [
+      "_ebra",
+      "pa_ar",
+      "pla_a",
+      "co_a"
+    ],
+    "resposta_correcta": "_ebra"
+  },
+  {
+    "id": "5è_cat-5-6_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Entre vocals, una «s» sona sonora i una «ss» sona sorda, i això canvia el significat: «rosa» i «rossa», «presa» i «pressa».",
+    "pregunta": "Relaciona cada paraula amb el seu significat.",
+    "parelles": [
+      {
+        "a": "rosa",
+        "b": "Una flor"
+      },
+      {
+        "a": "rossa",
+        "b": "De cabells clars"
+      },
+      {
+        "a": "presa",
+        "b": "Mur que atura l'aigua d'un riu"
+      },
+      {
+        "a": "pressa",
+        "b": "Quan has de fer una cosa molt ràpid"
+      }
+    ]
+  },
+  {
+    "id": "5è_cat-5-6_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "El femení de «gros» és «grossa»: entre vocals, el so sord s'escriu amb «ss».",
+    "pregunta": "Escriu el femení de «gros».",
+    "resposta_correcta": "grossa",
+    "respostes_acceptades": [
+      "grossa",
+      "una grossa",
+      "la grossa"
+    ]
+  },
+  {
+    "id": "5è_cat-5-6_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "A «braços» la «ç» va davant de «o», així que es manté.",
+    "pregunta": "Quin és el plural de «braç»?",
+    "opcions": [
+      "braços",
+      "bracos",
+      "brassos",
+      "braçes"
+    ],
+    "resposta_correcta": "braços"
+  },
+  {
+    "id": "5è_cat-5-7_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Els dos punts van després de la paraula que anuncia la llista («tres coses») i abans dels elements.",
+    "pregunta": "Quina oració fa servir bé els dos punts?",
+    "opcions": [
+      "A la motxilla porto tres coses: llibres, llapis i l'esmorzar.",
+      "A la motxilla: porto tres coses llibres, llapis i l'esmorzar.",
+      "A la motxilla porto tres: coses, llibres, llapis i l'esmorzar.",
+      "A la motxilla porto tres coses llibres: llapis i l'esmorzar."
+    ],
+    "resposta_correcta": "A la motxilla porto tres coses: llibres, llapis i l'esmorzar."
+  },
+  {
+    "id": "5è_cat-5-7_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "En català, normalment el signe d'interrogació només es posa al final de la pregunta. En castellà, en canvi, es posa al principi i al final.",
+    "pregunta": "En català, normalment el signe d'interrogació es posa al principi i al final de la pregunta, com en castellà.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_cat-5-7_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Cada intervenció comença amb un guió, el signe d'interrogació va just després de la pregunta i un altre guió introdueix les paraules del narrador.",
+    "pregunta": "Quina és la manera correcta d'escriure aquesta frase d'un diàleg?",
+    "opcions": [
+      "—Vols jugar? —va preguntar la Laia.",
+      "Vols jugar? va preguntar la Laia.",
+      "—Vols jugar —va preguntar la Laia?",
+      "Vols jugar —va preguntar? la Laia."
+    ],
+    "resposta_correcta": "—Vols jugar? —va preguntar la Laia."
+  },
+  {
+    "id": "5è_cat-5-7_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Aquí els punts suspensius mostren que qui parla dubta i fa una pausa.",
+    "pregunta": "Què indiquen els punts suspensius a «Doncs jo... no ho sé»?",
+    "opcions": [
+      "Que qui parla dubta i fa una pausa",
+      "Que és una pregunta",
+      "Que ve una enumeració",
+      "Que s'acaba el diàleg"
+    ],
+    "resposta_correcta": "Que qui parla dubta i fa una pausa"
+  },
+  {
+    "id": "5è_cat-5-7_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "És una enumeració: «lleons» i «girafes» se separen amb una coma, i davant de la «i» no n'hi va cap.",
+    "pregunta": "Quin signe de puntuació falta? «Al zoo hem vist lleons_ girafes i elefants.»",
+    "resposta_correcta": "coma",
+    "respostes_acceptades": [
+      "coma",
+      "una coma",
+      "la coma",
+      ","
+    ]
+  },
+  {
+    "id": "5è_cat-5-7_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "«Pau» és la persona a qui parlem, i per això s'ha de separar amb una coma: «Vine aquí, Pau».",
+    "pregunta": "A l'oració «Vine aquí Pau» falta una coma abans de «Pau».",
+    "resposta_correcta": true
+  },
+  {
     "id": "5è_cas-5-1_d_q1",
     "curs": "5è",
     "cicle": "superior",
@@ -17027,6 +18747,242 @@ const QUESTIONS = [
       "¡Haber quién gana!"
     ],
     "resposta_correcta": "Tiene que haber más sillas"
+  },
+  {
+    "id": "5è_cas-5-6_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Flor» es la palabra primitiva: de ella salen las derivadas «florero», «floristería» y «florecer».",
+    "pregunta": "¿Cuál es la palabra primitiva de la familia de «florero», «floristería» y «florecer»?",
+    "opcions": [
+      "flor",
+      "florero",
+      "floristería",
+      "florecer"
+    ],
+    "resposta_correcta": "flor"
+  },
+  {
+    "id": "5è_cas-5-6_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Son del mismo tema (material escolar), pero no comparten raíz: forman un campo semántico, no una familia de palabras.",
+    "pregunta": "«Lápiz», «goma» y «regla» forman una familia de palabras.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_cas-5-6_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El antónimo de «ordenado» se forma con el prefijo «des-»: «desordenado». «Ordenador» y «ordenar» son de la misma familia, y «organizado» es un sinónimo.",
+    "pregunta": "¿Cuál es el antónimo correcto de «ordenado»?",
+    "opcions": [
+      "desordenado",
+      "ordenador",
+      "organizado",
+      "ordenar"
+    ],
+    "resposta_correcta": "desordenado"
+  },
+  {
+    "id": "5è_cas-5-6_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Fácil» es sinónimo de «sencillo» y la frase sigue diciendo lo mismo. «Difícil» es el antónimo y «sencillez» es un nombre de la misma familia.",
+    "pregunta": "¿Qué palabra puede sustituir a «sencillo» sin cambiar el significado de la frase «El examen fue sencillo»?",
+    "opcions": [
+      "fácil",
+      "difícil",
+      "largo",
+      "sencillez"
+    ],
+    "resposta_correcta": "fácil"
+  },
+  {
+    "id": "5è_cas-5-6_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "La persona que hace pan es el «panadero» (o la «panadera»), una palabra derivada de «pan» con el sufijo «-ero».",
+    "pregunta": "Escribe la palabra derivada de «pan» que nombra a la persona que hace pan.",
+    "resposta_correcta": "panadero",
+    "respostes_acceptades": [
+      "panadero",
+      "panadera",
+      "el panadero",
+      "la panadera",
+      "un panadero",
+      "una panadera",
+      "panadero/a",
+      "panadero/panadera"
+    ]
+  },
+  {
+    "id": "5è_cas-5-6_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "«Grande» y «pequeño» son contrarios; «alto» y «elevado» significan lo mismo; «leche» y «lechero» comparten raíz; «leche» y «queso» son del mismo tema, pero no comparten raíz.",
+    "pregunta": "Relaciona cada pareja de palabras con lo que tienen en común.",
+    "parelles": [
+      {
+        "a": "grande / pequeño",
+        "b": "Antónimos"
+      },
+      {
+        "a": "alto / elevado",
+        "b": "Sinónimos"
+      },
+      {
+        "a": "leche / lechero",
+        "b": "Misma familia de palabras"
+      },
+      {
+        "a": "leche / queso",
+        "b": "Mismo campo semántico"
+      }
+    ]
+  },
+  {
+    "id": "5è_cas-5-7_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Los 200 árboles se pueden contar: es un hecho. Que sea «el lugar más agradable» es lo que piensa quien habla.",
+    "pregunta": "Lee: «El parque tiene 200 árboles y es el lugar más agradable del barrio». ¿Qué parte es una opinión?",
+    "opcions": [
+      "«es el lugar más agradable del barrio»",
+      "«El parque tiene 200 árboles»",
+      "Las dos partes",
+      "Ninguna de las dos"
+    ],
+    "resposta_correcta": "«es el lugar más agradable del barrio»"
+  },
+  {
+    "id": "5è_cas-5-7_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Se puede comprobar con un mapa, así que es un hecho, no una opinión.",
+    "pregunta": "«El mar Mediterráneo baña la costa de Cataluña» es un hecho porque se puede comprobar con un mapa.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_cas-5-7_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Deberíamos ir en bici» es una opinión, y «porque no contamina» es un hecho que la justifica.",
+    "pregunta": "¿Qué frase da una opinión y la justifica con un hecho?",
+    "opcions": [
+      "Deberíamos ir en bici porque no contamina.",
+      "La bici tiene dos ruedas.",
+      "Me encanta la bici.",
+      "Ayer fui en bici."
+    ],
+    "resposta_correcta": "Deberíamos ir en bici porque no contamina."
+  },
+  {
+    "id": "5è_cas-5-7_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Que un zumo sea «el más rico del mundo» no se puede comprobar: es una opinión, aunque la diga la empresa en un anuncio.",
+    "pregunta": "Un anuncio dice: «¡El zumo Solbo es el más rico del mundo!». Esta frase es un hecho porque la dice la empresa que lo vende.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_cas-5-7_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "Primero se da la opinión, después los hechos que la justifican («En primer lugar», «Además») y al final la conclusión («Por eso»).",
+    "pregunta": "Ordena las partes de este texto de opinión.",
+    "elements_ordre_correcte": [
+      "Creo que el colegio necesita más árboles.",
+      "En primer lugar, porque dan sombra en verano.",
+      "Además, ayudan a limpiar el aire.",
+      "Por eso, propongo plantar diez árboles este curso."
+    ]
+  },
+  {
+    "id": "5è_cas-5-7_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Los 50 000 habitantes se pueden contar: es un hecho. «Es preciosa» es una valoración de quien habla: es una opinión.",
+    "pregunta": "En la frase «Nuestra ciudad tiene 50 000 habitantes y es preciosa», ¿qué parte es un hecho?",
+    "opcions": [
+      "«tiene 50 000 habitantes»",
+      "«es preciosa»",
+      "Las dos partes",
+      "Ninguna de las dos"
+    ],
+    "resposta_correcta": "«tiene 50 000 habitantes»"
   },
   {
     "id": "5è_eng-5-1_d_q1",
@@ -17614,6 +19570,248 @@ const QUESTIONS = [
     "respostes_acceptades": [
       "because"
     ]
+  },
+  {
+    "id": "5è_eng-5-6_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Run» is short and ends in vowel + consonant, so the «n» doubles: «running».",
+    "pregunta": "Which sentence is spelt correctly?",
+    "opcions": [
+      "The boy is running now.",
+      "The boy is runing now.",
+      "The boy is runnning now.",
+      "The boy is runeing now."
+    ],
+    "resposta_correcta": "The boy is running now."
+  },
+  {
+    "id": "5è_eng-5-6_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Usually» is for routines, so we use the present simple: «My dad usually takes the bus».",
+    "pregunta": "Choose the correct option: «My dad usually ___ the bus to work.»",
+    "opcions": [
+      "takes",
+      "is taking",
+      "take",
+      "taking"
+    ],
+    "resposta_correcta": "takes"
+  },
+  {
+    "id": "5è_eng-5-6_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "To make it negative, add «not» after «is»: «Tom isn't swimming» or «Tom is not swimming».",
+    "pregunta": "Make it negative: «Tom is swimming.» → «Tom ___ swimming.»",
+    "resposta_correcta": "isn't",
+    "respostes_acceptades": [
+      "isn't",
+      "isn’t",
+      "is not",
+      "'s not",
+      "’s not"
+    ]
+  },
+  {
+    "id": "5è_eng-5-6_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "When a verb ends in -e, we drop the «e»: «make» → «making».",
+    "pregunta": "«Makeing» is the correct -ing form of «make».",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_eng-5-6_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Your friends» is plural (they), so the question starts with «Are».",
+    "pregunta": "Complete the question: «___ your friends playing in the park?»",
+    "opcions": [
+      "Are",
+      "Is",
+      "Do",
+      "Am"
+    ],
+    "resposta_correcta": "Are"
+  },
+  {
+    "id": "5è_eng-5-6_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "«Stop» and «get» double the last consonant, «come» drops the «e» and «play» just adds -ing.",
+    "pregunta": "Match each verb with its -ing form.",
+    "parelles": [
+      {
+        "a": "stop",
+        "b": "stopping"
+      },
+      {
+        "a": "come",
+        "b": "coming"
+      },
+      {
+        "a": "play",
+        "b": "playing"
+      },
+      {
+        "a": "get",
+        "b": "getting"
+      }
+    ]
+  },
+  {
+    "id": "5è_eng-5-7_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "We can count eggs, so we use «How many».",
+    "pregunta": "Complete: «How ___ eggs do you need?»",
+    "opcions": [
+      "many",
+      "much",
+      "old",
+      "often"
+    ],
+    "resposta_correcta": "many"
+  },
+  {
+    "id": "5è_eng-5-7_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "We can't count milk, so we use «How much».",
+    "pregunta": "«How much milk do you want?» is correct.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_eng-5-7_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "1 euro 20 + 80 cents = 2 euros.",
+    "pregunta": "Bread costs one euro twenty and milk costs eighty cents. How much is it altogether?",
+    "opcions": [
+      "two euros",
+      "one euro",
+      "two euros twenty",
+      "one euro eighty"
+    ],
+    "resposta_correcta": "two euros"
+  },
+  {
+    "id": "5è_eng-5-7_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "The shop assistant offers help, you ask for what you want, you get it, you ask the price and the assistant tells you.",
+    "pregunta": "Put the dialogue in order.",
+    "elements_ordre_correcte": [
+      "Good morning. Can I help you?",
+      "Yes, can I have a kilo of tomatoes, please?",
+      "Here you are. Anything else?",
+      "No, thanks. How much is it?",
+      "It's two euros."
+    ]
+  },
+  {
+    "id": "5è_eng-5-7_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "The «butcher's» sells meat.",
+    "pregunta": "Which shop sells only meat? Complete: «The ___.»",
+    "resposta_correcta": "butcher's",
+    "respostes_acceptades": [
+      "butcher's",
+      "butchers",
+      "butcher",
+      "butcher’s",
+      "butcher's shop",
+      "the butcher's"
+    ]
+  },
+  {
+    "id": "5è_eng-5-7_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "The «greengrocer's» sells fruit and vegetables.",
+    "pregunta": "Which shop sells fruit and vegetables?",
+    "opcions": [
+      "The greengrocer's",
+      "The butcher's",
+      "The bakery",
+      "The chemist's"
+    ],
+    "resposta_correcta": "The greengrocer's"
   },
   {
     "id": "5è_nat-5-1_d_q1",
@@ -18207,6 +20405,234 @@ const QUESTIONS = [
     "explicacio": "Els trossos continuen sent vidre: no es forma cap substància nova. Canvia la forma, no el material.",
     "pregunta": "Quan trenquem un got de vidre es forma una substància nova.",
     "resposta_correcta": false
+  },
+  {
+    "id": "5è_nat-5-6_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Ser assertiu és dir el que penses o necessites amb respecte. Insultar o amenaçar és agressiu, i callar o amagar-se és passiu. Si continua tot i així, explica-ho a un adult de confiança.",
+    "pregunta": "Un company et demana cada dia el teu entrepà i tu no l'hi vols donar. Quina resposta és assertiva?",
+    "opcions": [
+      "«No vull donar-te el meu entrepà. M'agradaria que no me'l demanessis més.»",
+      "«Ets un pesat! Deixa'm en pau o te'n recordaràs!»",
+      "Donar-li l'entrepà cada dia i no dir-ne res a ningú",
+      "Amagar l'entrepà a la motxilla perquè no el vegi"
+    ],
+    "resposta_correcta": "«No vull donar-te el meu entrepà. M'agradaria que no me'l demanessis més.»"
+  },
+  {
+    "id": "5è_nat-5-6_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Si veus un cas d'assetjament, explica'l a un adult de confiança: no ets un xivato, estàs ajudant. Si ningú no diu res, l'assetjament pot continuar.",
+    "pregunta": "Si veus que un company insulta i deixa de banda un altre cada dia, el millor és no dir res perquè no és problema teu.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_nat-5-6_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "És assetjament quan algú fa mal a una persona una vegada i una altra. Una discussió que s'arregla no ho és. Si alguna cosa et fa sentir malament, encara que no sigui assetjament, també pots explicar-ho a un adult de confiança.",
+    "pregunta": "Quina d'aquestes situacions és assetjament?",
+    "opcions": [
+      "Un grup es riu cada dia d'un nen i no el deixa jugar",
+      "Dos amics discuteixen per un joc i després fan les paus",
+      "Un company no vol fer un treball amb tu una vegada",
+      "Un amic guanya una partida i ho celebra"
+    ],
+    "resposta_correcta": "Un grup es riu cada dia d'un nen i no el deixa jugar"
+  },
+  {
+    "id": "5è_nat-5-6_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "En Pau calla el que pensa (passiu), la Laia crida i fa mal (agressiu) i l'Hugo diu el que vol amb respecte (assertiu).",
+    "pregunta": "Relaciona cada situació amb la manera d'actuar.",
+    "parelles": [
+      {
+        "a": "En Pau diu «val, el que vulguis» encara que no li agrada el pla",
+        "b": "Passiu"
+      },
+      {
+        "a": "La Laia crida «ets un pesat!» i dona un cop de porta",
+        "b": "Agressiu"
+      },
+      {
+        "a": "L'Hugo diu «ara no em ve de gust jugar, potser després»",
+        "b": "Assertiu"
+      }
+    ]
+  },
+  {
+    "id": "5è_nat-5-6_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Les emocions ens donen informació. La por ens avisa que hi pot haver un perill i ens ajuda a protegir-nos.",
+    "pregunta": "Per què és útil sentir por?",
+    "opcions": [
+      "Perquè ens avisa que hi pot haver un perill",
+      "Perquè ens ajuda a aprendre més ràpid",
+      "Perquè ens fa oblidar les coses dolentes",
+      "Perquè ens fa sentir sempre més valents"
+    ],
+    "resposta_correcta": "Perquè ens avisa que hi pot haver un perill"
+  },
+  {
+    "id": "5è_nat-5-6_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Enfadar-se una estona pot passar. El que compta en una amistat sana és que, al final, l'altre respecti la teva decisió.",
+    "pregunta": "Si un amic s'enfada una estona perquè li has dit que no, vol dir que la vostra amistat no és sana.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_nat-5-7_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El que publiques es pot copiar i guardar, i és difícil fer-ho desaparèixer del tot.",
+    "pregunta": "Què vol dir que tot el que publiques a internet «deixa rastre»?",
+    "opcions": [
+      "Que pot quedar guardat i ser difícil d'esborrar",
+      "Que s'esborra sol al cap d'un dia",
+      "Que només ho poden veure els teus amics",
+      "Que només es veu mentre estàs connectat"
+    ],
+    "resposta_correcta": "Que pot quedar guardat i ser difícil d'esborrar"
+  },
+  {
+    "id": "5è_nat-5-7_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "A internet no pots saber qui hi ha de debò a l'altra banda: qualsevol pot mentir sobre l'edat o el nom.",
+    "pregunta": "Si una persona desconeguda que t'escriu per internet diu que té 11 anys, segur que és veritat.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_nat-5-7_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Per saber si una notícia és certa, cal buscar-la en llocs fiables. Les visualitzacions o una foto no ho demostren.",
+    "pregunta": "Quina és la millor manera de saber si una notícia que t'ha arribat per missatge és certa?",
+    "opcions": [
+      "Buscar-la en llocs fiables i preguntar a un adult",
+      "Creure-la si té moltes visualitzacions",
+      "Reenviar-la ràpidament a tothom",
+      "Creure-la si porta una foto"
+    ],
+    "resposta_correcta": "Buscar-la en llocs fiables i preguntar a un adult"
+  },
+  {
+    "id": "5è_nat-5-7_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "La llum de la pantalla i l'activitat del joc o del vídeo fan que costi més adormir-se.",
+    "pregunta": "Per què no és bo fer servir pantalles just abans d'anar a dormir?",
+    "opcions": [
+      "Perquè fan que costi més adormir-se",
+      "Perquè la pantalla s'escalfa massa",
+      "Perquè gasten molta bateria",
+      "Perquè de nit internet va més lent"
+    ],
+    "resposta_correcta": "Perquè fan que costi més adormir-se"
+  },
+  {
+    "id": "5è_nat-5-7_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "La imatge d'una persona també és una dada personal: si no et dona permís, no la pots publicar.",
+    "pregunta": "Un amic et demana que no publiquis una foto on surt ell, però a tu t'agrada molt. La pots publicar igualment.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_nat-5-7_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "Una contrasenya és més segura si, a més de lletres i números, porta símbols com $, ! o #.",
+    "pregunta": "Quin tipus de caràcters, a més de lletres i números, fan més segura una contrasenya?",
+    "resposta_correcta": "símbols",
+    "respostes_acceptades": [
+      "símbols",
+      "els símbols",
+      "símbol",
+      "signes",
+      "els signes",
+      "caràcters especials",
+      "els caràcters especials",
+      "símbols especials",
+      "signes especials"
+    ]
   },
   {
     "id": "5è_soc-5-1_d_q1",
@@ -18815,5 +21241,260 @@ const QUESTIONS = [
     "explicacio": "La Convenció de les Nacions Unies sobre els Drets de l'Infant (1989) reconeix el dret de tots els infants a l'educació.",
     "pregunta": "Tots els infants tenen dret a l'educació, segons la Convenció sobre els Drets de l'Infant.",
     "resposta_correcta": true
+  },
+  {
+    "id": "5è_soc-5-6_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Les estacions es produeixen per la translació de la Terra al voltant del Sol i per la inclinació del seu eix, que fa que els raigs del Sol arribin més drets o més inclinats. No és per la distància al Sol.",
+    "pregunta": "Per què tenim estacions (primavera, estiu, tardor i hivern)?",
+    "opcions": [
+      "Per la translació de la Terra i la inclinació del seu eix",
+      "Perquè a l'estiu la Terra és molt més a prop del Sol",
+      "Per la rotació de la Terra, que dura unes 24 hores",
+      "Perquè a l'hivern la Lluna tapa una part de la llum del Sol"
+    ],
+    "resposta_correcta": "Per la translació de la Terra i la inclinació del seu eix"
+  },
+  {
+    "id": "5è_soc-5-6_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Per la rotació, el Sol només il·lumina mitja Terra alhora: quan aquí és de dia, a l'altra banda és de nit.",
+    "pregunta": "Quan a Catalunya és de dia, a l'altra banda de la Terra també és de dia.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_soc-5-6_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "La Lluna és més petita que la Terra, la Terra molt més petita que el Sol, i el Sol és només una de les milers de milions d'estrelles de la Via Làctia.",
+    "pregunta": "Ordena de més petit a més gran.",
+    "elements_ordre_correcte": [
+      "La Lluna",
+      "La Terra",
+      "El Sol",
+      "La Via Làctia"
+    ]
+  },
+  {
+    "id": "5è_soc-5-6_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "La Lluna reflecteix la llum del Sol. Segons on és, des de la Terra en veiem il·luminada una part més gran o més petita.",
+    "pregunta": "Per què veiem la Lluna amb formes diferents (les fases)?",
+    "opcions": [
+      "Perquè, segons la seva posició, en veiem una part il·luminada diferent",
+      "Perquè la Lluna es fa més gran i més petita cada mes",
+      "Perquè els núvols de la Terra en tapen sempre una part",
+      "Perquè la Lluna fa més llum uns dies que uns altres"
+    ],
+    "resposta_correcta": "Perquè, segons la seva posició, en veiem una part il·luminada diferent"
+  },
+  {
+    "id": "5è_soc-5-6_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "La translació, la volta al voltant del Sol, dura 365 dies i unes 6 hores: un any.",
+    "pregunta": "Quants dies tarda, aproximadament, la Terra a fer una volta al voltant del Sol?",
+    "resposta_correcta": "365",
+    "respostes_acceptades": [
+      "365",
+      "365 dies",
+      "uns 365 dies",
+      "365 dies i 6 hores",
+      "365 dies i unes 6 hores",
+      "365 dies i un quart",
+      "365 i un quart",
+      "365,25"
+    ]
+  },
+  {
+    "id": "5è_soc-5-6_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Mercuri és el planeta més proper al Sol, Júpiter el planeta més gran, Mart té un color vermellós i Saturn té uns anells molt visibles.",
+    "pregunta": "Relaciona cada planeta amb la seva característica.",
+    "parelles": [
+      {
+        "a": "Mercuri",
+        "b": "És el més proper al Sol"
+      },
+      {
+        "a": "Júpiter",
+        "b": "És el planeta més gran"
+      },
+      {
+        "a": "Mart",
+        "b": "Té un color vermellós"
+      },
+      {
+        "a": "Saturn",
+        "b": "Té uns anells molt visibles"
+      }
+    ]
+  },
+  {
+    "id": "5è_soc-5-7_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "La densitat és habitants ÷ superfície: 2000 ÷ 10 = 200 habitants per km².",
+    "pregunta": "Un municipi té 2000 habitants i una superfície de 10 km². Quina és la seva densitat de població?",
+    "opcions": [
+      "200 habitants per km²",
+      "20 000 habitants per km²",
+      "20 habitants per km²",
+      "2010 habitants per km²"
+    ],
+    "resposta_correcta": "200 habitants per km²"
+  },
+  {
+    "id": "5è_soc-5-7_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Depèn de com ho mirem: per al país d'on surt és emigrant, i per al país on arriba és immigrant.",
+    "pregunta": "Una mateixa persona pot ser emigrant per al país d'on surt i immigrant per al país on arriba.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_soc-5-7_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Si moren més persones de les que neixen, el creixement natural és negatiu i la població disminueix.",
+    "pregunta": "Sense comptar les migracions, quina d'aquestes situacions fa que la població d'un lloc disminueixi?",
+    "opcions": [
+      "Que hi hagi més morts que naixements",
+      "Que neixin molts infants",
+      "Que hi arribin molts immigrants",
+      "Que s'hi obrin noves escoles"
+    ],
+    "resposta_correcta": "Que hi hagi més morts que naixements"
+  },
+  {
+    "id": "5è_soc-5-7_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Els naixements són la natalitat, les morts la mortalitat, les persones per km² la densitat de població i la llista d'habitants el padró.",
+    "pregunta": "Relaciona cada dada amb el seu nom.",
+    "parelles": [
+      {
+        "a": "Aquest any han nascut 25 nadons al poble",
+        "b": "Natalitat"
+      },
+      {
+        "a": "Aquest any han mort 12 persones al poble",
+        "b": "Mortalitat"
+      },
+      {
+        "a": "Hi viuen 200 persones per cada km²",
+        "b": "Densitat de població"
+      },
+      {
+        "a": "Llista on consten les persones que viuen al municipi",
+        "b": "Padró"
+      }
+    ]
+  },
+  {
+    "id": "5è_soc-5-7_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "La diferència entre naixements i morts s'anomena creixement natural.",
+    "pregunta": "Com s'anomena la diferència entre els naixements i les morts d'un lloc? Escriu dues paraules.",
+    "resposta_correcta": "creixement natural",
+    "respostes_acceptades": [
+      "creixement natural",
+      "el creixement natural",
+      "creixement vegetatiu",
+      "el creixement vegetatiu",
+      "saldo natural",
+      "saldo vegetatiu"
+    ]
+  },
+  {
+    "id": "5è_soc-5-7_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Moltes persones van dels pobles a les ciutats per trobar feina i tenir més serveis (hospitals, escoles, transport).",
+    "pregunta": "Per què moltes persones dels pobles petits se'n van a viure a les ciutats?",
+    "opcions": [
+      "Per trobar més feina i serveis",
+      "Perquè a les ciutats hi ha més natura",
+      "Perquè a les ciutats l'aire és més net",
+      "Perquè a les ciutats hi ha menys trànsit"
+    ],
+    "resposta_correcta": "Per trobar més feina i serveis"
   }
 ];

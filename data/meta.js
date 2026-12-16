@@ -559,6 +559,14 @@ const LESSON_META = [
     "lessonId": "mat-5-7"
   },
   {
+    "curs": "5è",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "icona": "📏",
+    "ordre": 7,
+    "lessonId": "mat-5-8"
+  },
+  {
     "curs": "6è",
     "materia": "mat",
     "tema": "Operacions amb decimals",
@@ -637,6 +645,22 @@ const LESSON_META = [
     "icona": "🗣️",
     "ordre": 4,
     "lessonId": "cat-5-5"
+  },
+  {
+    "curs": "5è",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "icona": "✒️",
+    "ordre": 5,
+    "lessonId": "cat-5-6"
+  },
+  {
+    "curs": "5è",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "icona": "❗",
+    "ordre": 6,
+    "lessonId": "cat-5-7"
   },
   {
     "curs": "6è",
@@ -719,6 +743,22 @@ const LESSON_META = [
     "lessonId": "cas-5-5"
   },
   {
+    "curs": "5è",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "icona": "🔗",
+    "ordre": 5,
+    "lessonId": "cas-5-6"
+  },
+  {
+    "curs": "5è",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "icona": "⚖️",
+    "ordre": 6,
+    "lessonId": "cas-5-7"
+  },
+  {
     "curs": "6è",
     "materia": "cas",
     "tema": "Modalidades oracionales",
@@ -797,6 +837,22 @@ const LESSON_META = [
     "icona": "✍️",
     "ordre": 4,
     "lessonId": "eng-5-5"
+  },
+  {
+    "curs": "5è",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "icona": "🏃",
+    "ordre": 5,
+    "lessonId": "eng-5-6"
+  },
+  {
+    "curs": "5è",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "icona": "🛒",
+    "ordre": 6,
+    "lessonId": "eng-5-7"
   },
   {
     "curs": "6è",
@@ -879,6 +935,22 @@ const LESSON_META = [
     "lessonId": "nat-5-5"
   },
   {
+    "curs": "5è",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "icona": "🤝",
+    "ordre": 5,
+    "lessonId": "nat-5-6"
+  },
+  {
+    "curs": "5è",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "icona": "🛡️",
+    "ordre": 6,
+    "lessonId": "nat-5-7"
+  },
+  {
     "curs": "6è",
     "materia": "nat",
     "tema": "Energia elèctrica i circuits",
@@ -957,6 +1029,22 @@ const LESSON_META = [
     "icona": "⚖️",
     "ordre": 4,
     "lessonId": "soc-5-5"
+  },
+  {
+    "curs": "5è",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "icona": "🪐",
+    "ordre": 5,
+    "lessonId": "soc-5-6"
+  },
+  {
+    "curs": "5è",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "icona": "👥",
+    "ordre": 6,
+    "lessonId": "soc-5-7"
   },
   {
     "curs": "6è",
