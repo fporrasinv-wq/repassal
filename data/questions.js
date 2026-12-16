@@ -11018,6 +11018,234 @@ const QUESTIONS = [
     ]
   },
   {
+    "id": "5è_cas-5-6_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Veloz» significa lo mismo que «rápido», así que es un sinónimo. «Rapidez» es de la misma familia, pero no es sinónimo.",
+    "pregunta": "¿Cuál es un sinónimo de «rápido»?",
+    "opcions": [
+      "veloz",
+      "lento",
+      "rapidez",
+      "alto"
+    ],
+    "resposta_correcta": "veloz"
+  },
+  {
+    "id": "5è_cas-5-6_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Lo contrario de «ancho» es «estrecho». «Anchura» es de la misma familia y «amplio» es un sinónimo.",
+    "pregunta": "¿Cuál es el antónimo de «ancho»?",
+    "opcions": [
+      "estrecho",
+      "anchura",
+      "amplio",
+      "largo"
+    ],
+    "resposta_correcta": "estrecho"
+  },
+  {
+    "id": "5è_cas-5-6_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Las tres palabras comparten la raíz «zapat-», así que son de la misma familia.",
+    "pregunta": "«Zapato», «zapatero» y «zapatería» son de la misma familia de palabras.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_cas-5-6_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Son sinónimos: significan lo mismo o casi lo mismo.",
+    "pregunta": "Relaciona cada palabra con su sinónimo.",
+    "parelles": [
+      {
+        "a": "empezar",
+        "b": "comenzar"
+      },
+      {
+        "a": "cara",
+        "b": "rostro"
+      },
+      {
+        "a": "terminar",
+        "b": "acabar"
+      },
+      {
+        "a": "coche",
+        "b": "automóvil"
+      }
+    ]
+  },
+  {
+    "id": "5è_cas-5-6_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Marinero», «submarino» y «maremoto» vienen de «mar». «Martillo» empieza igual, pero no tiene nada que ver con el mar.",
+    "pregunta": "¿Qué palabra NO es de la familia de «mar»?",
+    "opcions": [
+      "martillo",
+      "marinero",
+      "submarino",
+      "maremoto"
+    ],
+    "resposta_correcta": "martillo"
+  },
+  {
+    "id": "5è_cas-5-6_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "Con el prefijo «im-», «posible» se convierte en su antónimo: «imposible».",
+    "pregunta": "Escribe el antónimo de «posible» añadiendo el prefijo «im-».",
+    "resposta_correcta": "imposible",
+    "respostes_acceptades": [
+      "imposible"
+    ]
+  },
+  {
+    "id": "5è_cas-5-7_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Que la Luna gira alrededor de la Tierra se puede comprobar: es un hecho. Las otras frases dicen lo que piensa alguien.",
+    "pregunta": "¿Cuál de estas frases es un hecho?",
+    "opcions": [
+      "La Luna gira alrededor de la Tierra.",
+      "El fútbol es el deporte más divertido.",
+      "Los lunes son aburridos.",
+      "Creo que mañana hará buen tiempo."
+    ],
+    "resposta_correcta": "La Luna gira alrededor de la Tierra."
+  },
+  {
+    "id": "5è_cas-5-7_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Que unas películas sean «las mejores» depende de los gustos de cada uno: es una opinión. Las otras frases se pueden comprobar.",
+    "pregunta": "¿Cuál de estas frases es una opinión?",
+    "opcions": [
+      "Las películas de miedo son las mejores.",
+      "Barcelona está en Cataluña.",
+      "Un año tiene doce meses.",
+      "El agua hierve a 100 grados centígrados."
+    ],
+    "resposta_correcta": "Las películas de miedo son las mejores."
+  },
+  {
+    "id": "5è_cas-5-7_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "«Pienso que» indica que es lo que piensa una persona, y otra puede pensar diferente.",
+    "pregunta": "«Pienso que leer es divertido» es una opinión.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_cas-5-7_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«A mi parecer» presenta lo que piensa quien habla, igual que «en mi opinión».",
+    "pregunta": "¿Qué expresión sirve para dar una opinión?",
+    "opcions": [
+      "A mi parecer",
+      "Según el diccionario",
+      "El año pasado",
+      "Cada día"
+    ],
+    "resposta_correcta": "A mi parecer"
+  },
+  {
+    "id": "5è_cas-5-7_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Que un colegio sea «el más bonito» no se puede comprobar: es una opinión.",
+    "pregunta": "«Mi colegio es el más bonito del mundo» es un hecho.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_cas-5-7_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "«Emocionante» es un adjetivo que valora la película. Otra persona podría pensar que no lo es.",
+    "pregunta": "En la frase «Creo que la película es emocionante», ¿qué adjetivo expresa una valoración?",
+    "resposta_correcta": "emocionante",
+    "respostes_acceptades": [
+      "emocionante",
+      "es emocionante"
+    ]
+  },
+  {
     "id": "6è_cas-6-1_q1",
     "curs": "6è",
     "cicle": "superior",
@@ -17027,6 +17255,242 @@ const QUESTIONS = [
       "¡Haber quién gana!"
     ],
     "resposta_correcta": "Tiene que haber más sillas"
+  },
+  {
+    "id": "5è_cas-5-6_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Flor» es la palabra primitiva: de ella salen las derivadas «florero», «floristería» y «florecer».",
+    "pregunta": "¿Cuál es la palabra primitiva de la familia de «florero», «floristería» y «florecer»?",
+    "opcions": [
+      "flor",
+      "florero",
+      "floristería",
+      "florecer"
+    ],
+    "resposta_correcta": "flor"
+  },
+  {
+    "id": "5è_cas-5-6_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Son del mismo tema (material escolar), pero no comparten raíz: forman un campo semántico, no una familia de palabras.",
+    "pregunta": "«Lápiz», «goma» y «regla» forman una familia de palabras.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_cas-5-6_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El antónimo de «ordenado» se forma con el prefijo «des-»: «desordenado». «Ordenador» y «ordenar» son de la misma familia, y «organizado» es un sinónimo.",
+    "pregunta": "¿Cuál es el antónimo correcto de «ordenado»?",
+    "opcions": [
+      "desordenado",
+      "ordenador",
+      "organizado",
+      "ordenar"
+    ],
+    "resposta_correcta": "desordenado"
+  },
+  {
+    "id": "5è_cas-5-6_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Fácil» es sinónimo de «sencillo» y la frase sigue diciendo lo mismo. «Difícil» es el antónimo y «sencillez» es un nombre de la misma familia.",
+    "pregunta": "¿Qué palabra puede sustituir a «sencillo» sin cambiar el significado de la frase «El examen fue sencillo»?",
+    "opcions": [
+      "fácil",
+      "difícil",
+      "largo",
+      "sencillez"
+    ],
+    "resposta_correcta": "fácil"
+  },
+  {
+    "id": "5è_cas-5-6_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "La persona que hace pan es el «panadero» (o la «panadera»), una palabra derivada de «pan» con el sufijo «-ero».",
+    "pregunta": "Escribe la palabra derivada de «pan» que nombra a la persona que hace pan.",
+    "resposta_correcta": "panadero",
+    "respostes_acceptades": [
+      "panadero",
+      "panadera",
+      "el panadero",
+      "la panadera",
+      "un panadero",
+      "una panadera",
+      "panadero/a",
+      "panadero/panadera"
+    ]
+  },
+  {
+    "id": "5è_cas-5-6_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "«Grande» y «pequeño» son contrarios; «alto» y «elevado» significan lo mismo; «leche» y «lechero» comparten raíz; «leche» y «queso» son del mismo tema, pero no comparten raíz.",
+    "pregunta": "Relaciona cada pareja de palabras con lo que tienen en común.",
+    "parelles": [
+      {
+        "a": "grande / pequeño",
+        "b": "Antónimos"
+      },
+      {
+        "a": "alto / elevado",
+        "b": "Sinónimos"
+      },
+      {
+        "a": "leche / lechero",
+        "b": "Misma familia de palabras"
+      },
+      {
+        "a": "leche / queso",
+        "b": "Mismo campo semántico"
+      }
+    ]
+  },
+  {
+    "id": "5è_cas-5-7_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Los 200 árboles se pueden contar: es un hecho. Que sea «el lugar más agradable» es lo que piensa quien habla.",
+    "pregunta": "Lee: «El parque tiene 200 árboles y es el lugar más agradable del barrio». ¿Qué parte es una opinión?",
+    "opcions": [
+      "«es el lugar más agradable del barrio»",
+      "«El parque tiene 200 árboles»",
+      "Las dos partes",
+      "Ninguna de las dos"
+    ],
+    "resposta_correcta": "«es el lugar más agradable del barrio»"
+  },
+  {
+    "id": "5è_cas-5-7_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Se puede comprobar con un mapa, así que es un hecho, no una opinión.",
+    "pregunta": "«El mar Mediterráneo baña la costa de Cataluña» es un hecho porque se puede comprobar con un mapa.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_cas-5-7_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Deberíamos ir en bici» es una opinión, y «porque no contamina» es un hecho que la justifica.",
+    "pregunta": "¿Qué frase da una opinión y la justifica con un hecho?",
+    "opcions": [
+      "Deberíamos ir en bici porque no contamina.",
+      "La bici tiene dos ruedas.",
+      "Me encanta la bici.",
+      "Ayer fui en bici."
+    ],
+    "resposta_correcta": "Deberíamos ir en bici porque no contamina."
+  },
+  {
+    "id": "5è_cas-5-7_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Que un zumo sea «el más rico del mundo» no se puede comprobar: es una opinión, aunque la diga la empresa en un anuncio.",
+    "pregunta": "Un anuncio dice: «¡El zumo Solbo es el más rico del mundo!». Esta frase es un hecho porque la dice la empresa que lo vende.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_cas-5-7_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "Primero se da la opinión, después los hechos que la justifican («En primer lugar», «Además») y al final la conclusión («Por eso»).",
+    "pregunta": "Ordena las partes de este texto de opinión.",
+    "elements_ordre_correcte": [
+      "Creo que el colegio necesita más árboles.",
+      "En primer lugar, porque dan sombra en verano.",
+      "Además, ayudan a limpiar el aire.",
+      "Por eso, propongo plantar diez árboles este curso."
+    ]
+  },
+  {
+    "id": "5è_cas-5-7_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Los 50 000 habitantes se pueden contar: es un hecho. «Es preciosa» es una valoración de quien habla: es una opinión.",
+    "pregunta": "En la frase «Nuestra ciudad tiene 50 000 habitantes y es preciosa», ¿qué parte es un hecho?",
+    "opcions": [
+      "«tiene 50 000 habitantes»",
+      "«es preciosa»",
+      "Las dos partes",
+      "Ninguna de las dos"
+    ],
+    "resposta_correcta": "«tiene 50 000 habitantes»"
   },
   {
     "id": "5è_eng-5-1_d_q1",

@@ -719,6 +719,22 @@ const LESSON_META = [
     "lessonId": "cas-5-5"
   },
   {
+    "curs": "5è",
+    "materia": "cas",
+    "tema": "Relaciones entre palabras",
+    "icona": "🔗",
+    "ordre": 5,
+    "lessonId": "cas-5-6"
+  },
+  {
+    "curs": "5è",
+    "materia": "cas",
+    "tema": "Hechos y opiniones",
+    "icona": "⚖️",
+    "ordre": 6,
+    "lessonId": "cas-5-7"
+  },
+  {
     "curs": "6è",
     "materia": "cas",
     "tema": "Modalidades oracionales",
