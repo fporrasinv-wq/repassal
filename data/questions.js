@@ -7756,16 +7756,17 @@ const QUESTIONS = [
     "tema": "Nombres decimals",
     "dificultat": 1,
     "nivell": "normal",
-    "tipus": "resposta_escrita",
+    "tipus": "test",
     "origen": "curriculum_base",
     "explicacio": "En 4,573 el 5 són dècimes, el 7 centèsimes i el 3 mil·lèsimes.",
     "pregunta": "En el nombre 4,573, quin ordre decimal ocupa la xifra 7?",
-    "resposta_correcta": "Centèsimes",
-    "respostes_acceptades": [
+    "opcions": [
+      "Dècimes",
       "Centèsimes",
-      "centèsimes",
-      "centesimes"
-    ]
+      "Mil·lèsimes",
+      "Unitats"
+    ],
+    "resposta_correcta": "Centèsimes"
   },
   {
     "id": "5è_mat-5-1_q2",
