@@ -12805,6 +12805,247 @@ const QUESTIONS = [
     "resposta_correcta": "Once upon a time, there was a small village."
   },
   {
+    "id": "5è_eng-5-6_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "The present continuous is «am / is / are» + verb with -ing: «She is dancing».",
+    "pregunta": "Ana is moving to the music. Choose the correct sentence about her.",
+    "opcions": [
+      "She is dancing now.",
+      "She dancing now.",
+      "She is dance now.",
+      "She are dancing now."
+    ],
+    "resposta_correcta": "She is dancing now."
+  },
+  {
+    "id": "5è_eng-5-6_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "«Look!» tells us it is happening now: «The baby is crying».",
+    "pregunta": "Complete: «Look! The baby ___ (cry).» Write two words.",
+    "resposta_correcta": "is crying",
+    "respostes_acceptades": [
+      "is crying",
+      "'s crying",
+      "’s crying"
+    ]
+  },
+  {
+    "id": "5è_eng-5-6_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "«am» + «eating» is the present continuous, and «now» tells us it is happening at this moment.",
+    "pregunta": "«I am eating an apple now» is in the present continuous.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_eng-5-6_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "We say «I am», «she is» and «they are».",
+    "pregunta": "Match each subject with the correct form of «be».",
+    "parelles": [
+      {
+        "a": "I",
+        "b": "am"
+      },
+      {
+        "a": "She",
+        "b": "is"
+      },
+      {
+        "a": "They",
+        "b": "are"
+      }
+    ]
+  },
+  {
+    "id": "5è_eng-5-6_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Swim» is short and ends in vowel + consonant, so the «m» doubles: «swimming».",
+    "pregunta": "What is the -ing form of «swim»?",
+    "opcions": [
+      "swimming",
+      "swiming",
+      "swimeing",
+      "swims"
+    ],
+    "resposta_correcta": "swimming"
+  },
+  {
+    "id": "5è_eng-5-6_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "In questions, «Are» goes before the subject: «Are you watching TV?».",
+    "pregunta": "Order the words to make a question.",
+    "elements_ordre_correcte": [
+      "Are",
+      "you",
+      "watching",
+      "TV"
+    ]
+  },
+  {
+    "id": "5è_eng-5-7_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "You buy bread at the «bakery».",
+    "pregunta": "Where do you buy bread?",
+    "opcions": [
+      "At the bakery",
+      "At the butcher's",
+      "At the library",
+      "At the chemist's"
+    ],
+    "resposta_correcta": "At the bakery"
+  },
+  {
+    "id": "5è_eng-5-7_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "To ask the price, we say «How much is it?».",
+    "pregunta": "You want to know the price of a T-shirt. What do you ask?",
+    "opcions": [
+      "How much is it?",
+      "How many is it?",
+      "How old is it?",
+      "Where is it?"
+    ],
+    "resposta_correcta": "How much is it?"
+  },
+  {
+    "id": "5è_eng-5-7_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "To ask for the price, we say «How much is it?». «Here you are» is what we say when we give something to someone.",
+    "pregunta": "You say «Here you are» when you ask for the price.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_eng-5-7_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "We say «a bar of chocolate», «a loaf of bread», «a bowl of soup» and «a bottle of juice».",
+    "pregunta": "Match each quantity with the food.",
+    "parelles": [
+      {
+        "a": "a bar of",
+        "b": "chocolate"
+      },
+      {
+        "a": "a loaf of",
+        "b": "bread"
+      },
+      {
+        "a": "a bowl of",
+        "b": "soup"
+      },
+      {
+        "a": "a bottle of",
+        "b": "juice"
+      }
+    ]
+  },
+  {
+    "id": "5è_eng-5-7_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "€3.50 is «three euros fifty».",
+    "pregunta": "How do you say €3.50 in English?",
+    "opcions": [
+      "three euros fifty",
+      "thirty-five euros",
+      "three euros five",
+      "three hundred and fifty euros"
+    ],
+    "resposta_correcta": "three euros fifty"
+  },
+  {
+    "id": "5è_eng-5-7_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "To ask for something politely in a shop, we say «Can I have…, please?».",
+    "pregunta": "Complete: «Can I h___ two apples, please?» Write the whole word.",
+    "resposta_correcta": "have",
+    "respostes_acceptades": [
+      "have"
+    ]
+  },
+  {
     "id": "6è_eng-6-1_q1",
     "curs": "6è",
     "cicle": "superior",
@@ -18815,6 +19056,248 @@ const QUESTIONS = [
     "respostes_acceptades": [
       "because"
     ]
+  },
+  {
+    "id": "5è_eng-5-6_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Run» is short and ends in vowel + consonant, so the «n» doubles: «running».",
+    "pregunta": "Which sentence is spelt correctly?",
+    "opcions": [
+      "The boy is running now.",
+      "The boy is runing now.",
+      "The boy is runnning now.",
+      "The boy is runeing now."
+    ],
+    "resposta_correcta": "The boy is running now."
+  },
+  {
+    "id": "5è_eng-5-6_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Usually» is for routines, so we use the present simple: «My dad usually takes the bus».",
+    "pregunta": "Choose the correct option: «My dad usually ___ the bus to work.»",
+    "opcions": [
+      "takes",
+      "is taking",
+      "take",
+      "taking"
+    ],
+    "resposta_correcta": "takes"
+  },
+  {
+    "id": "5è_eng-5-6_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "To make it negative, add «not» after «is»: «Tom isn't swimming» or «Tom is not swimming».",
+    "pregunta": "Make it negative: «Tom is swimming.» → «Tom ___ swimming.»",
+    "resposta_correcta": "isn't",
+    "respostes_acceptades": [
+      "isn't",
+      "isn’t",
+      "is not",
+      "'s not",
+      "’s not"
+    ]
+  },
+  {
+    "id": "5è_eng-5-6_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "When a verb ends in -e, we drop the «e»: «make» → «making».",
+    "pregunta": "«Makeing» is the correct -ing form of «make».",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_eng-5-6_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Your friends» is plural (they), so the question starts with «Are».",
+    "pregunta": "Complete the question: «___ your friends playing in the park?»",
+    "opcions": [
+      "Are",
+      "Is",
+      "Do",
+      "Am"
+    ],
+    "resposta_correcta": "Are"
+  },
+  {
+    "id": "5è_eng-5-6_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "«Stop» and «get» double the last consonant, «come» drops the «e» and «play» just adds -ing.",
+    "pregunta": "Match each verb with its -ing form.",
+    "parelles": [
+      {
+        "a": "stop",
+        "b": "stopping"
+      },
+      {
+        "a": "come",
+        "b": "coming"
+      },
+      {
+        "a": "play",
+        "b": "playing"
+      },
+      {
+        "a": "get",
+        "b": "getting"
+      }
+    ]
+  },
+  {
+    "id": "5è_eng-5-7_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "We can count eggs, so we use «How many».",
+    "pregunta": "Complete: «How ___ eggs do you need?»",
+    "opcions": [
+      "many",
+      "much",
+      "old",
+      "often"
+    ],
+    "resposta_correcta": "many"
+  },
+  {
+    "id": "5è_eng-5-7_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "We can't count milk, so we use «How much».",
+    "pregunta": "«How much milk do you want?» is correct.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_eng-5-7_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "1 euro 20 + 80 cents = 2 euros.",
+    "pregunta": "Bread costs one euro twenty and milk costs eighty cents. How much is it altogether?",
+    "opcions": [
+      "two euros",
+      "one euro",
+      "two euros twenty",
+      "one euro eighty"
+    ],
+    "resposta_correcta": "two euros"
+  },
+  {
+    "id": "5è_eng-5-7_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "The shop assistant offers help, you ask for what you want, you get it, you ask the price and the assistant tells you.",
+    "pregunta": "Put the dialogue in order.",
+    "elements_ordre_correcte": [
+      "Good morning. Can I help you?",
+      "Yes, can I have a kilo of tomatoes, please?",
+      "Here you are. Anything else?",
+      "No, thanks. How much is it?",
+      "It's two euros."
+    ]
+  },
+  {
+    "id": "5è_eng-5-7_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "The «butcher's» sells meat.",
+    "pregunta": "Which shop sells only meat? Complete: «The ___.»",
+    "resposta_correcta": "butcher's",
+    "respostes_acceptades": [
+      "butcher's",
+      "butchers",
+      "butcher",
+      "butcher’s",
+      "butcher's shop",
+      "the butcher's"
+    ]
+  },
+  {
+    "id": "5è_eng-5-7_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "The «greengrocer's» sells fruit and vegetables.",
+    "pregunta": "Which shop sells fruit and vegetables?",
+    "opcions": [
+      "The greengrocer's",
+      "The butcher's",
+      "The bakery",
+      "The chemist's"
+    ],
+    "resposta_correcta": "The greengrocer's"
   },
   {
     "id": "5è_nat-5-1_d_q1",
