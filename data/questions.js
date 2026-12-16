@@ -10949,19 +10949,19 @@ const QUESTIONS = [
     "tipus": "emparellar",
     "origen": "curriculum_base",
     "explicacio": "«Hay» es del verbo «haber» y dice que algo existe; «ahí» señala un lugar; «ay» es una exclamación de dolor o sorpresa.",
-    "pregunta": "Relaciona cada palabra con su uso.",
+    "pregunta": "Relaciona cada palabra con la frase en la que falta.",
     "parelles": [
       {
         "a": "hay",
-        "b": "Del verbo haber: «Hay un libro sobre la mesa»"
+        "b": "«___ un libro sobre la mesa»"
       },
       {
         "a": "ahí",
-        "b": "Indica un lugar: «Déjalo ahí»"
+        "b": "«Déjalo ___, al lado de la puerta»"
       },
       {
         "a": "ay",
-        "b": "Expresa dolor o sorpresa: «¡Ay, qué daño!»"
+        "b": "«¡___, qué daño me he hecho!»"
       }
     ]
   },
@@ -16719,17 +16719,11 @@ const QUESTIONS = [
     "tema": "La tilde y los signos ¿? ¡!",
     "dificultat": 2,
     "nivell": "dificil",
-    "tipus": "test",
+    "tipus": "veritat_fals",
     "origen": "curriculum_base",
     "explicacio": "«Quién» lleva tilde cuando pregunta, también dentro de una frase: «No sé quién ha venido».",
-    "pregunta": "Elige la opción correcta: «No sé ___ ha venido hoy.»",
-    "opcions": [
-      "quien",
-      "quién",
-      "kien",
-      "quiém"
-    ],
-    "resposta_correcta": "quién"
+    "pregunta": "En la frase «No sé quién ha venido hoy», «quién» lleva tilde aunque la frase no tenga signos de interrogación.",
+    "resposta_correcta": true
   },
   {
     "id": "5è_cas-5-3_d_q3",
@@ -16787,14 +16781,16 @@ const QUESTIONS = [
     "tema": "La tilde y los signos ¿? ¡!",
     "dificultat": 3,
     "nivell": "dificil",
-    "tipus": "resposta_escrita",
+    "tipus": "test",
     "origen": "curriculum_base",
     "explicacio": "«Sábado» es esdrújula (sá-ba-do) y las esdrújulas llevan siempre tilde. «Comimos» es llana acabada en -s; «pan» y «miel» tienen una sola sílaba.",
-    "pregunta": "Escribe la palabra de esta frase que necesita tilde: «El sabado comimos pan con miel.»",
-    "resposta_correcta": "sábado",
-    "respostes_acceptades": [
-      "sábado",
-      "Sábado"
+    "pregunta": "¿Qué palabra de esta frase necesita tilde? «El sabado comimos pan con miel.»",
+    "resposta_correcta": "sabado",
+    "opcions": [
+      "sabado",
+      "comimos",
+      "pan",
+      "miel"
     ]
   },
   {
