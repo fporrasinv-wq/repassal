@@ -831,3 +831,42 @@ body.visual-gran .mascot-box .mascot-img { width: 64px; height: 64px; }
 .walker-left { right: calc(50% + 52px); }
 .walker-right { left: calc(50% + 52px); }
 .lesson-wrap { position: relative; }
+
+/* Panell de pares (pares.js) */
+.pin-input { letter-spacing: 0.5em; text-align: center; font-size: 1.3rem; max-width: 160px; }
+.pin-nota { font-size: 0.85rem; color: var(--ink-light); margin: 4px 0 10px; }
+.parent-challenge-actions { flex-wrap: wrap; }
+.pares-title { flex: 1; font-weight: 800; color: var(--brand-dark); font-size: 1.05rem; }
+.pares-area { padding: 4px 16px 40px; display: flex; flex-direction: column; gap: 12px; max-width: 640px; margin: 0 auto; }
+.pares-buit { background: var(--brand-soft); color: var(--brand-dark); border-radius: 14px; padding: 12px 14px; font-weight: 700; }
+.pares-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pares-xifra { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 12px; }
+.pares-xifra-lbl { font-size: 0.75rem; font-weight: 800; color: var(--ink-light); text-transform: uppercase; letter-spacing: .03em; }
+.pares-xifra-val { font-size: 1.35rem; font-weight: 800; color: var(--night); margin: 2px 0; }
+.pares-xifra-sub { font-size: 0.78rem; color: var(--ink-light); }
+.pares-destacats { display: flex; flex-direction: column; gap: 8px; }
+.pares-destacat { display: flex; align-items: center; gap: 12px; background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 10px 12px; }
+.pares-destacat-ico { font-size: 1.6rem; }
+.pares-destacat-lbl { font-size: 0.75rem; font-weight: 800; color: var(--ink-light); text-transform: uppercase; }
+.pares-destacat-val { font-weight: 800; color: var(--night); }
+.pares-destacat-sub { font-size: 0.8rem; color: var(--ink-light); }
+.pares-h { margin: 10px 0 0; font-size: 1rem; color: var(--night); }
+.pares-materies { display: flex; flex-direction: column; gap: 8px; }
+.pares-materia { background: var(--card); border: 2px solid var(--border); border-radius: 14px; padding: 10px 12px; }
+.pares-materia-top { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+.pares-materia-nom { flex: 1; }
+.pares-materia-pct { color: var(--night); }
+.pares-barra { height: 10px; background: #eceef5; border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
+.pares-barra-ple { height: 100%; border-radius: 999px; }
+.pares-materia-info { font-size: 0.8rem; color: var(--ink-light); }
+.pares-fallades, .pares-llicons { display: flex; flex-direction: column; gap: 8px; }
+.pares-fallada { background: #FFF4F4; border-left: 4px solid var(--red); border-radius: 10px; padding: 8px 12px; }
+.pares-fallada-q { font-weight: 700; }
+.pares-fallada-info { font-size: 0.78rem; color: var(--ink-light); margin-top: 2px; }
+.pares-llico { display: flex; justify-content: space-between; gap: 10px; background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 8px 12px; font-size: 0.92rem; }
+.pares-llico-t { font-weight: 800; white-space: nowrap; }
+.pares-nota { font-size: 0.85rem; color: var(--ink-light); }
+.pares-obrir { display: flex; flex-direction: column; gap: 6px; }
+.pares-switch { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
+.pares-switch input { width: 22px; height: 22px; accent-color: var(--brand); }
+.pares-peu { margin-top: 10px; font-size: 0.8rem; color: var(--ink-light); display: flex; flex-direction: column; gap: 12px; }

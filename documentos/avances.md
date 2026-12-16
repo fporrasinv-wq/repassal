@@ -232,3 +232,19 @@
 - Sesión 57, Explicació per passos a les 43 lliçons de 5è (Tico aprova el prototip, 17 de desembre): `data/explicacions.js` passa a tenir resum + passos per a les 32 lliçons de main i les 11 dels PR 38-43 (169 passos; s'activen soles quan aquelles lliçons arribin a main). El contingut és el de cada targeta de `intros.js`, repartit en passos amb exemples nous que no copien cap pregunta. Revisió amb la skill `revisor-quaderns-catala` (1 greu i 22 a corregir, aplicats): regla de «qué/quién» en preguntes indirectes, «ç» després de consonant, l'1 no és primer, l'empenta, la variable, el climograma, dates del 1492 i del 1789, què fa cada institució, connectors en anglès, i exemples canviats perquè no regalin respostes.
   - Provat: Playwright amb main + els 6 PR fusionats en local (1088 preguntes, 43 lliçons): totes les lliçons tenen explicació, cap error de JavaScript; a 390×844 el resum i tots els passos caben sense desplaçar-se; a 320×568 (iPhone SE antic) la targeta curta i 8 passos necessiten desplaçar-se una mica. `validar.js` 0 errors.
   - NO provat: mòbil real; cap mestre no ho ha revisat.
+- Sesión 58, Panell de pares (petició de Tico, 17 de desembre): el «Mode pares» (una multiplicació de les taules, massa fàcil per a 5è, que obria totes les lliçons) se substitueix per un panell amb PIN. Fitxer nou `pares.js`.
+  - PIN de 4 xifres, un per dispositiu, que creen els pares el primer cop que toquen 👪. Després de 3 errors, cal esperar 30 s. «He oblidat el PIN» l'esborra, torna a tancar les lliçons obertes pels pares a tots els perfils i en fa crear un de nou. El panell mostra la data de creació del PIN.
+  - Panell per perfil, calculat al dispositiu amb `qstats` i `lessons`: % d'encerts, lliçons fetes, temps avui i dels últims 7 dies, ratxa i últim dia; l'assignatura que li costa més, la que va millor i la que més practica; per a cada assignatura, encerts, lliçons, estrelles i temps; les 5 preguntes que encara li costen; temps per lliçó.
+  - Temps d'ús nou (`state.temps` i `state.tempsLlicons`): compta des que s'obre una lliçó o un repàs fins que s'acaba o se surt amb ✕, amb un màxim de 30 minuts per lliçó. Només es desa a partir d'aquesta versió.
+  - «Obrir lliçons» per assignatura (`state.obertes`), que només poden canviar els pares. L'antic `parentMode` ja no obre res.
+  - Telemetria: en obrir el panell s'envia `interes_funcio` amb `funcio: "panell_pares"`, sense cap dada del panell.
+  - Provat: Playwright a 390×844 amb dades simulades:
+    - crear i confirmar el PIN;
+    - entrar al panell i veure'n totes les seccions;
+    - obrir Matemàtiques: s'obre la lliçó 8 de mates, però no les lliçons tancades de català;
+    - 3 PIN incorrectes bloquegen l'entrada, fins i tot amb el PIN correcte;
+    - «He oblidat el PIN» esborra el PIN i torna a tancar les lliçons;
+    - un perfil amb l'antic `parentMode` ja no té les lliçons obertes;
+    - el temps es desa en acabar una lliçó i en sortir-ne amb ✕;
+    - cap error de JavaScript.
+  - NO provat: mòbil real; com es comporta el teclat numèric de l'iPhone al camp del PIN.

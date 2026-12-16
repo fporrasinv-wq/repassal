@@ -252,7 +252,7 @@ function stateKeyFor(profileId) {
 }
 
 function defaultGameState() {
-  return { xp: 0, streak: 0, lastPlayISO: null, lessons: {}, parentMode: false, qstats: {}, introsSeen: {} };
+  return { xp: 0, streak: 0, lastPlayISO: null, lessons: {}, obertes: {}, qstats: {}, introsSeen: {} };
 }
 
 function loadGameState(profileId) {
@@ -280,7 +280,6 @@ let session = null;
 let mascotMsgIndex = Math.floor(Math.random() * MASCOT_MESSAGES.length);
 let newProfileDraft = { name: "", curs: primerCursObert(), nivell: "normal" };
 let editingProfileId = null;
-let parentChallenge = null;
 
 function bootProfile() {
   const id = getCurrentProfileId();
@@ -346,61 +345,8 @@ function selectProfile(id) {
 function toggleEditCurs(id) {
   playClick();
   editingProfileId = editingProfileId === id ? null : id;
-  parentChallenge = null;
+  pinPares = null;
   render();
-}
-
-function toggleParentChallenge(profileId) {
-  playClick();
-  if (parentChallenge && parentChallenge.profileId === profileId) {
-    parentChallenge = null;
-  } else {
-    parentChallenge = {
-      profileId,
-      a: 6 + Math.floor(Math.random() * 4),
-      b: 6 + Math.floor(Math.random() * 4),
-      input: "",
-      error: false
-    };
-  }
-  editingProfileId = null;
-  render();
-}
-
-function cancelParentChallenge() {
-  playClick();
-  parentChallenge = null;
-  render();
-}
-
-function submitParentChallenge() {
-  if (!parentChallenge) return;
-  const expected = parentChallenge.a * parentChallenge.b;
-  const given = parseInt(parentChallenge.input, 10);
-  if (given === expected) {
-    toggleParentModeForProfile(parentChallenge.profileId);
-    playComplete(false);
-    parentChallenge = null;
-  } else {
-    playWrong();
-    parentChallenge = {
-      profileId: parentChallenge.profileId,
-      a: 6 + Math.floor(Math.random() * 4),
-      b: 6 + Math.floor(Math.random() * 4),
-      input: "",
-      error: true
-    };
-  }
-  render();
-}
-
-function toggleParentModeForProfile(id) {
-  const st = loadGameState(id);
-  st.parentMode = !st.parentMode;
-  localStorage.setItem(stateKeyFor(id), JSON.stringify(st));
-  if (profile && profile.id === id) {
-    state.parentMode = st.parentMode;
-  }
 }
 
 function changeProfileCurs(id, newCurs) {
@@ -489,7 +435,7 @@ function lessonProgress(lessonKey) {
 }
 
 function isLessonUnlocked(subject, idx) {
-  if (state.parentMode) return true;
+  if (state.obertes && state.obertes[subject.id]) return true;
   if (idx === 0) return true;
   const prev = subject.lessons[idx - 1];
   return lessonProgress(prev.key).stars > 0;
@@ -796,7 +742,7 @@ function renderIntro() {
   const wrap = el("div", {});
   wrap.appendChild(
     el("div", { class: "lesson-header" }, [
-      el("button", { class: "back-btn", onclick: () => { const sid = session.subjectId; session = null; sid ? openSubject(sid) : goHome(); } }, "✕"),
+      el("button", { class: "back-btn", onclick: surtDeLaLliço }, "✕"),
       el("div", { class: "bar-track" }, [el("div", { class: "bar-fill", style: "width:0%" })]),
       laurelHearts(session.hearts)
     ])
@@ -1116,8 +1062,51 @@ function nextQuestion() {
   }
 }
 
+/* Temps d'ús per al panell de pares (pares.js). Es compta el temps des que
+   s'obre una lliçó o un repàs fins que s'acaba o se surt, amb un màxim de
+   30 minuts per si el mòbil es queda obert. */
+const TEMPS_MAX_S = 30 * 60;
+
+function registraTemps(acabada) {
+  if (!session || !session.t0 || session.tempsDesat) return;
+  session.tempsDesat = true;
+  const s = Math.min(TEMPS_MAX_S, Math.max(0, Math.round((Date.now() - session.t0) / 1000)));
+  if (!s) return;
+  if (!state.temps) state.temps = { total: 0, dies: {}, materies: {}, des: todayISO() };
+  const t = state.temps;
+  const avui = todayISO();
+  t.total = (t.total || 0) + s;
+  t.dies = t.dies || {};
+  t.dies[avui] = (t.dies[avui] || 0) + s;
+  const limit = addDaysISO(avui, -90);
+  Object.keys(t.dies).forEach((d) => {
+    if (d < limit) delete t.dies[d];
+  });
+  if (session.subjectId) {
+    t.materies = t.materies || {};
+    t.materies[session.subjectId] = (t.materies[session.subjectId] || 0) + s;
+  }
+  if (acabada && session.lessonKey && !session.isRepas) {
+    if (!state.tempsLlicons) state.tempsLlicons = {};
+    const l = state.tempsLlicons[session.lessonKey] || { s: 0, n: 0 };
+    l.s += s;
+    l.n += 1;
+    state.tempsLlicons[session.lessonKey] = l;
+  }
+  saveGameState();
+}
+
+function surtDeLaLliço() {
+  if (!session) return;
+  const sid = session.subjectId;
+  registraTemps(false);
+  session = null;
+  sid ? openSubject(sid) : goHome();
+}
+
 function finishLesson(opts) {
   const outOfHearts = !!(opts && opts.outOfHearts);
+  registraTemps(!outOfHearts);
   const answeredCount = outOfHearts ? session.idx : session.queue.length;
   const total = session.queue.length;
   const accuracy = total ? session.correctCount / total : 0;
@@ -1188,6 +1177,7 @@ function render() {
   else if (nav.view === "path") root.appendChild(renderPath());
   else if (nav.view === "lesson") root.appendChild(renderLesson());
   else if (nav.view === "results") root.appendChild(renderResults());
+  else if (nav.view === "pares") root.appendChild(renderPares());
 
   requestAnimationFrame(() => {
     const input = document.getElementById("fill-input") || document.getElementById("profile-name-input");
@@ -1361,8 +1351,7 @@ function renderProfileSelect() {
       const info = cursInfo(p.curs);
       const isCurrent = profile && profile.id === p.id;
       const isEditing = editingProfileId === p.id;
-      const isChallenging = parentChallenge && parentChallenge.profileId === p.id;
-      const parentModeOn = loadGameState(p.id).parentMode;
+      const obertesPares = Object.keys(loadGameState(p.id).obertes || {}).length > 0;
       const card = el("div", { class: `profile-card ${isCurrent ? "current" : ""}` }, [
         el(
           "button",
@@ -1380,38 +1369,16 @@ function renderProfileSelect() {
         el(
           "button",
           {
-            class: `profile-edit-btn parent-mode-btn ${parentModeOn ? "active" : ""}`,
-            title: "Mode pares",
-            onclick: () => toggleParentChallenge(p.id)
+            class: `profile-edit-btn parent-mode-btn ${obertesPares ? "active" : ""}`,
+            title: "Panell de pares",
+            onclick: () => obrePinPares(p.id)
           },
           "👪"
         )
       ]);
       list.appendChild(card);
-      if (isChallenging) {
-        list.appendChild(
-          el("div", { class: "curs-edit-box parent-challenge-box" }, [
-            el(
-              "div",
-              { class: "curs-edit-label" },
-              `Per ${parentModeOn ? "desactivar" : "activar"} el Mode pares de ${p.name}, resol: ${parentChallenge.a} × ${parentChallenge.b} = ?`
-            ),
-            el("input", {
-              class: "profile-input parent-challenge-input",
-              type: "number",
-              inputmode: "numeric",
-              value: parentChallenge.input,
-              oninput: (e) => { parentChallenge.input = e.target.value; },
-              onkeydown: (e) => { if (e.key === "Enter") submitParentChallenge(); }
-            }),
-            parentChallenge.error ? el("div", { class: "parent-challenge-error" }, "No és correcte. Torna-ho a provar.") : null,
-            el("div", { class: "parent-challenge-actions" }, [
-              el("button", { class: "btn btn-primary", onclick: submitParentChallenge }, "Comprova"),
-              el("button", { class: "reset-link", onclick: cancelParentChallenge }, "Cancel·la")
-            ])
-          ])
-        );
-      }
+      const caixaPin = caixaPinPares(p);
+      if (caixaPin) list.appendChild(caixaPin);
       if (isEditing) {
         list.appendChild(
           el("div", { class: "curs-edit-box" }, [
@@ -1517,7 +1484,7 @@ function streakColumn(days) {
 
 function renderTopStats() {
   return el("div", { class: "stats-row" }, [
-    state.parentMode ? el("div", { class: "stat-pill parent-mode-badge", title: "Mode pares actiu: totes les lliçons desbloquejades" }, "👪 Mode pares") : null,
+    Object.keys(state.obertes || {}).length ? el("div", { class: "stat-pill parent-mode-badge", title: "Els pares han obert totes les lliçons d'alguna assignatura" }, "👪 Lliçons obertes") : null,
     el("div", { class: "stat-pill", title: "Ratxa de dies", html: `${streakColumn(state.streak)}<span>${state.streak}</span>` }),
     el("div", { class: "stat-pill", title: "skoleos" }, [el("span", { class: "skoleo-coin" }, "S"), ` ${state.xp}`]),
     el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
@@ -1720,7 +1687,7 @@ function renderPath() {
       el("button", { class: "back-btn", onclick: goHome }, "←"),
       el("div", { class: "path-title" }, `${subject.icon} ${subject.name}`),
       el("div", { style: "flex:1" }),
-      state.parentMode ? el("div", { class: "stat-pill parent-mode-badge", title: "Mode pares actiu: totes les lliçons desbloquejades" }, "👪") : null,
+      (state.obertes || {})[subject.id] ? el("div", { class: "stat-pill parent-mode-badge", title: "Els pares han obert totes les lliçons d'aquesta assignatura" }, "👪") : null,
       el("button", { class: "back-btn", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
     ])
   );
@@ -1808,7 +1775,7 @@ function renderLesson() {
 
   wrap.appendChild(
     el("div", { class: "lesson-header" }, [
-      el("button", { class: "back-btn", onclick: () => { const subjectId = session.subjectId; session = null; subjectId ? openSubject(subjectId) : goHome(); } }, "✕"),
+      el("button", { class: "back-btn", onclick: surtDeLaLliço }, "✕"),
       el("div", { class: "bar-track" }, [el("div", { class: "bar-fill", style: `width:${pct}%` })]),
       session.introKey && !explicacioDe(session.introKey)
         ? el("button", { class: "intro-btn", title: "Torna a veure l'explicació", onclick: () => { session.showIntro = true; render(); } }, "📜")
