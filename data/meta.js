@@ -799,6 +799,22 @@ const LESSON_META = [
     "lessonId": "eng-5-5"
   },
   {
+    "curs": "5è",
+    "materia": "eng",
+    "tema": "Present continuous",
+    "icona": "🏃",
+    "ordre": 5,
+    "lessonId": "eng-5-6"
+  },
+  {
+    "curs": "5è",
+    "materia": "eng",
+    "tema": "Food, shopping and prices",
+    "icona": "🛒",
+    "ordre": 6,
+    "lessonId": "eng-5-7"
+  },
+  {
     "curs": "6è",
     "materia": "eng",
     "tema": "Interpersonal relationships",
