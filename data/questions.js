@@ -10419,153 +10419,121 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Tipos de textos",
+    "tema": "Ortografía: b, v, g, j y h",
     "dificultat": 1,
     "nivell": "normal",
-    "tipus": "resposta_escrita",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "El fragmento cuenta algo que pasó, con personajes y acciones en orden: es un texto narrativo.",
-    "pregunta": "¿Qué tipo de texto es este fragmento? «Ayer, al salir del colegio, Lucía encontró un gato perdido y lo llevó a casa.»",
-    "resposta_correcta": "Narrativo",
-    "respostes_acceptades": [
-      "Narrativo",
-      "narrativo",
-      "Texto narrativo",
-      "texto narrativo",
-      "El texto narrativo",
-      "Es narrativo",
-      "es narrativo",
-      "Es un texto narrativo",
-      "es un texto narrativo",
-      "Narración",
-      "narración",
-      "Narracion",
-      "narracion",
-      "La narración",
-      "La narracion",
-      "Una narración",
-      "Una narracion",
-      "Es una narración",
-      "Es una narracion"
-    ]
+    "explicacio": "Las terminaciones «-aba», «-abas», «-ábamos»… del pretérito imperfecto de los verbos en «-ar» se escriben siempre con b: «cantaba», «jugábamos».",
+    "pregunta": "¿Qué palabra está bien escrita?",
+    "opcions": [
+      "cantaba",
+      "cantava",
+      "kantaba",
+      "cantabba"
+    ],
+    "resposta_correcta": "cantaba"
   },
   {
     "id": "5è_cas-5-1_q2",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Tipos de textos",
+    "tema": "Ortografía: b, v, g, j y h",
     "dificultat": 1,
     "nivell": "normal",
-    "tipus": "resposta_escrita",
+    "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "El fragmento dice cómo es una persona (pelo, ojos, sonrisa): es un texto descriptivo.",
-    "pregunta": "¿Qué tipo de texto es este fragmento? «Tiene el pelo rizado y castaño, los ojos verdes y una sonrisa muy grande.»",
-    "resposta_correcta": "Descriptivo",
-    "respostes_acceptades": [
-      "Descriptivo",
-      "descriptivo",
-      "Texto descriptivo",
-      "texto descriptivo",
-      "El texto descriptivo",
-      "Es descriptivo",
-      "es descriptivo",
-      "Es un texto descriptivo",
-      "es un texto descriptivo",
-      "Descripción",
-      "descripción",
-      "Descripcion",
-      "descripcion",
-      "La descripción",
-      "La descripcion",
-      "Una descripción",
-      "Una descripcion",
-      "Es una descripción",
-      "Es una descripcion"
-    ]
+    "explicacio": "Las palabras que empiezan por «bu-», «bur-» y «bus-» se escriben con b: «bueno», «burro», «buscar».",
+    "pregunta": "Las palabras que empiezan por «bu-», «bur-» y «bus-», como «buscar» o «burro», se escriben con b.",
+    "resposta_correcta": true
   },
   {
     "id": "5è_cas-5-1_q3",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Tipos de textos",
-    "dificultat": 1,
+    "tema": "Ortografía: b, v, g, j y h",
+    "dificultat": 2,
     "nivell": "normal",
-    "tipus": "veritat_fals",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "El texto expositivo informa sobre un tema. Contar una historia con personajes es propio del texto narrativo.",
-    "pregunta": "Un texto expositivo sirve para contar una historia con personajes.",
-    "resposta_correcta": false
+    "explicacio": "«Vive» viene del verbo «vivir», que se escribe con v. Es una de las excepciones de la regla de los verbos en «-bir» (escribir, recibir), junto con «hervir» y «servir».",
+    "pregunta": "Elige la opción correcta: «Mi abuela ___ en un pueblo.»",
+    "opcions": [
+      "vive",
+      "bibe",
+      "vibe",
+      "bive"
+    ],
+    "resposta_correcta": "vive"
   },
   {
     "id": "5è_cas-5-1_q4",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Tipos de textos",
+    "tema": "Ortografía: b, v, g, j y h",
     "dificultat": 2,
     "nivell": "normal",
-    "tipus": "test",
+    "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "El texto argumentativo defiende una opinión con razones («porque dan sombra y mejoran el aire»).",
-    "pregunta": "¿Cuál de estos textos es argumentativo?",
-    "opcions": [
-      "«Creo que los patios deberían tener más árboles, porque dan sombra y mejoran el aire.»",
-      "«Mezcla la harina con la leche y añade dos huevos.»",
-      "«El río Ebro nace en Cantabria y desemboca en el mar Mediterráneo.»",
-      "«Había una vez una niña que vivía junto a un bosque.»"
-    ],
-    "resposta_correcta": "«Creo que los patios deberían tener más árboles, porque dan sombra y mejoran el aire.»"
+    "explicacio": "«Viajar» se escribe con j porque es de la familia de «viaje». Las palabras terminadas en «-aje», como «viaje» o «garaje», se escriben con j.",
+    "pregunta": "Completa con la letra que falta (g o j): «Me gusta via__ar en tren.»",
+    "resposta_correcta": "j",
+    "respostes_acceptades": [
+      "j",
+      "viajar"
+    ]
   },
   {
     "id": "5è_cas-5-1_q5",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Tipos de textos",
+    "tema": "Ortografía: b, v, g, j y h",
     "dificultat": 2,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "«Primero», «después» y «por último» ordenan los pasos de un texto instructivo. «Había una vez» abre un cuento; «además» y «por ejemplo» no marcan orden.",
-    "pregunta": "¿Qué palabra o expresión suele usarse para ordenar los pasos en un texto instructivo?",
+    "explicacio": "Las palabras que empiezan por «hue-» se escriben con h: «hueso», «huevo», «huerto».",
+    "pregunta": "¿Cómo se escribe correctamente el nombre de cada una de las piezas duras que forman el esqueleto?",
     "opcions": [
-      "Primero",
-      "Había una vez",
-      "Además",
-      "Por ejemplo"
+      "hueso",
+      "ueso",
+      "güeso",
+      "weso"
     ],
-    "resposta_correcta": "Primero"
+    "resposta_correcta": "hueso"
   },
   {
     "id": "5è_cas-5-1_q6",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Tipos de textos",
-    "dificultat": 2,
+    "tema": "Ortografía: b, v, g, j y h",
+    "dificultat": 3,
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Relaciona cada tipo de texto con un ejemplo.",
+    "explicacio": "«Escribir» es un verbo en «-bir», «huevo» empieza por «hue-», «garaje» termina en «-aje» e «imagen» termina en «-gen».",
+    "pregunta": "Relaciona cada regla con un ejemplo que la cumple.",
     "parelles": [
       {
-        "a": "Texto narrativo",
-        "b": "Un cuento de aventuras"
+        "a": "Verbos terminados en «-bir»",
+        "b": "escribir"
       },
       {
-        "a": "Texto instructivo",
-        "b": "Las instrucciones de un juego de mesa"
+        "a": "Palabras que empiezan por «hue-»",
+        "b": "huevo"
       },
       {
-        "a": "Texto expositivo",
-        "b": "Un artículo sobre cómo viven las abejas"
+        "a": "Palabras terminadas en «-aje»",
+        "b": "garaje"
       },
       {
-        "a": "Texto argumentativo",
-        "b": "Una carta que pide más bibliotecas y da razones"
+        "a": "Palabras terminadas en «-gen»",
+        "b": "imagen"
       }
     ]
   },
@@ -10706,12 +10674,12 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Ortografía y gramática básicas",
+    "tema": "La tilde y los signos ¿? ¡!",
     "dificultat": 1,
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Camión» es aguda (ca-MIÓN), «árbol» es llana (ÁR-bol) y «teléfono» es esdrújula (te-LÉ-fo-no).",
     "pregunta": "Relaciona cada palabra con el tipo de palabra que es según cuál es su sílaba tónica.",
     "parelles": [
       {
@@ -10733,27 +10701,27 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Ortografía y gramática básicas",
+    "tema": "La tilde y los signos ¿? ¡!",
     "dificultat": 1,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
     "explicacio": "«Lápiz» es llana y no acaba en vocal, -n ni -s, por eso lleva tilde. «Mesa» es llana y acaba en vocal; «reloj» y «pared» son agudas y no acaban en vocal, -n ni -s.",
-    "pregunta": "¿Cuál de estas palabras lleva tilde?",
+    "pregunta": "¿Cuál de estas palabras debería llevar tilde? (Están escritas sin tilde.)",
     "opcions": [
-      "lápiz",
+      "lapiz",
       "mesa",
       "reloj",
       "pared"
     ],
-    "resposta_correcta": "lápiz"
+    "resposta_correcta": "lapiz"
   },
   {
     "id": "5è_cas-5-3_q3",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Ortografía y gramática básicas",
+    "tema": "La tilde y los signos ¿? ¡!",
     "dificultat": 2,
     "nivell": "normal",
     "tipus": "veritat_fals",
@@ -10767,60 +10735,53 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Ortografía y gramática básicas",
+    "tema": "La tilde y los signos ¿? ¡!",
     "dificultat": 2,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "«A ver» (a + ver) se usa para mirar, comprobar o expresar curiosidad o reto («¡A ver quién llega primero!»). «Haber» es un verbo: «ha habido», «va a haber».",
-    "pregunta": "Elige la opción correcta: «¡___ quién llega primero a la meta!»",
+    "explicacio": "En castellano, las preguntas llevan signo de apertura (¿) y de cierre (?).",
+    "pregunta": "¿Qué frase está bien escrita?",
     "opcions": [
-      "A ver",
-      "Haber",
-      "Ha ver",
-      "A ber"
+      "¿Vienes a jugar?",
+      "Vienes a jugar?",
+      "¿Vienes a jugar",
+      "¡Vienes a jugar?"
     ],
-    "resposta_correcta": "A ver"
+    "resposta_correcta": "¿Vienes a jugar?"
   },
   {
     "id": "5è_cas-5-3_q5",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Ortografía y gramática básicas",
+    "tema": "La tilde y los signos ¿? ¡!",
     "dificultat": 2,
     "nivell": "normal",
-    "tipus": "test",
+    "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "«Pequeño» es el adjetivo: dice cómo es el perro. «Perro» es el nombre, «ladra» es el verbo y «El» es el artículo.",
-    "pregunta": "En la frase «El perro pequeño ladra», ¿qué palabra es un adjetivo?",
-    "opcions": [
-      "pequeño",
-      "perro",
-      "ladra",
-      "El"
-    ],
-    "resposta_correcta": "pequeño"
+    "explicacio": "En castellano, las exclamaciones se abren con ¡ y se cierran con !: «¡Qué bonito!».",
+    "pregunta": "En castellano, «Qué bonito!», sin el signo de apertura, está bien escrito.",
+    "resposta_correcta": false
   },
   {
     "id": "5è_cas-5-3_q6",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Ortografía y gramática básicas",
+    "tema": "La tilde y los signos ¿? ¡!",
     "dificultat": 3,
     "nivell": "normal",
     "tipus": "ordenar",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Ordena las palabras para formar una frase, empezando por el sujeto.",
+    "explicacio": "La pregunta se abre con ¿ y se cierra con ?: «¿Dónde has dejado la mochila?».",
+    "pregunta": "Ordena las palabras para formar la pregunta.",
     "elements_ordre_correcte": [
-      "Los",
-      "pájaros",
-      "vuelan",
-      "sobre",
-      "el",
-      "río"
+      "¿Dónde",
+      "has",
+      "dejado",
+      "la",
+      "mochila?"
     ]
   },
   {
@@ -10942,59 +10903,65 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Comunicación oral",
+    "tema": "Palabras que se confunden",
     "dificultat": 1,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Con la directora se usa un registro formal: «podría» y «por favor» son más corteses que «puedes» o las órdenes.",
-    "pregunta": "¿Qué frase es la más formal para pedir ayuda a la directora del colegio?",
+    "explicacio": "Para preguntar se escribe «por qué», separado y con tilde: «¿Por qué no has venido?».",
+    "pregunta": "Elige la opción correcta: «¿___ no has venido?»",
     "opcions": [
-      "¿Podría ayudarme, por favor?",
-      "¿Me puedes ayudar?",
-      "Ayúdame, anda",
-      "Oye, necesito ayuda"
+      "Por qué",
+      "Porque",
+      "Porqué",
+      "Por que"
     ],
-    "resposta_correcta": "¿Podría ayudarme, por favor?"
+    "resposta_correcta": "Por qué"
   },
   {
     "id": "5è_cas-5-5_q2",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Comunicación oral",
+    "tema": "Palabras que se confunden",
     "dificultat": 1,
     "nivell": "normal",
-    "tipus": "veritat_fals",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Conviene tener un guion y mirar al público. Leer todo sin levantar la vista hace que la gente pierda la atención.",
-    "pregunta": "En una exposición oral es mejor leer el texto entero sin mirar al público.",
-    "resposta_correcta": false
+    "explicacio": "Para dar la causa o la respuesta se escribe «porque», junto y sin tilde: «No he venido porque estaba enfermo».",
+    "pregunta": "Elige la opción correcta: «No he venido ___ estaba enfermo.»",
+    "opcions": [
+      "porque",
+      "por qué",
+      "porqué",
+      "por que"
+    ],
+    "resposta_correcta": "porque"
   },
   {
     "id": "5è_cas-5-5_q3",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Comunicación oral",
+    "tema": "Palabras que se confunden",
     "dificultat": 2,
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Relaciona cada refrán con su significado.",
+    "explicacio": "«Hay» es del verbo «haber» y dice que algo existe; «ahí» señala un lugar; «ay» es una exclamación de dolor o sorpresa.",
+    "pregunta": "Relaciona cada palabra con la frase en la que falta.",
     "parelles": [
       {
-        "a": "Más vale tarde que nunca",
-        "b": "Es mejor hacer algo tarde que no hacerlo"
+        "a": "hay",
+        "b": "«___ un libro sobre la mesa»"
       },
       {
-        "a": "Quien mucho abarca, poco aprieta",
-        "b": "Si intentas hacer demasiado, no lo haces bien"
+        "a": "ahí",
+        "b": "«Déjalo ___, al lado de la puerta»"
       },
       {
-        "a": "A buen entendedor, pocas palabras bastan",
-        "b": "A quien entiende rápido no hace falta explicárselo todo"
+        "a": "ay",
+        "b": "«¡___, qué daño me he hecho!»"
       }
     ]
   },
@@ -11003,54 +10970,52 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Comunicación oral",
+    "tema": "Palabras que se confunden",
     "dificultat": 2,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Pedir que lo repitan o lo expliquen de otra manera es la forma más clara de entender de verdad.",
-    "pregunta": "Un compañero explica algo y no lo has entendido. ¿Qué es lo mejor?",
+    "explicacio": "«A ver» (a + ver) se usa para mirar, comprobar o expresar curiosidad o reto («¡A ver quién llega primero!»). «Haber» es un verbo: «ha habido», «va a haber».",
+    "pregunta": "Elige la opción correcta: «¡___ quién llega primero a la meta!»",
     "opcions": [
-      "Pedirle que lo repita o lo explique de otra manera",
-      "Asentir con la cabeza para no quedar mal",
-      "Decir que sí para no interrumpir",
-      "Corregirlo sin haberlo entendido"
+      "A ver",
+      "Haber",
+      "Ha ver",
+      "A ber"
     ],
-    "resposta_correcta": "Pedirle que lo repita o lo explique de otra manera"
+    "resposta_correcta": "A ver"
   },
   {
     "id": "5è_cas-5-5_q5",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Comunicación oral",
+    "tema": "Palabras que se confunden",
     "dificultat": 2,
     "nivell": "normal",
-    "tipus": "test",
+    "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "Respetar los turnos de palabra es hablar cuando te toca y escuchar sin interrumpir, aunque tengas una buena idea.",
-    "pregunta": "En un debate, ¿qué significa respetar los turnos de palabra?",
-    "opcions": [
-      "Hablar solo cuando te toca, sin interrumpir",
-      "Hablar cuando tienes una buena idea, aunque otro esté hablando",
-      "Hablar a la vez que los demás, en voz baja",
-      "No hablar si no estás de acuerdo"
-    ],
-    "resposta_correcta": "Hablar solo cuando te toca, sin interrumpir"
+    "explicacio": "Debe ser «He hecho los deberes»: «hecho» viene del verbo «hacer» y lleva h. «Echo» es del verbo «echar»: «Echo agua en el vaso».",
+    "pregunta": "La frase «He echo los deberes» está bien escrita.",
+    "resposta_correcta": false
   },
   {
     "id": "5è_cas-5-5_q6",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Comunicación oral",
-    "dificultat": 3,
+    "tema": "Palabras que se confunden",
+    "dificultat": 2,
     "nivell": "normal",
-    "tipus": "veritat_fals",
+    "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "Un gesto, como fruncir el ceño, es comunicación no verbal: comunica algo sin palabras.",
-    "pregunta": "Un gesto, como fruncir el ceño, puede comunicar algo aunque no se diga ninguna palabra.",
-    "resposta_correcta": true
+    "explicacio": "«Hay» es del verbo «haber» y sirve para decir que algo existe: «Hay veinte alumnos».",
+    "pregunta": "Completa con «hay», «ahí» o «ay»: «En mi clase ___ veinte alumnos.»",
+    "resposta_correcta": "hay",
+    "respostes_acceptades": [
+      "hay",
+      "Hay"
+    ]
   },
   {
     "id": "6è_cas-6-1_q1",
@@ -16508,33 +16473,33 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Tipos de textos",
+    "tema": "Ortografía: b, v, g, j y h",
     "dificultat": 2,
     "nivell": "dificil",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Es un texto breve que da información para que el lector haga algo: es un anuncio.",
-    "pregunta": "«Se busca perro de color marrón, con collar rojo. Se llama Toby. Si lo ves, llama al 600 000 000.» ¿Qué tipo de texto es?",
+    "explicacio": "«Escribir» se escribe con b, como casi todos los verbos terminados en «-bir». «Llevaba» y «jugaba» llevan b por la terminación «-aba»; «hervir» es una de las excepciones con v.",
+    "pregunta": "¿Qué palabra está mal escrita?",
     "opcions": [
-      "Un poema",
-      "Un cuento",
-      "Una receta",
-      "Un anuncio"
+      "escrivir",
+      "llevaba",
+      "jugaba",
+      "hervir"
     ],
-    "resposta_correcta": "Un anuncio"
+    "resposta_correcta": "escrivir"
   },
   {
     "id": "5è_cas-5-1_d_q2",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Tipos de textos",
+    "tema": "Ortografía: b, v, g, j y h",
     "dificultat": 2,
     "nivell": "dificil",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "Una noticia informa de un hecho real y responde a las preguntas básicas: qué, quién, cuándo, dónde, cómo y por qué.",
-    "pregunta": "Las noticias responden a preguntas como qué pasó, quién, cuándo y dónde.",
+    "explicacio": "Los verbos terminados en «-ger» y «-gir» se escriben con g («coger», «dirigir»). Las excepciones más conocidas son «tejer» y «crujir», que se escriben con j.",
+    "pregunta": "Los verbos terminados en «-ger» y «-gir», como «coger» o «dirigir», se escriben con g, aunque hay excepciones como «tejer» o «crujir».",
     "resposta_correcta": true
   },
   {
@@ -16542,71 +16507,68 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Tipos de textos",
-    "dificultat": 3,
+    "tema": "Ortografía: b, v, g, j y h",
+    "dificultat": 2,
     "nivell": "dificil",
-    "tipus": "test",
+    "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "Estas expresiones sirven para dar una opinión y justificarla: son propias de los textos argumentativos.",
-    "pregunta": "¿Qué tipo de texto usa expresiones como «en mi opinión», «creo que» o «por eso»?",
-    "opcions": [
-      "El instructivo",
-      "El argumentativo",
-      "El descriptivo de lugares",
-      "El narrativo"
-    ],
-    "resposta_correcta": "El argumentativo"
+    "explicacio": "«Hombre» se escribe con h inicial, aunque la h no suene.",
+    "pregunta": "Esta palabra está mal escrita: «ombre». Escríbela bien.",
+    "resposta_correcta": "hombre",
+    "respostes_acceptades": [
+      "hombre",
+      "Hombre"
+    ]
   },
   {
     "id": "5è_cas-5-1_d_q4",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Tipos de textos",
+    "tema": "Ortografía: b, v, g, j y h",
     "dificultat": 3,
     "nivell": "dificil",
-    "tipus": "emparellar",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Cada tipo de texto tiene una finalidad distinta: explicar pasos, informar, contar o describir.",
-    "pregunta": "Relaciona cada texto con su finalidad.",
-    "parelles": [
-      {
-        "a": "Una receta",
-        "b": "Explicar cómo se hace algo"
-      },
-      {
-        "a": "Una noticia",
-        "b": "Informar de un hecho real"
-      },
-      {
-        "a": "Una fábula",
-        "b": "Contar una historia con enseñanza"
-      },
-      {
-        "a": "Un folleto de un parque",
-        "b": "Describir un lugar e informar"
-      }
-    ]
+    "explicacio": "«Has» es del verbo «haber» («has visto») y lleva h. «Haz» es del verbo «hacer» («haz los deberes»). «As» es una carta o una persona que destaca.",
+    "pregunta": "Elige la opción correcta: «¿___ visto mi mochila?»",
+    "opcions": [
+      "Has",
+      "As",
+      "Haz",
+      "Hás"
+    ],
+    "resposta_correcta": "Has"
   },
   {
     "id": "5è_cas-5-1_d_q5",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Tipos de textos",
+    "tema": "Ortografía: b, v, g, j y h",
     "dificultat": 3,
     "nivell": "dificil",
-    "tipus": "resposta_escrita",
+    "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "Para el último paso se usan expresiones como «por último», «finalmente» o «al final».",
-    "pregunta": "Completa con la palabra que indica el último paso de unas instrucciones: «Primero, corta el pan. Después, pon el queso. ___, mételo en el horno.»",
-    "resposta_correcta": "Por último",
-    "respostes_acceptades": [
-      "Por último",
-      "Finalmente",
-      "Al final",
-      "Para terminar",
-      "Por ultimo"
+    "explicacio": "«Hielo» lleva h (empieza por «hie-»), «caballo» se escribe con b, «tijeras» con j y «coger» con g (verbos en «-ger»).",
+    "pregunta": "Relaciona cada palabra incompleta con la letra que le falta.",
+    "parelles": [
+      {
+        "a": "__ielo",
+        "b": "h"
+      },
+      {
+        "a": "ca__allo",
+        "b": "b"
+      },
+      {
+        "a": "ti__eras",
+        "b": "j"
+      },
+      {
+        "a": "co__er",
+        "b": "g"
+      }
     ]
   },
   {
@@ -16614,13 +16576,13 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Tipos de textos",
+    "tema": "Ortografía: b, v, g, j y h",
     "dificultat": 3,
     "nivell": "dificil",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "Eso es propio de la narración. En la descripción predominan los adjetivos que dicen cómo es una persona, un lugar o un objeto.",
-    "pregunta": "En un texto descriptivo predominan los verbos de acción que cuentan lo que pasó, uno detrás de otro.",
+    "explicacio": "Se pronuncian igual, pero no significan lo mismo: «ola» es una onda del mar y «hola» es un saludo.",
+    "pregunta": "«Ola» y «hola» se pronuncian igual y significan lo mismo.",
     "resposta_correcta": false
   },
   {
@@ -16734,7 +16696,7 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Ortografía y gramática básicas",
+    "tema": "La tilde y los signos ¿? ¡!",
     "dificultat": 2,
     "nivell": "dificil",
     "tipus": "test",
@@ -16754,27 +16716,21 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Ortografía y gramática básicas",
+    "tema": "La tilde y los signos ¿? ¡!",
     "dificultat": 2,
     "nivell": "dificil",
-    "tipus": "test",
+    "tipus": "veritat_fals",
     "origen": "curriculum_base",
     "explicacio": "«Quién» lleva tilde cuando pregunta, también dentro de una frase: «No sé quién ha venido».",
-    "pregunta": "Elige la opción correcta: «No sé ___ ha venido hoy.»",
-    "opcions": [
-      "quien",
-      "quién",
-      "kien",
-      "quiém"
-    ],
-    "resposta_correcta": "quién"
+    "pregunta": "En la frase «No sé quién ha venido hoy», «quién» lleva tilde aunque la frase no tenga signos de interrogación.",
+    "resposta_correcta": true
   },
   {
     "id": "5è_cas-5-3_d_q3",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Ortografía y gramática básicas",
+    "tema": "La tilde y los signos ¿? ¡!",
     "dificultat": 3,
     "nivell": "dificil",
     "tipus": "veritat_fals",
@@ -16788,63 +16744,54 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Ortografía y gramática básicas",
+    "tema": "La tilde y los signos ¿? ¡!",
     "dificultat": 3,
     "nivell": "dificil",
-    "tipus": "resposta_escrita",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Las palabras terminadas en -z cambian la z por c en el plural: lápiz → lápices, pez → peces.",
-    "pregunta": "Escribe el plural de «lápiz».",
-    "resposta_correcta": "lápices",
-    "respostes_acceptades": [
-      "lápices",
-      "lapices"
-    ]
+    "explicacio": "El signo de apertura se pone donde empieza la pregunta. «Oye» llama la atención de la otra persona y queda fuera: «Oye, ¿sabes qué hora es?».",
+    "pregunta": "¿En qué frase está bien colocado el signo de apertura de la pregunta?",
+    "opcions": [
+      "Oye, ¿sabes qué hora es?",
+      "Oye, sabes ¿qué hora es?",
+      "Oye ¿sabes que hora es?",
+      "Oye, sabes qué hora es?"
+    ],
+    "resposta_correcta": "Oye, ¿sabes qué hora es?"
   },
   {
     "id": "5è_cas-5-3_d_q5",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Ortografía y gramática básicas",
+    "tema": "La tilde y los signos ¿? ¡!",
     "dificultat": 3,
     "nivell": "dificil",
-    "tipus": "emparellar",
+    "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "«Rápidamente» dice cómo se hace algo (adverbio); «nosotros» sustituye a un nombre (pronombre); «bajo» une palabras (preposición); «saltar» es una acción (verbo).",
-    "pregunta": "Relaciona cada palabra con su categoría gramatical.",
-    "parelles": [
-      {
-        "a": "Rápidamente",
-        "b": "Adverbio"
-      },
-      {
-        "a": "Nosotros",
-        "b": "Pronombre"
-      },
-      {
-        "a": "Bajo",
-        "b": "Preposición"
-      },
-      {
-        "a": "Saltar",
-        "b": "Verbo"
-      }
-    ]
+    "explicacio": "«Qué», «quién», «dónde», «cuándo» o «cómo» llevan tilde cuando preguntan o exclaman: «¿Qué quieres?».",
+    "pregunta": "En «¿Qué quieres?», la palabra «qué» lleva tilde porque pregunta.",
+    "resposta_correcta": true
   },
   {
     "id": "5è_cas-5-3_d_q6",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Ortografía y gramática básicas",
+    "tema": "La tilde y los signos ¿? ¡!",
     "dificultat": 3,
     "nivell": "dificil",
-    "tipus": "veritat_fals",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "El sujeto es quien realiza la acción: ¿quién juega? «Mis primos».",
-    "pregunta": "En la frase «Mis primos juegan en el parque», el sujeto es «el parque».",
-    "resposta_correcta": false
+    "explicacio": "«Sábado» es esdrújula (sá-ba-do) y las esdrújulas llevan siempre tilde. «Comimos» es llana acabada en -s; «pan» y «miel» tienen una sola sílaba.",
+    "pregunta": "¿Qué palabra de esta frase necesita tilde? «El sabado comimos pan con miel.»",
+    "resposta_correcta": "sabado",
+    "opcions": [
+      "sabado",
+      "comimos",
+      "pan",
+      "miel"
+    ]
   },
   {
     "id": "5è_cas-5-4_d_q1",
@@ -16965,33 +16912,33 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Comunicación oral",
+    "tema": "Palabras que se confunden",
     "dificultat": 2,
     "nivell": "dificil",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Hablar despacio y mirar al público ayuda a que te entiendan y estén atentos.",
-    "pregunta": "Vas a presentar un trabajo delante de la clase. ¿Qué es lo más adecuado?",
+    "explicacio": "«Porqué», junto y con tilde, es un nombre que significa «la causa» y va con artículo: «el porqué».",
+    "pregunta": "Elige la opción correcta: «No entiendo el ___ de su enfado.»",
     "opcions": [
-      "Hablar despacio, con voz clara y mirando al público",
-      "Hablar muy rápido para terminar antes",
-      "Mirar todo el rato al suelo",
-      "Leer el papel sin levantar la vista"
+      "porqué",
+      "porque",
+      "por qué",
+      "por que"
     ],
-    "resposta_correcta": "Hablar despacio, con voz clara y mirando al público"
+    "resposta_correcta": "porqué"
   },
   {
     "id": "5è_cas-5-5_d_q2",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Comunicación oral",
+    "tema": "Palabras que se confunden",
     "dificultat": 2,
     "nivell": "dificil",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "«Usted» se usa en situaciones formales o con personas que no conocemos; «tú», con amigos y familia.",
-    "pregunta": "Usar «usted» es más formal que usar «tú».",
+    "explicacio": "En las preguntas se escribe «por qué», separado y con tilde.",
+    "pregunta": "En «¿Por qué te ríes?», «por qué» se escribe separado y con tilde porque es una pregunta.",
     "resposta_correcta": true
   },
   {
@@ -16999,72 +16946,66 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Comunicación oral",
+    "tema": "Palabras que se confunden",
     "dificultat": 3,
     "nivell": "dificil",
-    "tipus": "emparellar",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Elegimos el registro según con quién hablamos y en qué situación.",
-    "pregunta": "Relaciona cada frase con la situación en la que es más adecuada.",
-    "parelles": [
-      {
-        "a": "Perdone, ¿sabe dónde está la parada del autobús?",
-        "b": "Preguntar a un desconocido por la calle"
-      },
-      {
-        "a": "¡Eh, pásame el balón!",
-        "b": "Jugar con los amigos"
-      },
-      {
-        "a": "Disculpe, señora directora, ¿puedo hacerle una pregunta?",
-        "b": "Hablar con la directora"
-      },
-      {
-        "a": "¡Qué bien que hayas venido, abuela!",
-        "b": "Recibir a la familia en casa"
-      }
-    ]
+    "explicacio": "«Haber» es un verbo: «va a haber», «tiene que haber». «A ver» es «a» + «ver» y se usa para mirar o comprobar.",
+    "pregunta": "Elige la opción correcta: «Mañana va a ___ examen de lengua.»",
+    "opcions": [
+      "haber",
+      "a ver",
+      "aver",
+      "haver"
+    ],
+    "resposta_correcta": "haber"
   },
   {
     "id": "5è_cas-5-5_d_q4",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Comunicación oral",
+    "tema": "Palabras que se confunden",
     "dificultat": 3,
     "nivell": "dificil",
-    "tipus": "test",
+    "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "En un debate se exponen opiniones diferentes, se respetan los turnos y se dan razones.",
-    "pregunta": "¿Qué es un debate?",
-    "opcions": [
-      "Una pelea para ver quién grita más",
-      "Una lectura en voz alta de un cuento delante de toda la clase",
-      "Un examen oral",
-      "Una conversación ordenada en la que se defienden opiniones distintas con argumentos"
-    ],
-    "resposta_correcta": "Una conversación ordenada en la que se defienden opiniones distintas con argumentos"
+    "explicacio": "«Echa» y «echo» son del verbo «echar» (tirar, poner, sentir la falta de alguien); «hecho» es del verbo «hacer».",
+    "pregunta": "Relaciona cada frase con la palabra que falta.",
+    "parelles": [
+      {
+        "a": "Mi hermano ___ los papeles a la papelera.",
+        "b": "echa"
+      },
+      {
+        "a": "Ya he ___ los deberes.",
+        "b": "hecho"
+      },
+      {
+        "a": "Cuando no estás, te ___ de menos.",
+        "b": "echo"
+      }
+    ]
   },
   {
     "id": "5è_cas-5-5_d_q5",
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Comunicación oral",
+    "tema": "Palabras que se confunden",
     "dificultat": 3,
     "nivell": "dificil",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "El moderador o la moderadora presenta el tema, da la palabra y procura que todos respeten las normas.",
-    "pregunta": "¿Cómo se llama la persona que organiza un debate y da los turnos de palabra?",
-    "resposta_correcta": "Moderador",
+    "explicacio": "«Ay» expresa dolor, pena o sorpresa: «¡Ay, me he pillado el dedo!».",
+    "pregunta": "Completa con «hay», «ahí» o «ay»: «¡___, me he pillado el dedo con la puerta!»",
+    "resposta_correcta": "Ay",
     "respostes_acceptades": [
-      "Moderador",
-      "El moderador",
-      "La moderadora",
-      "Moderadora",
-      "Moderador/a",
-      "El moderador o la moderadora"
+      "Ay",
+      "¡Ay",
+      "Ay!",
+      "¡Ay!"
     ]
   },
   {
@@ -17072,14 +17013,20 @@ const QUESTIONS = [
     "curs": "5è",
     "cicle": "superior",
     "materia": "cas",
-    "tema": "Comunicación oral",
+    "tema": "Palabras que se confunden",
     "dificultat": 3,
     "nivell": "dificil",
-    "tipus": "veritat_fals",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Ese lenguaje corporal transmite desinterés. Para mostrar interés miramos a la persona y asentimos.",
-    "pregunta": "Cuando alguien habla, cruzarse de brazos y mirar hacia otro lado demuestra interés.",
-    "resposta_correcta": false
+    "explicacio": "Solo en la primera frase es el verbo «haber». En las otras debe ser «a ver»: «A ver si vienes», «Vamos a ver la película», «¡A ver quién gana!».",
+    "pregunta": "¿En qué frase está bien escrito «haber»?",
+    "opcions": [
+      "Tiene que haber más sillas",
+      "Haber si vienes mañana",
+      "Vamos haber la película",
+      "¡Haber quién gana!"
+    ],
+    "resposta_correcta": "Tiene que haber más sillas"
   },
   {
     "id": "5è_eng-5-1_d_q1",
