@@ -647,6 +647,22 @@ const LESSON_META = [
     "lessonId": "cat-5-5"
   },
   {
+    "curs": "5è",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "icona": "✒️",
+    "ordre": 5,
+    "lessonId": "cat-5-6"
+  },
+  {
+    "curs": "5è",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "icona": "❗",
+    "ordre": 6,
+    "lessonId": "cat-5-7"
+  },
+  {
     "curs": "6è",
     "materia": "cat",
     "tema": "Modalitats oracionals",

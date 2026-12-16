@@ -9923,6 +9923,256 @@ const QUESTIONS = [
     "resposta_correcta": false
   },
   {
+    "id": "5è_cat-5-6_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Entre vocals, el so sonor de «casa» s'escriu amb una sola «s».",
+    "pregunta": "Quina lletra falta? «A la ca_a de la meva àvia hi ha un jardí molt gran.»",
+    "opcions": [
+      "s",
+      "ss",
+      "ç",
+      "z"
+    ],
+    "resposta_correcta": "s"
+  },
+  {
+    "id": "5è_cat-5-6_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Entre vocals, el so sord de «passar» s'escriu amb «ss».",
+    "pregunta": "Quina lletra falta? «Hem de pa_ar el carrer pel pas de vianants.»",
+    "opcions": [
+      "ss",
+      "s",
+      "ç",
+      "z"
+    ],
+    "resposta_correcta": "ss"
+  },
+  {
+    "id": "5è_cat-5-6_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "La «ç» només va davant de «a», «o», «u» o a final de paraula. Davant de «e» i «i» s'escriu «c».",
+    "pregunta": "La lletra «ç» es pot escriure davant de «e» i de «i».",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_cat-5-6_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "«Plaça» porta «ç» davant de «a»; «zero» comença amb so sonor i porta «z»; «rosa» té so sonor entre vocals (s); «grossa» té so sord entre vocals (ss).",
+    "pregunta": "Relaciona cada paraula amb la lletra que hi falta.",
+    "parelles": [
+      {
+        "a": "pla_a (lloc ample d'un poble)",
+        "b": "ç"
+      },
+      {
+        "a": "_ero (el número 0)",
+        "b": "z"
+      },
+      {
+        "a": "ro_a (una flor)",
+        "b": "s"
+      },
+      {
+        "a": "gro_a (de mida gran)",
+        "b": "ss"
+      }
+    ]
+  },
+  {
+    "id": "5è_cat-5-6_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Cinema» comença amb so sord davant de «i» i s'escriu amb «c». La «ç» no va mai davant de «i».",
+    "pregunta": "Quina paraula està ben escrita?",
+    "opcions": [
+      "cinema",
+      "sinema",
+      "çinema",
+      "zinema"
+    ],
+    "resposta_correcta": "cinema"
+  },
+  {
+    "id": "5è_cat-5-6_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "El número 12 s'escriu «dotze», amb «z» després de la «t».",
+    "pregunta": "Escriu en lletres el número 12.",
+    "resposta_correcta": "dotze",
+    "respostes_acceptades": [
+      "dotze"
+    ]
+  },
+  {
+    "id": "5è_cat-5-7_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "És una pregunta, i les preguntes acaben amb el signe d'interrogació.",
+    "pregunta": "Quin signe falta al final? «Quants anys tens_»",
+    "opcions": [
+      "?",
+      "!",
+      ".",
+      ","
+    ],
+    "resposta_correcta": "?"
+  },
+  {
+    "id": "5è_cat-5-7_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "En una enumeració, els elements se separen amb comes, i davant de la «i» de l'últim element no hi va coma.",
+    "pregunta": "Quina oració està ben puntuada?",
+    "opcions": [
+      "He comprat llet, ous i farina.",
+      "He comprat llet ous, i farina.",
+      "He comprat, llet, ous i farina.",
+      "He comprat llet, ous, i, farina."
+    ],
+    "resposta_correcta": "He comprat llet, ous i farina."
+  },
+  {
+    "id": "5è_cat-5-7_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Després d'un punt comença una oració nova, i la primera paraula va amb majúscula.",
+    "pregunta": "Després d'un punt que tanca una oració, la paraula següent comença amb majúscula.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_cat-5-7_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "El punt tanca l'oració, l'interrogant marca la pregunta, els dos punts anuncien una llista i el guió introdueix el que diu un personatge.",
+    "pregunta": "Relaciona cada signe amb la seva funció.",
+    "parelles": [
+      {
+        "a": ".",
+        "b": "Es posa al final d'una oració que explica alguna cosa"
+      },
+      {
+        "a": "?",
+        "b": "Indica que es fa una pregunta"
+      },
+      {
+        "a": ":",
+        "b": "Va abans d'una llista de coses"
+      },
+      {
+        "a": "—",
+        "b": "Indica que parla un personatge"
+      }
+    ]
+  },
+  {
+    "id": "5è_cat-5-7_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El nom de la persona a qui parlem se separa amb una coma: «Lluís, vine a sopar.»",
+    "pregunta": "On ha d'anar la coma?",
+    "opcions": [
+      "Lluís, vine a sopar.",
+      "Lluís vine, a sopar.",
+      "Lluís vine a, sopar.",
+      "Lluís vine a sopar,."
+    ],
+    "resposta_correcta": "Lluís, vine a sopar."
+  },
+  {
+    "id": "5è_cat-5-7_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "És una exclamació, i les exclamacions acaben amb el signe d'exclamació (!).",
+    "pregunta": "Quin signe de puntuació falta al final? «Quina sorpresa tan bonica_»",
+    "resposta_correcta": "!",
+    "respostes_acceptades": [
+      "!",
+      "exclamació",
+      "signe d'exclamació",
+      "el signe d'exclamació",
+      "un signe d'exclamació",
+      "signe d'admiració",
+      "admiració"
+    ]
+  },
+  {
     "id": "6è_cat-6-1_q1",
     "curs": "6è",
     "cicle": "superior",
@@ -16949,6 +17199,238 @@ const QUESTIONS = [
     "origen": "curriculum_base",
     "explicacio": "El contacte visual fa que el públic se senti part de l'exposició i hi estigui més atent.",
     "pregunta": "Mirar el públic quan parles ajuda que t'escoltin amb més atenció.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_cat-5-6_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Casa» (s sonora entre vocals), «passeig» (ss sorda entre vocals) i «plaça» (ç davant de a).",
+    "pregunta": "Quina sèrie de paraules està ben escrita?",
+    "opcions": [
+      "casa, passeig, plaça",
+      "cassa, paseig, plaza",
+      "casa, paseig, plassa",
+      "caza, passeig, placa"
+    ],
+    "resposta_correcta": "casa, passeig, plaça"
+  },
+  {
+    "id": "5è_cat-5-6_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "«Començar» porta «ç» davant de «a», però a «comencem» va davant de «e» i es canvia per «c».",
+    "pregunta": "A «comencem» s'escriu «c» i no «ç» perquè va davant de «e».",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_cat-5-6_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Zebra» comença amb so sonor i s'escriu amb «z». A les altres no hi va «z»: «passar», «plaça» i «cosa».",
+    "pregunta": "En quina paraula falta una «z»?",
+    "opcions": [
+      "_ebra",
+      "pa_ar",
+      "pla_a",
+      "co_a"
+    ],
+    "resposta_correcta": "_ebra"
+  },
+  {
+    "id": "5è_cat-5-6_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Entre vocals, una «s» sona sonora i una «ss» sona sorda, i això canvia el significat: «rosa» i «rossa», «presa» i «pressa».",
+    "pregunta": "Relaciona cada paraula amb el seu significat.",
+    "parelles": [
+      {
+        "a": "rosa",
+        "b": "Una flor"
+      },
+      {
+        "a": "rossa",
+        "b": "De cabells clars"
+      },
+      {
+        "a": "presa",
+        "b": "Mur que atura l'aigua d'un riu"
+      },
+      {
+        "a": "pressa",
+        "b": "Quan has de fer una cosa molt ràpid"
+      }
+    ]
+  },
+  {
+    "id": "5è_cat-5-6_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "El femení de «gros» és «grossa»: entre vocals, el so sord s'escriu amb «ss».",
+    "pregunta": "Escriu el femení de «gros».",
+    "resposta_correcta": "grossa",
+    "respostes_acceptades": [
+      "grossa",
+      "una grossa",
+      "la grossa"
+    ]
+  },
+  {
+    "id": "5è_cat-5-6_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Ortografia: s, ss, c, ç i z",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "A «braços» la «ç» va davant de «o», així que es manté.",
+    "pregunta": "Quin és el plural de «braç»?",
+    "opcions": [
+      "braços",
+      "bracos",
+      "brassos",
+      "braçes"
+    ],
+    "resposta_correcta": "braços"
+  },
+  {
+    "id": "5è_cat-5-7_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Els dos punts van després de la paraula que anuncia la llista («tres coses») i abans dels elements.",
+    "pregunta": "Quina oració fa servir bé els dos punts?",
+    "opcions": [
+      "A la motxilla porto tres coses: llibres, llapis i l'esmorzar.",
+      "A la motxilla: porto tres coses llibres, llapis i l'esmorzar.",
+      "A la motxilla porto tres: coses, llibres, llapis i l'esmorzar.",
+      "A la motxilla porto tres coses llibres: llapis i l'esmorzar."
+    ],
+    "resposta_correcta": "A la motxilla porto tres coses: llibres, llapis i l'esmorzar."
+  },
+  {
+    "id": "5è_cat-5-7_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "En català, normalment el signe d'interrogació només es posa al final de la pregunta. En castellà, en canvi, es posa al principi i al final.",
+    "pregunta": "En català, normalment el signe d'interrogació es posa al principi i al final de la pregunta, com en castellà.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_cat-5-7_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Cada intervenció comença amb un guió, el signe d'interrogació va just després de la pregunta i un altre guió introdueix les paraules del narrador.",
+    "pregunta": "Quina és la manera correcta d'escriure aquesta frase d'un diàleg?",
+    "opcions": [
+      "—Vols jugar? —va preguntar la Laia.",
+      "Vols jugar? va preguntar la Laia.",
+      "—Vols jugar —va preguntar la Laia?",
+      "Vols jugar —va preguntar? la Laia."
+    ],
+    "resposta_correcta": "—Vols jugar? —va preguntar la Laia."
+  },
+  {
+    "id": "5è_cat-5-7_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Aquí els punts suspensius mostren que qui parla dubta i fa una pausa.",
+    "pregunta": "Què indiquen els punts suspensius a «Doncs jo... no ho sé»?",
+    "opcions": [
+      "Que qui parla dubta i fa una pausa",
+      "Que és una pregunta",
+      "Que ve una enumeració",
+      "Que s'acaba el diàleg"
+    ],
+    "resposta_correcta": "Que qui parla dubta i fa una pausa"
+  },
+  {
+    "id": "5è_cat-5-7_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "És una enumeració: «lleons» i «girafes» se separen amb una coma, i davant de la «i» no n'hi va cap.",
+    "pregunta": "Quin signe de puntuació falta? «Al zoo hem vist lleons_ girafes i elefants.»",
+    "resposta_correcta": "coma",
+    "respostes_acceptades": [
+      "coma",
+      "una coma",
+      "la coma",
+      ","
+    ]
+  },
+  {
+    "id": "5è_cat-5-7_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "cat",
+    "tema": "Signes de puntuació",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "«Pau» és la persona a qui parlem, i per això s'ha de separar amb una coma: «Vine aquí, Pau».",
+    "pregunta": "A l'oració «Vine aquí Pau» falta una coma abans de «Pau».",
     "resposta_correcta": true
   },
   {
