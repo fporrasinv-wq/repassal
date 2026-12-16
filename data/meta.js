@@ -1031,6 +1031,22 @@ const LESSON_META = [
     "lessonId": "soc-5-5"
   },
   {
+    "curs": "5è",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "icona": "🪐",
+    "ordre": 5,
+    "lessonId": "soc-5-6"
+  },
+  {
+    "curs": "5è",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "icona": "👥",
+    "ordre": 6,
+    "lessonId": "soc-5-7"
+  },
+  {
     "curs": "6è",
     "materia": "soc",
     "tema": "Objectius de Desenvolupament Sostenible",
