@@ -559,6 +559,14 @@ const LESSON_META = [
     "lessonId": "mat-5-7"
   },
   {
+    "curs": "5è",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "icona": "📏",
+    "ordre": 7,
+    "lessonId": "mat-5-8"
+  },
+  {
     "curs": "6è",
     "materia": "mat",
     "tema": "Operacions amb decimals",

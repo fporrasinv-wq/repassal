@@ -8581,6 +8581,130 @@ const QUESTIONS = [
     "resposta_correcta": false
   },
   {
+    "id": "5è_mat-5-8_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "El metre mesura la longitud, el gram la massa, el litre la capacitat i el metre quadrat la superfície.",
+    "pregunta": "Relaciona cada unitat amb el que mesura.",
+    "parelles": [
+      {
+        "a": "Metre (m)",
+        "b": "Longitud"
+      },
+      {
+        "a": "Gram (g)",
+        "b": "Massa"
+      },
+      {
+        "a": "Litre (l)",
+        "b": "Capacitat"
+      },
+      {
+        "a": "Metre quadrat (m²)",
+        "b": "Superfície"
+      }
+    ]
+  },
+  {
+    "id": "5è_mat-5-8_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "1 km = 1000 m. Per tant, 1,5 km = 1,5 × 1000 = 1500 m.",
+    "pregunta": "Quants metres són 1,5 km?",
+    "opcions": [
+      "1500 m",
+      "150 m",
+      "15 m",
+      "15 000 m"
+    ],
+    "resposta_correcta": "1500 m"
+  },
+  {
+    "id": "5è_mat-5-8_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "«Quilo» vol dir mil: 1 kg = 1000 g.",
+    "pregunta": "Un quilogram (1 kg) són 1000 grams.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_mat-5-8_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Les distàncies llargues es mesuren en quilòmetres. El centímetre és massa petit, i els quilograms i els litres no mesuren longituds.",
+    "pregunta": "Quina unitat és la més adequada per mesurar la distància entre dues ciutats?",
+    "opcions": [
+      "El quilòmetre",
+      "El centímetre",
+      "El quilogram",
+      "El litre"
+    ],
+    "resposta_correcta": "El quilòmetre"
+  },
+  {
+    "id": "5è_mat-5-8_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "Ho passem tot a centímetres: 25 mm = 2,5 cm; 3 dm = 30 cm; 40 cm; 1 m = 100 cm. Ordenades: 2,5 < 30 < 40 < 100.",
+    "pregunta": "Ordena les longituds de la més petita a la més gran.",
+    "elements_ordre_correcte": [
+      "25 mm",
+      "3 dm",
+      "40 cm",
+      "1 m"
+    ]
+  },
+  {
+    "id": "5è_mat-5-8_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "2 litres són 2000 mil·lilitres. 2000 ÷ 250 = 8 gots.",
+    "pregunta": "Una ampolla té 2 litres d'aigua. Quants gots de 250 mil·lilitres es poden omplir?",
+    "resposta_correcta": "8",
+    "respostes_acceptades": [
+      "8",
+      "8 gots",
+      "vuit",
+      "vuit gots"
+    ]
+  },
+  {
     "id": "6è_mat-6-1_q1",
     "curs": "6è",
     "cicle": "superior",
@@ -15891,6 +16015,137 @@ const QUESTIONS = [
     "respostes_acceptades": [
       "45"
     ]
+  },
+  {
+    "id": "5è_mat-5-8_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Primer ho passem tot a la mateixa unitat: 750 g = 0,75 kg. Després sumem: 2,5 + 0,75 = 3,25 kg.",
+    "pregunta": "Quant pesen en total un meló de 2,5 kg i una bossa de 750 g?",
+    "opcions": [
+      "3,25 kg",
+      "752,5 g",
+      "10 kg",
+      "3,25 g"
+    ],
+    "resposta_correcta": "3,25 kg"
+  },
+  {
+    "id": "5è_mat-5-8_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "0,45 l són 450 ml, i 450 ml és menys que 500 ml. Per tant, és fals.",
+    "pregunta": "0,45 l és més que 500 ml.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_mat-5-8_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Per passar de mil·lilitres a litres es divideix entre 1000: 3500 ÷ 1000 = 3,5 l.",
+    "pregunta": "Una garrafa té 3500 ml d'aigua. Quants litres són?",
+    "opcions": [
+      "3,5 l",
+      "35 l",
+      "0,35 l",
+      "350 l"
+    ],
+    "resposta_correcta": "3,5 l"
+  },
+  {
+    "id": "5è_mat-5-8_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Multiplica segons les unitats que saltis: 2 m = 200 cm (×100), 3 kg = 3000 g (×1000), 5 l = 5000 ml (×1000) i 4 km = 4000 m (×1000).",
+    "pregunta": "Relaciona cada unitat amb la quantitat equivalent.",
+    "parelles": [
+      {
+        "a": "2 m",
+        "b": "200 cm"
+      },
+      {
+        "a": "3 kg",
+        "b": "3000 g"
+      },
+      {
+        "a": "5 l",
+        "b": "5000 ml"
+      },
+      {
+        "a": "4 km",
+        "b": "4000 m"
+      }
+    ]
+  },
+  {
+    "id": "5è_mat-5-8_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "Cada dia fa 750 + 750 = 1500 m. En 5 dies: 1500 × 5 = 7500 m.",
+    "pregunta": "La Marta camina 750 m per anar a l'escola i 750 m per tornar a casa. Quants metres camina en 5 dies d'escola?",
+    "resposta_correcta": "7500",
+    "respostes_acceptades": [
+      "7500",
+      "7.500",
+      "7 500",
+      "7500 m",
+      "7.500 m",
+      "7 500 m",
+      "7500m",
+      "7500 metres",
+      "7.500 metres",
+      "7 500 metres"
+    ]
+  },
+  {
+    "id": "5è_mat-5-8_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "mat",
+    "tema": "Mesura: unitats i sistema mètric",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Per passar de metres a centímetres es multiplica per 100: 2,3 × 100 = 230 cm.",
+    "pregunta": "Quina mesura és igual que 2,3 m?",
+    "opcions": [
+      "230 cm",
+      "23 cm",
+      "2300 cm",
+      "0,23 cm"
+    ],
+    "resposta_correcta": "230 cm"
   },
   {
     "id": "5è_cat-5-1_d_q1",
