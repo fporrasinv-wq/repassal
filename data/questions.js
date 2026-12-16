@@ -13382,6 +13382,265 @@ const QUESTIONS = [
     "resposta_correcta": false
   },
   {
+    "id": "5è_nat-5-6_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Quan el cos es posa en alerta (tremolor, cor accelerat) davant d'una cosa que ens preocupa, sentim por. Aquests nervis abans d'un examen són una forma de por.",
+    "pregunta": "La Júlia té un examen demà. Li tremolen les mans i el cor li va de pressa. Quina emoció sent, probablement?",
+    "opcions": [
+      "La por",
+      "L'alegria",
+      "El fàstic",
+      "La sorpresa"
+    ],
+    "resposta_correcta": "La por"
+  },
+  {
+    "id": "5è_nat-5-6_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Totes les emocions són normals, també la ràbia. El que importa és què en fem.",
+    "pregunta": "Sentir ràbia de vegades és normal.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_nat-5-6_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Tenir empatia és posar-se al lloc de l'altre: entendre que està trist i fer-li costat.",
+    "pregunta": "En Marc veu que un company plora perquè s'ha perdut el seu gos. Què vol dir tenir empatia en aquesta situació?",
+    "opcions": [
+      "Intentar entendre com se sent i fer-li costat",
+      "Riure's d'ell perquè plora",
+      "Fer veure que no l'ha vist",
+      "Dir-li que no n'hi ha per tant"
+    ],
+    "resposta_correcta": "Intentar entendre com se sent i fer-li costat"
+  },
+  {
+    "id": "5è_nat-5-6_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Guanyar dona alegria, que un amic se'n vagi lluny fa tristesa, un soroll estrany a les fosques fa por i un cabell a la sopa fa fàstic.",
+    "pregunta": "Relaciona cada emoció amb la situació que la pot provocar.",
+    "parelles": [
+      {
+        "a": "Alegria",
+        "b": "Guanyes el partit amb el teu equip"
+      },
+      {
+        "a": "Tristesa",
+        "b": "El teu millor amic se'n va a viure lluny"
+      },
+      {
+        "a": "Por",
+        "b": "Sents un soroll estrany a les fosques"
+      },
+      {
+        "a": "Fàstic",
+        "b": "Trobes un cabell a la sopa"
+      }
+    ]
+  },
+  {
+    "id": "5è_nat-5-6_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Respirar a poc a poc ajuda el cos a calmar-se. Cridar, trencar coses o insultar fa més mal i no soluciona res.",
+    "pregunta": "Quina és una bona manera de calmar-te quan estàs molt enfadat?",
+    "opcions": [
+      "Fer respiracions lentes i profundes",
+      "Cridar i donar cops",
+      "Trencar alguna cosa",
+      "Insultar qui t'ha fet enfadar"
+    ],
+    "resposta_correcta": "Fer respiracions lentes i profundes"
+  },
+  {
+    "id": "5è_nat-5-6_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "Quan alguna cosa ens fa molt contents, sentim alegria.",
+    "pregunta": "Com es diu l'emoció que sentim quan una cosa ens fa molt contents?",
+    "resposta_correcta": "alegria",
+    "respostes_acceptades": [
+      "alegria",
+      "l'alegria",
+      "l’alegria",
+      "felicitat",
+      "la felicitat",
+      "joia",
+      "contentesa"
+    ]
+  },
+  {
+    "id": "5è_nat-5-7_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Una contrasenya segura és llarga i barreja majúscules, minúscules, números i símbols.",
+    "pregunta": "Quina d'aquestes contrasenyes és més segura?",
+    "opcions": [
+      "Gat$Blau27!Lluna",
+      "123456",
+      "maria",
+      "contrasenya"
+    ],
+    "resposta_correcta": "Gat$Blau27!Lluna"
+  },
+  {
+    "id": "5è_nat-5-7_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "L'adreça és una dada personal: no l'has de donar a desconeguts, encara que semblin simpàtics.",
+    "pregunta": "És segur enviar l'adreça de casa teva a una persona que has conegut en un joc en línia.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_nat-5-7_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Els missatges que prometen premis i demanen dades solen ser enganys. No hi facis clic i avisa un adult.",
+    "pregunta": "Et surt un missatge: «Has guanyat una tauleta! Escriu aquí les dades dels teus pares.» Què has de fer?",
+    "opcions": [
+      "No fer-hi clic i avisar un adult",
+      "Escriure-hi les dades ràpidament",
+      "Enviar-lo a tots els amics",
+      "Fer-hi clic per comprovar si és veritat"
+    ],
+    "resposta_correcta": "No fer-hi clic i avisar un adult"
+  },
+  {
+    "id": "5è_nat-5-7_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Davant d'insults, guarda-ho i explica-ho; el telèfon és una dada personal i no s'ha de donar; les notícies, comprova-les; i després de molta estona de pantalla, fes una pausa.",
+    "pregunta": "Relaciona cada situació amb el que cal fer.",
+    "parelles": [
+      {
+        "a": "Algú t'insulta en un xat",
+        "b": "Guardar-ho i explicar-ho a un adult"
+      },
+      {
+        "a": "En un joc et demanen el número de telèfon",
+        "b": "No donar-lo"
+      },
+      {
+        "a": "Llegeixes una notícia increïble",
+        "b": "Comprovar-la en llocs fiables"
+      },
+      {
+        "a": "Fa dues hores que jugues",
+        "b": "Fer una pausa"
+      }
+    ]
+  },
+  {
+    "id": "5è_nat-5-7_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El teu personatge preferit no diu qui ets ni on vius. L'adreça, el telèfon i l'escola són dades personals.",
+    "pregunta": "Quina d'aquestes dades no diu qui ets ni on vius?",
+    "opcions": [
+      "El teu personatge preferit de dibuixos animats",
+      "L'adreça de casa",
+      "El número de telèfon",
+      "El nom de la teva escola"
+    ],
+    "resposta_correcta": "El teu personatge preferit de dibuixos animats"
+  },
+  {
+    "id": "5è_nat-5-7_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "L'assetjament que es fa per internet o pel mòbil s'anomena ciberassetjament.",
+    "pregunta": "Com es diu l'assetjament que es fa a través d'internet o del mòbil?",
+    "resposta_correcta": "ciberassetjament",
+    "respostes_acceptades": [
+      "ciberassetjament",
+      "el ciberassetjament",
+      "ciber-assetjament",
+      "ciber assetjament",
+      "ciberbullying",
+      "cyberbullying",
+      "assetjament digital",
+      "assetjament en línia",
+      "assetjament per internet",
+      "assetjament virtual"
+    ]
+  },
+  {
     "id": "6è_nat-6-1_q1",
     "curs": "6è",
     "cicle": "superior",
@@ -18207,6 +18466,234 @@ const QUESTIONS = [
     "explicacio": "Els trossos continuen sent vidre: no es forma cap substància nova. Canvia la forma, no el material.",
     "pregunta": "Quan trenquem un got de vidre es forma una substància nova.",
     "resposta_correcta": false
+  },
+  {
+    "id": "5è_nat-5-6_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Ser assertiu és dir el que penses o necessites amb respecte. Insultar o amenaçar és agressiu, i callar o amagar-se és passiu. Si continua tot i així, explica-ho a un adult de confiança.",
+    "pregunta": "Un company et demana cada dia el teu entrepà i tu no l'hi vols donar. Quina resposta és assertiva?",
+    "opcions": [
+      "«No vull donar-te el meu entrepà. M'agradaria que no me'l demanessis més.»",
+      "«Ets un pesat! Deixa'm en pau o te'n recordaràs!»",
+      "Donar-li l'entrepà cada dia i no dir-ne res a ningú",
+      "Amagar l'entrepà a la motxilla perquè no el vegi"
+    ],
+    "resposta_correcta": "«No vull donar-te el meu entrepà. M'agradaria que no me'l demanessis més.»"
+  },
+  {
+    "id": "5è_nat-5-6_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Si veus un cas d'assetjament, explica'l a un adult de confiança: no ets un xivato, estàs ajudant. Si ningú no diu res, l'assetjament pot continuar.",
+    "pregunta": "Si veus que un company insulta i deixa de banda un altre cada dia, el millor és no dir res perquè no és problema teu.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_nat-5-6_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "És assetjament quan algú fa mal a una persona una vegada i una altra. Una discussió que s'arregla no ho és. Si alguna cosa et fa sentir malament, encara que no sigui assetjament, també pots explicar-ho a un adult de confiança.",
+    "pregunta": "Quina d'aquestes situacions és assetjament?",
+    "opcions": [
+      "Un grup es riu cada dia d'un nen i no el deixa jugar",
+      "Dos amics discuteixen per un joc i després fan les paus",
+      "Un company no vol fer un treball amb tu una vegada",
+      "Un amic guanya una partida i ho celebra"
+    ],
+    "resposta_correcta": "Un grup es riu cada dia d'un nen i no el deixa jugar"
+  },
+  {
+    "id": "5è_nat-5-6_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "En Pau calla el que pensa (passiu), la Laia crida i fa mal (agressiu) i l'Hugo diu el que vol amb respecte (assertiu).",
+    "pregunta": "Relaciona cada situació amb la manera d'actuar.",
+    "parelles": [
+      {
+        "a": "En Pau diu «val, el que vulguis» encara que no li agrada el pla",
+        "b": "Passiu"
+      },
+      {
+        "a": "La Laia crida «ets un pesat!» i dona un cop de porta",
+        "b": "Agressiu"
+      },
+      {
+        "a": "L'Hugo diu «ara no em ve de gust jugar, potser després»",
+        "b": "Assertiu"
+      }
+    ]
+  },
+  {
+    "id": "5è_nat-5-6_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Les emocions ens donen informació. La por ens avisa que hi pot haver un perill i ens ajuda a protegir-nos.",
+    "pregunta": "Per què és útil sentir por?",
+    "opcions": [
+      "Perquè ens avisa que hi pot haver un perill",
+      "Perquè ens ajuda a aprendre més ràpid",
+      "Perquè ens fa oblidar les coses dolentes",
+      "Perquè ens fa sentir sempre més valents"
+    ],
+    "resposta_correcta": "Perquè ens avisa que hi pot haver un perill"
+  },
+  {
+    "id": "5è_nat-5-6_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Enfadar-se una estona pot passar. El que compta en una amistat sana és que, al final, l'altre respecti la teva decisió.",
+    "pregunta": "Si un amic s'enfada una estona perquè li has dit que no, vol dir que la vostra amistat no és sana.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_nat-5-7_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El que publiques es pot copiar i guardar, i és difícil fer-ho desaparèixer del tot.",
+    "pregunta": "Què vol dir que tot el que publiques a internet «deixa rastre»?",
+    "opcions": [
+      "Que pot quedar guardat i ser difícil d'esborrar",
+      "Que s'esborra sol al cap d'un dia",
+      "Que només ho poden veure els teus amics",
+      "Que només es veu mentre estàs connectat"
+    ],
+    "resposta_correcta": "Que pot quedar guardat i ser difícil d'esborrar"
+  },
+  {
+    "id": "5è_nat-5-7_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "A internet no pots saber qui hi ha de debò a l'altra banda: qualsevol pot mentir sobre l'edat o el nom.",
+    "pregunta": "Si una persona desconeguda que t'escriu per internet diu que té 11 anys, segur que és veritat.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_nat-5-7_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Per saber si una notícia és certa, cal buscar-la en llocs fiables. Les visualitzacions o una foto no ho demostren.",
+    "pregunta": "Quina és la millor manera de saber si una notícia que t'ha arribat per missatge és certa?",
+    "opcions": [
+      "Buscar-la en llocs fiables i preguntar a un adult",
+      "Creure-la si té moltes visualitzacions",
+      "Reenviar-la ràpidament a tothom",
+      "Creure-la si porta una foto"
+    ],
+    "resposta_correcta": "Buscar-la en llocs fiables i preguntar a un adult"
+  },
+  {
+    "id": "5è_nat-5-7_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "La llum de la pantalla i l'activitat del joc o del vídeo fan que costi més adormir-se.",
+    "pregunta": "Per què no és bo fer servir pantalles just abans d'anar a dormir?",
+    "opcions": [
+      "Perquè fan que costi més adormir-se",
+      "Perquè la pantalla s'escalfa massa",
+      "Perquè gasten molta bateria",
+      "Perquè de nit internet va més lent"
+    ],
+    "resposta_correcta": "Perquè fan que costi més adormir-se"
+  },
+  {
+    "id": "5è_nat-5-7_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "La imatge d'una persona també és una dada personal: si no et dona permís, no la pots publicar.",
+    "pregunta": "Un amic et demana que no publiquis una foto on surt ell, però a tu t'agrada molt. La pots publicar igualment.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_nat-5-7_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "Una contrasenya és més segura si, a més de lletres i números, porta símbols com $, ! o #.",
+    "pregunta": "Quin tipus de caràcters, a més de lletres i números, fan més segura una contrasenya?",
+    "resposta_correcta": "símbols",
+    "respostes_acceptades": [
+      "símbols",
+      "els símbols",
+      "símbol",
+      "signes",
+      "els signes",
+      "caràcters especials",
+      "els caràcters especials",
+      "símbols especials",
+      "signes especials"
+    ]
   },
   {
     "id": "5è_soc-5-1_d_q1",

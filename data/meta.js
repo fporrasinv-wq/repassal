@@ -879,6 +879,22 @@ const LESSON_META = [
     "lessonId": "nat-5-5"
   },
   {
+    "curs": "5è",
+    "materia": "nat",
+    "tema": "Salut emocional i relacions",
+    "icona": "🤝",
+    "ordre": 5,
+    "lessonId": "nat-5-6"
+  },
+  {
+    "curs": "5è",
+    "materia": "nat",
+    "tema": "Internet segura i ús responsable",
+    "icona": "🛡️",
+    "ordre": 6,
+    "lessonId": "nat-5-7"
+  },
+  {
     "curs": "6è",
     "materia": "nat",
     "tema": "Energia elèctrica i circuits",
