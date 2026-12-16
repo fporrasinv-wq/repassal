@@ -14529,6 +14529,260 @@ const QUESTIONS = [
     "resposta_correcta": true
   },
   {
+    "id": "5è_soc-5-6_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "La rotació és la volta que fa la Terra sobre ella mateixa, i dura unes 24 hores: un dia.",
+    "pregunta": "Quant tarda la Terra a fer una volta sencera sobre ella mateixa?",
+    "opcions": [
+      "Unes 24 hores",
+      "365 dies",
+      "Un mes",
+      "Una setmana"
+    ],
+    "resposta_correcta": "Unes 24 hores"
+  },
+  {
+    "id": "5è_soc-5-6_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "La Lluna no fa llum: reflecteix la llum del Sol.",
+    "pregunta": "La Lluna no fa llum pròpia: la llum que en veiem és la del Sol reflectida.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_soc-5-6_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Amb la rotació, la part de la Terra que mira el Sol és de dia i l'altra és de nit.",
+    "pregunta": "Quin moviment de la Terra provoca el dia i la nit?",
+    "opcions": [
+      "La rotació",
+      "La translació",
+      "El moviment de la Lluna",
+      "El moviment del Sol al voltant de la Terra"
+    ],
+    "resposta_correcta": "La rotació"
+  },
+  {
+    "id": "5è_soc-5-6_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "El Sol és una estrella, la Terra un planeta, la Lluna un satèl·lit i la Via Làctia una galàxia.",
+    "pregunta": "Relaciona cada nom amb el que és.",
+    "parelles": [
+      {
+        "a": "El Sol",
+        "b": "Estrella"
+      },
+      {
+        "a": "La Terra",
+        "b": "Planeta"
+      },
+      {
+        "a": "La Lluna",
+        "b": "Satèl·lit"
+      },
+      {
+        "a": "La Via Làctia",
+        "b": "Galàxia"
+      }
+    ]
+  },
+  {
+    "id": "5è_soc-5-6_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Júpiter és un planeta exterior, gegant i format sobretot per gasos. Mart, Venus i Mercuri són planetes interiors i rocosos.",
+    "pregunta": "Quin d'aquests planetes és un gegant format sobretot per gasos?",
+    "opcions": [
+      "Júpiter",
+      "Mart",
+      "Venus",
+      "Mercuri"
+    ],
+    "resposta_correcta": "Júpiter"
+  },
+  {
+    "id": "5è_soc-5-6_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "El sistema solar és dins de la Via Làctia.",
+    "pregunta": "Com es diu la galàxia on hi ha el sistema solar?",
+    "resposta_correcta": "Via Làctia",
+    "respostes_acceptades": [
+      "Via Làctia",
+      "la Via Làctia",
+      "Camí de Sant Jaume",
+      "el Camí de Sant Jaume"
+    ]
+  },
+  {
+    "id": "5è_soc-5-7_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Qui arriba d'un altre país per viure aquí és un immigrant.",
+    "pregunta": "La Daniela va néixer a Colòmbia i ara viu a Girona. Per a Catalunya, què és?",
+    "opcions": [
+      "Una immigrant",
+      "Una emigrant",
+      "Una turista",
+      "Una visitant"
+    ],
+    "resposta_correcta": "Una immigrant"
+  },
+  {
+    "id": "5è_soc-5-7_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Les ciutats (zones urbanes) tenen més serveis que els pobles petits (zones rurals).",
+    "pregunta": "A les zones rurals hi ha més serveis (hospitals, transport…) que a les ciutats.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_soc-5-7_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Si neixen més persones de les que moren, la població creix: 30 − 10 = 20 persones més.",
+    "pregunta": "En un poble hi ha hagut 30 naixements i 10 morts aquest any. Sense comptar les migracions, què ha passat amb la població?",
+    "opcions": [
+      "Ha augmentat",
+      "Ha disminuït",
+      "S'ha quedat igual",
+      "Ha baixat a la meitat"
+    ],
+    "resposta_correcta": "Ha augmentat"
+  },
+  {
+    "id": "5è_soc-5-7_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Les persones migren per trobar feina, per estudiar, per reunir-se amb la família o per fugir de guerres i desastres.",
+    "pregunta": "Relaciona cada cas amb el motiu de la migració.",
+    "parelles": [
+      {
+        "a": "En Joan se'n va a viure a Alemanya perquè l'han contractat en una fàbrica",
+        "b": "Trobar feina"
+      },
+      {
+        "a": "La Lúcia se'n va a viure a Barcelona per fer la carrera a la universitat",
+        "b": "Estudiar"
+      },
+      {
+        "a": "Una família surt del seu país perquè hi ha una guerra",
+        "b": "Fugir d'una guerra o d'un desastre"
+      },
+      {
+        "a": "L'Ahmed va a viure amb els seus pares, que ja viuen aquí",
+        "b": "Reunir-se amb la família"
+      }
+    ]
+  },
+  {
+    "id": "5è_soc-5-7_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El padró municipal és la llista dels habitants de cada municipi.",
+    "pregunta": "Quin document recull la llista d'habitants de cada municipi?",
+    "opcions": [
+      "El padró municipal",
+      "El passaport",
+      "El carnet de la biblioteca",
+      "El llibre de text"
+    ],
+    "resposta_correcta": "El padró municipal"
+  },
+  {
+    "id": "5è_soc-5-7_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "Qui se'n va del seu país per viure en un altre és un emigrant per al país d'on surt.",
+    "pregunta": "Per al país que deixa, com s'anomena la persona que se'n va a viure a un altre país?",
+    "resposta_correcta": "emigrant",
+    "respostes_acceptades": [
+      "emigrant",
+      "un emigrant",
+      "una emigrant",
+      "l'emigrant",
+      "l’emigrant",
+      "emigrants",
+      "persona emigrant",
+      "una persona emigrant"
+    ]
+  },
+  {
     "id": "6è_soc-6-1_q1",
     "curs": "6è",
     "cicle": "superior",
@@ -18815,5 +19069,260 @@ const QUESTIONS = [
     "explicacio": "La Convenció de les Nacions Unies sobre els Drets de l'Infant (1989) reconeix el dret de tots els infants a l'educació.",
     "pregunta": "Tots els infants tenen dret a l'educació, segons la Convenció sobre els Drets de l'Infant.",
     "resposta_correcta": true
+  },
+  {
+    "id": "5è_soc-5-6_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Les estacions es produeixen per la translació de la Terra al voltant del Sol i per la inclinació del seu eix, que fa que els raigs del Sol arribin més drets o més inclinats. No és per la distància al Sol.",
+    "pregunta": "Per què tenim estacions (primavera, estiu, tardor i hivern)?",
+    "opcions": [
+      "Per la translació de la Terra i la inclinació del seu eix",
+      "Perquè a l'estiu la Terra és molt més a prop del Sol",
+      "Per la rotació de la Terra, que dura unes 24 hores",
+      "Perquè a l'hivern la Lluna tapa una part de la llum del Sol"
+    ],
+    "resposta_correcta": "Per la translació de la Terra i la inclinació del seu eix"
+  },
+  {
+    "id": "5è_soc-5-6_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Per la rotació, el Sol només il·lumina mitja Terra alhora: quan aquí és de dia, a l'altra banda és de nit.",
+    "pregunta": "Quan a Catalunya és de dia, a l'altra banda de la Terra també és de dia.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "5è_soc-5-6_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "La Lluna és més petita que la Terra, la Terra molt més petita que el Sol, i el Sol és només una de les milers de milions d'estrelles de la Via Làctia.",
+    "pregunta": "Ordena de més petit a més gran.",
+    "elements_ordre_correcte": [
+      "La Lluna",
+      "La Terra",
+      "El Sol",
+      "La Via Làctia"
+    ]
+  },
+  {
+    "id": "5è_soc-5-6_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "La Lluna reflecteix la llum del Sol. Segons on és, des de la Terra en veiem il·luminada una part més gran o més petita.",
+    "pregunta": "Per què veiem la Lluna amb formes diferents (les fases)?",
+    "opcions": [
+      "Perquè, segons la seva posició, en veiem una part il·luminada diferent",
+      "Perquè la Lluna es fa més gran i més petita cada mes",
+      "Perquè els núvols de la Terra en tapen sempre una part",
+      "Perquè la Lluna fa més llum uns dies que uns altres"
+    ],
+    "resposta_correcta": "Perquè, segons la seva posició, en veiem una part il·luminada diferent"
+  },
+  {
+    "id": "5è_soc-5-6_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "La translació, la volta al voltant del Sol, dura 365 dies i unes 6 hores: un any.",
+    "pregunta": "Quants dies tarda, aproximadament, la Terra a fer una volta al voltant del Sol?",
+    "resposta_correcta": "365",
+    "respostes_acceptades": [
+      "365",
+      "365 dies",
+      "uns 365 dies",
+      "365 dies i 6 hores",
+      "365 dies i unes 6 hores",
+      "365 dies i un quart",
+      "365 i un quart",
+      "365,25"
+    ]
+  },
+  {
+    "id": "5è_soc-5-6_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "La Terra i l'univers",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Mercuri és el planeta més proper al Sol, Júpiter el planeta més gran, Mart té un color vermellós i Saturn té uns anells molt visibles.",
+    "pregunta": "Relaciona cada planeta amb la seva característica.",
+    "parelles": [
+      {
+        "a": "Mercuri",
+        "b": "És el més proper al Sol"
+      },
+      {
+        "a": "Júpiter",
+        "b": "És el planeta més gran"
+      },
+      {
+        "a": "Mart",
+        "b": "Té un color vermellós"
+      },
+      {
+        "a": "Saturn",
+        "b": "Té uns anells molt visibles"
+      }
+    ]
+  },
+  {
+    "id": "5è_soc-5-7_d_q1",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 2,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "La densitat és habitants ÷ superfície: 2000 ÷ 10 = 200 habitants per km².",
+    "pregunta": "Un municipi té 2000 habitants i una superfície de 10 km². Quina és la seva densitat de població?",
+    "opcions": [
+      "200 habitants per km²",
+      "20 000 habitants per km²",
+      "20 habitants per km²",
+      "2010 habitants per km²"
+    ],
+    "resposta_correcta": "200 habitants per km²"
+  },
+  {
+    "id": "5è_soc-5-7_d_q2",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Depèn de com ho mirem: per al país d'on surt és emigrant, i per al país on arriba és immigrant.",
+    "pregunta": "Una mateixa persona pot ser emigrant per al país d'on surt i immigrant per al país on arriba.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "5è_soc-5-7_d_q3",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Si moren més persones de les que neixen, el creixement natural és negatiu i la població disminueix.",
+    "pregunta": "Sense comptar les migracions, quina d'aquestes situacions fa que la població d'un lloc disminueixi?",
+    "opcions": [
+      "Que hi hagi més morts que naixements",
+      "Que neixin molts infants",
+      "Que hi arribin molts immigrants",
+      "Que s'hi obrin noves escoles"
+    ],
+    "resposta_correcta": "Que hi hagi més morts que naixements"
+  },
+  {
+    "id": "5è_soc-5-7_d_q4",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Els naixements són la natalitat, les morts la mortalitat, les persones per km² la densitat de població i la llista d'habitants el padró.",
+    "pregunta": "Relaciona cada dada amb el seu nom.",
+    "parelles": [
+      {
+        "a": "Aquest any han nascut 25 nadons al poble",
+        "b": "Natalitat"
+      },
+      {
+        "a": "Aquest any han mort 12 persones al poble",
+        "b": "Mortalitat"
+      },
+      {
+        "a": "Hi viuen 200 persones per cada km²",
+        "b": "Densitat de població"
+      },
+      {
+        "a": "Llista on consten les persones que viuen al municipi",
+        "b": "Padró"
+      }
+    ]
+  },
+  {
+    "id": "5è_soc-5-7_d_q5",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "La diferència entre naixements i morts s'anomena creixement natural.",
+    "pregunta": "Com s'anomena la diferència entre els naixements i les morts d'un lloc? Escriu dues paraules.",
+    "resposta_correcta": "creixement natural",
+    "respostes_acceptades": [
+      "creixement natural",
+      "el creixement natural",
+      "creixement vegetatiu",
+      "el creixement vegetatiu",
+      "saldo natural",
+      "saldo vegetatiu"
+    ]
+  },
+  {
+    "id": "5è_soc-5-7_d_q6",
+    "curs": "5è",
+    "cicle": "superior",
+    "materia": "soc",
+    "tema": "Població i migracions",
+    "dificultat": 3,
+    "nivell": "dificil",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Moltes persones van dels pobles a les ciutats per trobar feina i tenir més serveis (hospitals, escoles, transport).",
+    "pregunta": "Per què moltes persones dels pobles petits se'n van a viure a les ciutats?",
+    "opcions": [
+      "Per trobar més feina i serveis",
+      "Perquè a les ciutats hi ha més natura",
+      "Perquè a les ciutats l'aire és més net",
+      "Perquè a les ciutats hi ha menys trànsit"
+    ],
+    "resposta_correcta": "Per trobar més feina i serveis"
   }
 ];
