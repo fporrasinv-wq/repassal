@@ -16782,7 +16782,7 @@ const QUESTIONS = [
     "nivell": "dificil",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "Entre vocals, una «s» sona sonora i una «ss» sona sorda, i això canvia el significat: «rosa» i «rossa», «pesar» i «passar».",
+    "explicacio": "Entre vocals, una «s» sona sonora i una «ss» sona sorda, i això canvia el significat: «rosa» i «rossa», «presa» i «pressa».",
     "pregunta": "Relaciona cada paraula amb el seu significat.",
     "parelles": [
       {
@@ -16794,12 +16794,12 @@ const QUESTIONS = [
         "b": "De cabells clars"
       },
       {
-        "a": "pesar",
-        "b": "Saber quant pesa una cosa"
+        "a": "presa",
+        "b": "Mur que atura l'aigua d'un riu"
       },
       {
-        "a": "passar",
-        "b": "Anar d'un lloc a un altre"
+        "a": "pressa",
+        "b": "Quan has de fer una cosa molt ràpid"
       }
     ]
   },
