@@ -744,7 +744,7 @@ function renderIntro() {
     el("div", { class: "lesson-header" }, [
       el("button", { class: "back-btn", onclick: surtDeLaLliço }, "✕"),
       el("div", { class: "bar-track" }, [el("div", { class: "bar-fill", style: "width:0%" })]),
-      laurelHearts(session.hearts)
+      videsIcones(session.hearts)
     ])
   );
   wrap.appendChild(
@@ -764,18 +764,15 @@ function renderIntro() {
   return wrap;
 }
 
-/* Vides: fulles de llorer (les perdudes, en gris). */
-function laurelHearts(n) {
-  // Fulla de llorer: llarga, punxeguda per dos extrems, lleugerament inclinada, amb tija i nervis.
-  const leaf = (lost) =>
-    `<svg class="laurel${lost ? " lost" : ""}" viewBox="0 0 24 28" width="24" height="28" aria-hidden="true">` +
-    `<g transform="rotate(18 12 14)">` +
-    `<path class="blade" d="M12 1.5C17.2 7 17.8 16 12 24.5 6.2 16 6.8 7 12 1.5z"/>` +
-    `<path class="stem" d="M12 24.5V27.5"/>` +
-    `<path class="vein" d="M12 4.5V24M12 9l-3.6-2.6M12 9l3.6-2.6M12 14l-4.6-3M12 14l4.6-3M12 19l-4-2.6M12 19l4-2.6"/>` +
-    `</g></svg>`;
+/* Vides: cors vermells (els perduts, en gris). */
+function videsIcones(n) {
+  const cor = (lost) =>
+    `<svg class="vida${lost ? " lost" : ""}" viewBox="0 0 24 28" width="24" height="28" aria-hidden="true">` +
+    `<path class="cor" d="M12 24C5 18.5 1.5 14.6 1.5 10.2 1.5 7 4 4.6 7 4.6c2 0 3.8 1.1 5 2.9 1.2-1.8 3-2.9 5-2.9 3 0 5.5 2.4 5.5 5.6 0 4.4-3.5 8.3-10.5 13.8z"/>` +
+    (lost ? "" : `<path class="brill" d="M6.3 8.6c.8-1 2-1.5 3-1.3"/>`) +
+    `</svg>`;
   let html = "";
-  for (let i = 0; i < 5; i++) html += leaf(i >= n);
+  for (let i = 0; i < 5; i++) html += cor(i >= n);
   return el("div", { class: "hearts", role: "img", "aria-label": `${n} vides`, html });
 }
 
@@ -1790,7 +1787,7 @@ function renderLesson() {
       session.introKey && !explicacioDe(session.introKey)
         ? el("button", { class: "intro-btn", title: "Torna a veure l'explicació", onclick: () => { session.showIntro = true; render(); } }, "📜")
         : null,
-      laurelHearts(session.hearts)
+      videsIcones(session.hearts)
     ])
   );
 
