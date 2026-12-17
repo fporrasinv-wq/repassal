@@ -1760,10 +1760,9 @@ function renderPath() {
   return wrap;
 }
 
-/* Camí de lloses de marbre entre lliçó i lliçó, fins al temple. Es dibuixa
-   després de pintar la pantalla perquè cal saber on ha quedat cada node
-   (les etiquetes poden ocupar una o dues línies). Lloses daurades: tram ja
-   fet; blanques: tram que falta. */
+/* Camí empedrat que puja de lliçó en lliçó fins al temple. Es dibuixa
+   després de pintar la pantalla perquè cal saber on ha quedat cada node.
+   El tram ja fet (entre dues lliçons acabades) és daurat. */
 function dibuixaCami() {
   const path = document.querySelector(".path-acropolis");
   if (!path) return;
@@ -1772,31 +1771,27 @@ function dibuixaCami() {
   const pr = path.getBoundingClientRect();
   const punts = [...path.querySelectorAll(".lesson-wrap")].map((w) => {
     const n = w.querySelector(".lesson-node").getBoundingClientRect();
-    const lb = w.querySelector(".lesson-label").getBoundingClientRect();
-    return { x: n.left + n.width / 2 - pr.left, dalt: n.top - pr.top - 6, baix: lb.bottom - pr.top + 6, fet: w.querySelector(".stars") !== null };
+    return { x: n.left + n.width / 2 - pr.left, y: n.top + n.height / 2 - pr.top, fet: w.querySelector(".stars") !== null };
   });
-  const temple = path.querySelector(".temple");
+  const temple = path.querySelector(".temple-svg");
   if (!temple || !punts.length) return;
   const tr = temple.getBoundingClientRect();
-  punts.unshift({ x: tr.left + tr.width / 2 - pr.left, dalt: 0, baix: tr.bottom - pr.top - 10, fet: false });
-  let lloses = "";
-  // De baix a dalt: de cada lliçó a la següent (la que té a sobre).
+  punts.unshift({ x: tr.left + tr.width / 2 - pr.left, y: tr.bottom - pr.top - 6, fet: false });
+  // Una corba en S de cada node al de sobre (de baix a dalt).
+  const trams = [];
   for (let i = punts.length - 1; i > 0; i--) {
-    const a = punts[i], b = punts[i - 1];
-    const dx = b.x - a.x, dy = b.baix - a.dalt;
-    const k = Math.max(1, Math.round(Math.hypot(dx, dy) / 26));
-    for (let j = 1; j <= k; j++) {
-      const f = (j - 0.5) / k;
-      const x = a.x + dx * f + (j % 2 ? -5 : 5), y = a.dalt + dy * f;
-      lloses += `<ellipse class="llosa${a.fet && b.fet ? " feta" : ""}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="13" ry="7"/>`;
-    }
+    const a = punts[i], b = punts[i - 1], m = (a.y - b.y) / 2;
+    trams.push({ d: `M${a.x} ${a.y}C${a.x} ${a.y - m} ${b.x} ${b.y + m} ${b.x} ${b.y}`, fet: a.fet && b.fet });
   }
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("class", "cami-svg");
   svg.setAttribute("width", Math.round(pr.width));
   svg.setAttribute("height", Math.round(path.scrollHeight));
   svg.setAttribute("aria-hidden", "true");
-  svg.innerHTML = lloses;
+  svg.innerHTML =
+    trams.map((t) => `<path class="carretera-vora" d="${t.d}"/>`).join("") +
+    trams.map((t) => `<path class="carretera${t.fet ? " feta" : ""}" d="${t.d}"/>`).join("") +
+    trams.map((t) => `<path class="carretera-junts" d="${t.d}"/>`).join("");
   path.insertBefore(svg, path.firstChild);
 }
 

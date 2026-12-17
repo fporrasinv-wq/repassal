@@ -826,11 +826,14 @@ body.visual-gran .mistake-item { padding: 12px 0; border-bottom-width: 2px; font
 .results-emoji { font-size: 2.2rem; line-height: 1; }
 body.visual-gran .mascot-box .mascot-img { width: 64px; height: 64px; }
 
-/* Camí cap a l'Acròpolis: lloses de marbre fins al temple del cim */
+/* Camí cap a l'Acròpolis: camí empedrat fins al temple del cim */
 .path-acropolis { position: relative; background: linear-gradient(#E8EEFF 0%, #FFF6DC 70%); }
 .cami-svg { position: absolute; left: 0; top: 0; pointer-events: none; }
-.llosa { fill: #FFFFFF; stroke: #B9BDC9; stroke-width: 2; }
-.llosa.feta { fill: #F6E7B8; stroke: #C9A227; }
+.carretera-vora { fill: none; stroke: #C9CCD6; stroke-width: 40; stroke-linecap: round; }
+.carretera { fill: none; stroke: #F7F5EF; stroke-width: 34; stroke-linecap: round; }
+.carretera.feta { stroke: #F6E7B8; }
+.carretera-junts { fill: none; stroke: #DAD6CB; stroke-width: 34; stroke-dasharray: 2 20; }
+.path-acropolis .lesson-label { background: rgba(255, 255, 255, 0.9); border-radius: 10px; padding: 2px 8px; max-width: 130px; }
 .path-acropolis > *:not(.cami-svg) { position: relative; z-index: 1; }
 .temple { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 26px; padding: 0 16px; }
 .temple-name { font-weight: 800; color: var(--night); margin-top: 4px; }
