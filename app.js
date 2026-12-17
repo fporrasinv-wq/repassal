@@ -764,15 +764,21 @@ function renderIntro() {
   return wrap;
 }
 
-/* Vides: cors vermells (els perduts, en gris). */
+/* Vides: mussols d'Atena (els perduts s'adormen i queden en gris). */
 function videsIcones(n) {
-  const cor = (lost) =>
+  const mussol = (lost) =>
     `<svg class="vida${lost ? " lost" : ""}" viewBox="0 0 24 28" width="24" height="28" aria-hidden="true">` +
-    `<path class="cor" d="M12 24C5 18.5 1.5 14.6 1.5 10.2 1.5 7 4 4.6 7 4.6c2 0 3.8 1.1 5 2.9 1.2-1.8 3-2.9 5-2.9 3 0 5.5 2.4 5.5 5.6 0 4.4-3.5 8.3-10.5 13.8z"/>` +
-    (lost ? "" : `<path class="brill" d="M6.3 8.6c.8-1 2-1.5 3-1.3"/>`) +
+    `<path class="orelles" d="M5 6l2.5 3M19 6l-2.5 3"/>` +
+    `<ellipse class="cos" cx="12" cy="16.5" rx="8" ry="10"/>` +
+    `<ellipse class="panxa" cx="12" cy="20" rx="4.6" ry="5.4"/>` +
+    (lost
+      ? `<path class="ulls-tancats" d="M6.5 13.3h4M13.5 13.3h4"/>`
+      : `<circle class="ull" cx="8.6" cy="12.8" r="3"/><circle class="ull" cx="15.4" cy="12.8" r="3"/>` +
+        `<circle class="nina" cx="8.9" cy="13" r="1.4"/><circle class="nina" cx="15.1" cy="13" r="1.4"/>`) +
+    `<path class="bec" d="M11 15.6l1 1.6 1-1.6z"/>` +
     `</svg>`;
   let html = "";
-  for (let i = 0; i < 5; i++) html += cor(i >= n);
+  for (let i = 0; i < 5; i++) html += mussol(i >= n);
   return el("div", { class: "hearts", role: "img", "aria-label": `${n} vides`, html });
 }
 
