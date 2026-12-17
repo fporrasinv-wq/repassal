@@ -248,3 +248,5 @@
     - el temps es desa en acabar una lliçó i en sortir-ne amb ✕;
     - cap error de JavaScript.
   - NO provat: mòbil real; com es comporta el teclat numèric de l'iPhone al camp del PIN.
+  - Canvi (Tico, 17 des.): el panell es diu «Panell d'adults» (constant `NOM_PANELL` a `pares.js`). A l'inici hi ha dos botons grans abans de «Suggeriments i errors»: «👤 Canvia de perfil» i «👪 Panell d'adults» (obre el PIN del perfil actiu). L'enllaç petit «Canvia de perfil» del peu desapareix; «Esborra el progrés» queda petit al peu.
+  - Provat (Playwright, 320×568 i 390×844): els botons no desborden; el de panell obre el PIN amb el focus al camp i, en crear-lo, el panell surt amb el títol nou; «Canvia de perfil» porta a «Qui juga avui?»; la prova anterior del panell segueix bé; cap error de JavaScript.

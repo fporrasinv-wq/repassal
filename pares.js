@@ -27,6 +27,9 @@ function hiHaPinPares() {
 }
 
 /* Estat de la caixa del PIN a la pantalla de perfils. */
+/* Nom visible del panell (un sol lloc per canviar-lo). */
+const NOM_PANELL = "Panell d'adults";
+
 let pinPares = null; // { profileId, pas: "entrar"|"crear"|"confirmar"|"oblidat", input, primer, error, esperaFins }
 let pinErrors = 0;
 let pinBloquejatFins = 0;
@@ -39,6 +42,19 @@ function obrePinPares(profileId) {
     pinPares = { profileId, pas: hiHaPinPares() ? "entrar" : "crear", input: "", primer: "", error: "" };
   }
   editingProfileId = null;
+  render();
+  enfocaPin();
+}
+
+/* Des de l'inici: porta a la llista de perfils amb la caixa del PIN oberta
+   per al perfil actiu. */
+function obrePanellDesDeInici() {
+  const id = getCurrentProfileId();
+  if (!id) return;
+  playClick();
+  nav = { view: "profile-select" };
+  editingProfileId = null;
+  pinPares = { profileId: id, pas: hiHaPinPares() ? "entrar" : "crear", input: "", primer: "", error: "" };
   render();
   enfocaPin();
 }
@@ -144,8 +160,8 @@ function caixaPinPares(p) {
   const pas = pinPares.pas;
   if (pas === "oblidat") {
     return el("div", { class: "curs-edit-box parent-challenge-box" }, [
-      el("div", { class: "curs-edit-label" }, "Vols esborrar el PIN de pares i crear-ne un de nou?"),
-      el("div", { class: "pin-nota" }, "Les estadístiques no s'esborren. Les lliçons que els pares havien obert es tornaran a tancar a tots els perfils."),
+      el("div", { class: "curs-edit-label" }, "Vols esborrar el PIN i crear-ne un de nou?"),
+      el("div", { class: "pin-nota" }, "Les estadístiques no s'esborren. Les lliçons obertes des del panell es tornaran a tancar a tots els perfils."),
       el("div", { class: "parent-challenge-actions" }, [
         el("button", { class: "btn btn-danger", onclick: esborraPinPares }, "Esborra el PIN"),
         el("button", { class: "reset-link", onclick: tancaPinPares }, "Cancel·la")
@@ -154,10 +170,10 @@ function caixaPinPares(p) {
   }
   const titol =
     pas === "crear"
-      ? "Panell de pares: crea un PIN de 4 xifres. Serveix per a tots els perfils d'aquest dispositiu. Que no el vegin els nens."
+      ? `${NOM_PANELL}: crea un PIN de 4 xifres. Serveix per a tots els perfils d'aquest dispositiu. Que no el vegin els nens.`
       : pas === "confirmar"
         ? "Torna a escriure el PIN per confirmar-lo."
-        : `Panell de pares de ${p.name}: escriu el PIN.`;
+        : `${NOM_PANELL} · ${p.name}: escriu el PIN.`;
   return el("div", { class: "curs-edit-box parent-challenge-box" }, [
     el("div", { class: "curs-edit-label" }, titol),
     el("input", {
@@ -354,7 +370,7 @@ function renderPares() {
   wrap.appendChild(
     el("div", { class: "lesson-header" }, [
       el("button", { class: "back-btn", title: "Surt del panell", onclick: tancaPanellPares }, "✕"),
-      el("div", { class: "pares-title" }, `👪 Panell de pares · ${p.name}`)
+      el("div", { class: "pares-title" }, `👪 ${NOM_PANELL} · ${p.name}`)
     ])
   );
 

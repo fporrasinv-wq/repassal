@@ -792,6 +792,8 @@ body.visual-gran .mistake-item { padding: 12px 0; border-bottom-width: 2px; font
 /* Ratxa (columna grega) i suggeriments */
 .stat-pill .streak-col { vertical-align: middle; margin-right: 4px; }
 .feedback-box { padding: 12px 16px 0; }
+.inici-botons { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 16px 16px 0; }
+.inici-botons .btn { width: 100%; min-width: 0; padding-left: 8px; padding-right: 8px; }
 .prova-activa { margin: 0 16px 12px; padding: 6px 12px; border-radius: 10px; background: #EEF0FD; color: #2A3BDB; text-align: center; font-size: 0.8rem; font-weight: 700; }
 .avis-fi-prova { margin: 0 16px 14px; padding: 14px; border-radius: 20px; background: #EEF0FD; border: 2px solid #2A3BDB; display: flex; flex-direction: column; gap: 8px; color: #0E1442; }
 .avis-fi-titol { font-weight: 800; font-size: 1.05rem; }

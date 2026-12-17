@@ -1370,7 +1370,7 @@ function renderProfileSelect() {
           "button",
           {
             class: `profile-edit-btn parent-mode-btn ${obertesPares ? "active" : ""}`,
-            title: "Panell de pares",
+            title: NOM_PANELL,
             onclick: () => obrePinPares(p.id)
           },
           "👪"
@@ -1484,7 +1484,7 @@ function streakColumn(days) {
 
 function renderTopStats() {
   return el("div", { class: "stats-row" }, [
-    Object.keys(state.obertes || {}).length ? el("div", { class: "stat-pill parent-mode-badge", title: "Els pares han obert totes les lliçons d'alguna assignatura" }, "👪 Lliçons obertes") : null,
+    Object.keys(state.obertes || {}).length ? el("div", { class: "stat-pill parent-mode-badge", title: "S'han obert totes les lliçons d'alguna assignatura des del panell" }, "👪 Lliçons obertes") : null,
     el("div", { class: "stat-pill", title: "Ratxa de dies", html: `${streakColumn(state.streak)}<span>${state.streak}</span>` }),
     el("div", { class: "stat-pill", title: "skoleos" }, [el("span", { class: "skoleo-coin" }, "S"), ` ${state.xp}`]),
     el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
@@ -1660,6 +1660,12 @@ function renderHome() {
   wrap.appendChild(grid);
   wrap.appendChild(renderProperament());
 
+  wrap.appendChild(
+    el("div", { class: "inici-botons" }, [
+      el("button", { class: "btn btn-outline", onclick: switchProfile }, "👤 Canvia de perfil"),
+      el("button", { class: "btn btn-outline", onclick: obrePanellDesDeInici }, `👪 ${NOM_PANELL}`)
+    ])
+  );
   wrap.appendChild(el("div", { class: "feedback-box" }, feedbackButton()));
   const modal = renderProperamentModal();
   if (modal) wrap.appendChild(modal);
@@ -1667,8 +1673,6 @@ function renderHome() {
     el("div", { class: "footer-note" }, [
       document.createTextNode("Contingut basat en el currículum d'Educació Primària de la Generalitat de Catalunya."),
       document.createElement("br"),
-      el("button", { class: "reset-link", onclick: switchProfile }, "Canvia de perfil"),
-      document.createTextNode(" · "),
       el("button", { class: "reset-link", onclick: resetProgress }, "Esborra el progrés")
     ])
   );
@@ -1687,7 +1691,7 @@ function renderPath() {
       el("button", { class: "back-btn", onclick: goHome }, "←"),
       el("div", { class: "path-title" }, `${subject.icon} ${subject.name}`),
       el("div", { style: "flex:1" }),
-      (state.obertes || {})[subject.id] ? el("div", { class: "stat-pill parent-mode-badge", title: "Els pares han obert totes les lliçons d'aquesta assignatura" }, "👪") : null,
+      (state.obertes || {})[subject.id] ? el("div", { class: "stat-pill parent-mode-badge", title: "S'han obert totes les lliçons d'aquesta assignatura des del panell" }, "👪") : null,
       el("button", { class: "back-btn", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
     ])
   );
