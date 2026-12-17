@@ -34,29 +34,35 @@ let pinPares = null; // { profileId, pas: "entrar"|"crear"|"confirmar"|"oblidat"
 let pinErrors = 0;
 let pinBloquejatFins = 0;
 
-function obrePinPares(profileId) {
+/* El panell té pantalla pròpia: primer el PIN, després les estadístiques
+   amb una pestanya per perfil. «tornar» diu on es torna en sortir
+   (l'inici o «Qui juga avui?»). */
+let paresTornar = "profile-select";
+
+function obrePinParesPantalla(profileId) {
+  const perfils = loadProfiles();
+  const id = profileId || getCurrentProfileId() || (perfils[0] && perfils[0].id);
+  if (!id || !getProfileById(id)) return;
   playClick();
-  if (pinPares && pinPares.profileId === profileId) {
-    pinPares = null;
-  } else {
-    pinPares = { profileId, pas: hiHaPinPares() ? "entrar" : "crear", input: "", primer: "", error: "" };
-  }
-  editingProfileId = null;
+  paresTornar = nav.view === "home" && profile ? "home" : "profile-select";
+  pinPares = { profileId: id, pas: hiHaPinPares() ? "entrar" : "crear", input: "", primer: "", error: "" };
+  nav = { view: "pares-pin", profileId: id };
   render();
+  window.scrollTo(0, 0);
   enfocaPin();
 }
 
-/* Des de l'inici: porta a la llista de perfils amb la caixa del PIN oberta
-   per al perfil actiu. */
+/* Des de l'inici: el botó «Panell d'adults». */
 function obrePanellDesDeInici() {
-  const id = getCurrentProfileId();
-  if (!id) return;
+  obrePinParesPantalla(getCurrentProfileId());
+}
+
+function surtPanellPares() {
   playClick();
-  nav = { view: "profile-select" };
-  editingProfileId = null;
-  pinPares = { profileId: id, pas: hiHaPinPares() ? "entrar" : "crear", input: "", primer: "", error: "" };
+  pinPares = null;
+  nav = { view: paresTornar === "home" && profile ? "home" : "profile-select" };
   render();
-  enfocaPin();
+  window.scrollTo(0, 0);
 }
 
 function enfocaPin() {
@@ -67,9 +73,7 @@ function enfocaPin() {
 }
 
 function tancaPinPares() {
-  playClick();
-  pinPares = null;
-  render();
+  surtPanellPares();
 }
 
 function enviaPinPares() {
@@ -155,8 +159,8 @@ function esborraPinPares() {
   enfocaPin();
 }
 
-function caixaPinPares(p) {
-  if (!pinPares || pinPares.profileId !== p.id) return null;
+function caixaPinPares() {
+  if (!pinPares) return null;
   const pas = pinPares.pas;
   if (pas === "oblidat") {
     return el("div", { class: "curs-edit-box parent-challenge-box" }, [
@@ -164,16 +168,16 @@ function caixaPinPares(p) {
       el("div", { class: "pin-nota" }, "Les estadístiques no s'esborren. Les lliçons obertes des del panell es tornaran a tancar a tots els perfils."),
       el("div", { class: "parent-challenge-actions" }, [
         el("button", { class: "btn btn-danger", onclick: esborraPinPares }, "Esborra el PIN"),
-        el("button", { class: "reset-link", onclick: tancaPinPares }, "Cancel·la")
+        el("button", { class: "reset-link", onclick: () => { playClick(); pinPares.pas = "entrar"; render(); enfocaPin(); } }, "Cancel·la")
       ])
     ]);
   }
   const titol =
     pas === "crear"
-      ? `${NOM_PANELL}: crea un PIN de 4 xifres. Serveix per a tots els perfils d'aquest dispositiu. Que no el vegin els nens.`
+      ? "Crea un PIN de 4 xifres. Serveix per a tots els perfils d'aquest dispositiu. Que no el vegin els nens."
       : pas === "confirmar"
         ? "Torna a escriure el PIN per confirmar-lo."
-        : `${NOM_PANELL} · ${p.name}: escriu el PIN.`;
+        : "Escriu el PIN per entrar.";
   return el("div", { class: "curs-edit-box parent-challenge-box" }, [
     el("div", { class: "curs-edit-label" }, titol),
     el("input", {
@@ -196,10 +200,25 @@ function caixaPinPares(p) {
     pinPares.error ? el("div", { class: "parent-challenge-error" }, pinPares.error) : null,
     el("div", { class: "parent-challenge-actions" }, [
       el("button", { class: "btn btn-primary", onclick: enviaPinPares }, pas === "entrar" ? "Entra" : "Següent"),
-      el("button", { class: "reset-link", onclick: tancaPinPares }, "Cancel·la"),
       pas === "entrar" ? el("button", { class: "reset-link", onclick: pinOblidat }, "He oblidat el PIN") : null
     ])
   ]);
+}
+
+function renderParesPin() {
+  if (!pinPares) {
+    nav = { view: "profile-select" };
+    return renderProfileSelect();
+  }
+  const wrap = el("div", { class: "pares-screen" });
+  wrap.appendChild(
+    el("div", { class: "lesson-header pantalla-cap" }, [
+      el("button", { class: "back-btn", title: "Torna", onclick: surtPanellPares }, "←"),
+      el("div", { class: "pantalla-titol" }, `👪 ${NOM_PANELL}`)
+    ])
+  );
+  wrap.appendChild(el("div", { class: "pares-area" }, [caixaPinPares()]));
+  return wrap;
 }
 
 /* ---------------- Panell ---------------- */
@@ -218,8 +237,12 @@ function obrePanellPares(profileId) {
 }
 
 function tancaPanellPares() {
+  surtPanellPares();
+}
+
+function canviaPestanyaPares(id) {
   playClick();
-  nav = { view: "profile-select" };
+  nav = { view: "pares", profileId: id };
   render();
 }
 
@@ -369,9 +392,22 @@ function renderPares() {
 
   wrap.appendChild(
     el("div", { class: "lesson-header" }, [
-      el("button", { class: "back-btn", title: "Surt del panell", onclick: tancaPanellPares }, "✕"),
-      el("div", { class: "pares-title" }, `👪 ${NOM_PANELL} · ${p.name}`)
+      el("button", { class: "back-btn", title: "Surt del panell", onclick: tancaPanellPares }, "←"),
+      el("div", { class: "pares-title" }, `👪 ${NOM_PANELL}`)
     ])
+  );
+  wrap.appendChild(
+    el(
+      "div",
+      { class: "pares-pestanyes", role: "tablist" },
+      loadProfiles().map((x) =>
+        el(
+          "button",
+          { class: `pares-pestanya ${x.id === p.id ? "on" : ""}`, role: "tab", "aria-selected": x.id === p.id ? "true" : "false", onclick: () => canviaPestanyaPares(x.id) },
+          x.name
+        )
+      )
+    )
   );
 
   const area = el("div", { class: "pares-area" });
