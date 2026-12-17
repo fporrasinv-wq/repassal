@@ -1182,6 +1182,10 @@ function render() {
   else if (nav.view === "results") root.appendChild(renderResults());
   else if (nav.view === "pares") root.appendChild(renderPares());
 
+  if (nav.view === "path") {
+    requestAnimationFrame(dibuixaCami);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(dibuixaCami);
+  }
   requestAnimationFrame(() => {
     const input = document.getElementById("fill-input") || document.getElementById("profile-name-input");
     if (input) input.focus();
@@ -1755,6 +1759,48 @@ function renderPath() {
 
   return wrap;
 }
+
+/* Camí de lloses de marbre entre lliçó i lliçó, fins al temple. Es dibuixa
+   després de pintar la pantalla perquè cal saber on ha quedat cada node
+   (les etiquetes poden ocupar una o dues línies). Lloses daurades: tram ja
+   fet; blanques: tram que falta. */
+function dibuixaCami() {
+  const path = document.querySelector(".path-acropolis");
+  if (!path) return;
+  const vell = path.querySelector(".cami-svg");
+  if (vell) vell.remove();
+  const pr = path.getBoundingClientRect();
+  const punts = [...path.querySelectorAll(".lesson-wrap")].map((w) => {
+    const n = w.querySelector(".lesson-node").getBoundingClientRect();
+    const lb = w.querySelector(".lesson-label").getBoundingClientRect();
+    return { x: n.left + n.width / 2 - pr.left, dalt: n.top - pr.top - 6, baix: lb.bottom - pr.top + 6, fet: w.querySelector(".stars") !== null };
+  });
+  const temple = path.querySelector(".temple");
+  if (!temple || !punts.length) return;
+  const tr = temple.getBoundingClientRect();
+  punts.unshift({ x: tr.left + tr.width / 2 - pr.left, dalt: 0, baix: tr.bottom - pr.top - 10, fet: false });
+  let lloses = "";
+  // De baix a dalt: de cada lliçó a la següent (la que té a sobre).
+  for (let i = punts.length - 1; i > 0; i--) {
+    const a = punts[i], b = punts[i - 1];
+    const dx = b.x - a.x, dy = b.baix - a.dalt;
+    const k = Math.max(1, Math.round(Math.hypot(dx, dy) / 26));
+    for (let j = 1; j <= k; j++) {
+      const f = (j - 0.5) / k;
+      const x = a.x + dx * f + (j % 2 ? -5 : 5), y = a.dalt + dy * f;
+      lloses += `<ellipse class="llosa${a.fet && b.fet ? " feta" : ""}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="13" ry="7"/>`;
+    }
+  }
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "cami-svg");
+  svg.setAttribute("width", Math.round(pr.width));
+  svg.setAttribute("height", Math.round(path.scrollHeight));
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = lloses;
+  path.insertBefore(svg, path.firstChild);
+}
+
+window.addEventListener("resize", () => { if (nav && nav.view === "path") dibuixaCami(); });
 
 /* Temple del final del camí (només decoratiu: no es pot prémer). */
 function templeCard(subject, reached) {
