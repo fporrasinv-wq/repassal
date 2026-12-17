@@ -744,7 +744,7 @@ function renderIntro() {
     el("div", { class: "lesson-header" }, [
       el("button", { class: "back-btn", onclick: surtDeLaLliço }, "✕"),
       el("div", { class: "bar-track" }, [el("div", { class: "bar-fill", style: "width:0%" })]),
-      laurelHearts(session.hearts)
+      videsIcones(session.hearts)
     ])
   );
   wrap.appendChild(
@@ -764,18 +764,21 @@ function renderIntro() {
   return wrap;
 }
 
-/* Vides: fulles de llorer (les perdudes, en gris). */
-function laurelHearts(n) {
-  // Fulla de llorer: llarga, punxeguda per dos extrems, lleugerament inclinada, amb tija i nervis.
-  const leaf = (lost) =>
-    `<svg class="laurel${lost ? " lost" : ""}" viewBox="0 0 24 28" width="24" height="28" aria-hidden="true">` +
-    `<g transform="rotate(18 12 14)">` +
-    `<path class="blade" d="M12 1.5C17.2 7 17.8 16 12 24.5 6.2 16 6.8 7 12 1.5z"/>` +
-    `<path class="stem" d="M12 24.5V27.5"/>` +
-    `<path class="vein" d="M12 4.5V24M12 9l-3.6-2.6M12 9l3.6-2.6M12 14l-4.6-3M12 14l4.6-3M12 19l-4-2.6M12 19l4-2.6"/>` +
-    `</g></svg>`;
+/* Vides: mussols d'Atena (els perduts s'adormen i queden en gris). */
+function videsIcones(n) {
+  const mussol = (lost) =>
+    `<svg class="vida${lost ? " lost" : ""}" viewBox="0 0 24 28" width="24" height="28" aria-hidden="true">` +
+    `<path class="orelles" d="M5 6l2.5 3M19 6l-2.5 3"/>` +
+    `<ellipse class="cos" cx="12" cy="16.5" rx="8" ry="10"/>` +
+    `<ellipse class="panxa" cx="12" cy="20" rx="4.6" ry="5.4"/>` +
+    (lost
+      ? `<path class="ulls-tancats" d="M6.5 13.3h4M13.5 13.3h4"/>`
+      : `<circle class="ull" cx="8.6" cy="12.8" r="3"/><circle class="ull" cx="15.4" cy="12.8" r="3"/>` +
+        `<circle class="nina" cx="8.9" cy="13" r="1.4"/><circle class="nina" cx="15.1" cy="13" r="1.4"/>`) +
+    `<path class="bec" d="M11 15.6l1 1.6 1-1.6z"/>` +
+    `</svg>`;
   let html = "";
-  for (let i = 0; i < 5; i++) html += leaf(i >= n);
+  for (let i = 0; i < 5; i++) html += mussol(i >= n);
   return el("div", { class: "hearts", role: "img", "aria-label": `${n} vides`, html });
 }
 
@@ -1170,7 +1173,13 @@ function resetProgress() {
 
 /* ---------------- Rendering ---------------- */
 
+let vistaAnterior = null;
+let camiMateria = null;
+
 function render() {
+  const entraAlCami = nav.view === "path" && (vistaAnterior !== "path" || camiMateria !== nav.subjectId);
+  vistaAnterior = nav.view;
+  camiMateria = nav.subjectId;
   root.innerHTML = "";
   if (nav.view === "profile-select") root.appendChild(renderProfileSelect());
   else if (nav.view === "home") root.appendChild(renderHome());
@@ -1179,6 +1188,21 @@ function render() {
   else if (nav.view === "results") root.appendChild(renderResults());
   else if (nav.view === "pares") root.appendChild(renderPares());
 
+  if (nav.view === "path") {
+    requestAnimationFrame(() => {
+      dibuixaCami();
+      if (!entraAlCami) return;
+      // El camí puja de baix a dalt: en entrar, es mostra la lliçó que toca
+      // (on és Skhole), no el temple. Si ja estan totes fetes, el temple.
+      const seguent = document.querySelector(".lesson-node.next");
+      if (seguent) seguent.scrollIntoView({ block: "center" });
+      else if (!document.querySelector(".temple.reached")) {
+        const nodes = document.querySelectorAll(".lesson-node");
+        if (nodes.length) nodes[nodes.length - 1].scrollIntoView({ block: "center" });
+      } else window.scrollTo(0, 0);
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(dibuixaCami);
+  }
   requestAnimationFrame(() => {
     const input = document.getElementById("fill-input") || document.getElementById("profile-name-input");
     if (input) input.focus();
@@ -1753,6 +1777,43 @@ function renderPath() {
   return wrap;
 }
 
+/* Camí empedrat que puja de lliçó en lliçó fins al temple. Es dibuixa
+   després de pintar la pantalla perquè cal saber on ha quedat cada node.
+   El tram ja fet (entre dues lliçons acabades) és daurat. */
+function dibuixaCami() {
+  const path = document.querySelector(".path-acropolis");
+  if (!path) return;
+  const vell = path.querySelector(".cami-svg");
+  if (vell) vell.remove();
+  const pr = path.getBoundingClientRect();
+  const punts = [...path.querySelectorAll(".lesson-wrap")].map((w) => {
+    const n = w.querySelector(".lesson-node").getBoundingClientRect();
+    return { x: n.left + n.width / 2 - pr.left, y: n.top + n.height / 2 - pr.top, fet: w.querySelector(".stars") !== null };
+  });
+  const temple = path.querySelector(".temple-svg");
+  if (!temple || !punts.length) return;
+  const tr = temple.getBoundingClientRect();
+  punts.unshift({ x: tr.left + tr.width / 2 - pr.left, y: tr.bottom - pr.top - 6, fet: false });
+  // Una corba en S de cada node al de sobre (de baix a dalt).
+  const trams = [];
+  for (let i = punts.length - 1; i > 0; i--) {
+    const a = punts[i], b = punts[i - 1], m = (a.y - b.y) / 2;
+    trams.push({ d: `M${a.x} ${a.y}C${a.x} ${a.y - m} ${b.x} ${b.y + m} ${b.x} ${b.y}`, fet: a.fet && b.fet });
+  }
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "cami-svg");
+  svg.setAttribute("width", Math.round(pr.width));
+  svg.setAttribute("height", Math.round(path.scrollHeight));
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML =
+    trams.map((t) => `<path class="carretera-vora" d="${t.d}"/>`).join("") +
+    trams.map((t) => `<path class="carretera${t.fet ? " feta" : ""}" d="${t.d}"/>`).join("") +
+    trams.map((t) => `<path class="carretera-junts" d="${t.d}"/>`).join("");
+  path.insertBefore(svg, path.firstChild);
+}
+
+window.addEventListener("resize", () => { if (nav && nav.view === "path") dibuixaCami(); });
+
 /* Temple del final del camí (només decoratiu: no es pot prémer). */
 function templeCard(subject, reached) {
   const sand = "#E8D2A0", night = "#0E1442";
@@ -1790,7 +1851,7 @@ function renderLesson() {
       session.introKey && !explicacioDe(session.introKey)
         ? el("button", { class: "intro-btn", title: "Torna a veure l'explicació", onclick: () => { session.showIntro = true; render(); } }, "📜")
         : null,
-      laurelHearts(session.hearts)
+      videsIcones(session.hearts)
     ])
   );
 

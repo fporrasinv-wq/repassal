@@ -360,7 +360,7 @@ button {
 .curs-btn-sub { font-size: 0.78rem; color: var(--ink-light); font-weight: 600; margin-top: 2px; }
 
 /* ---------- Subject path (lesson map) ---------- */
-.path-header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
+.path-header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; position: sticky; top: 0; z-index: 10; background: var(--bg, #F7F8FC); box-shadow: 0 1px 0 rgba(14, 20, 66, 0.06); }
 
 .back-btn {
   background: var(--card);
@@ -753,13 +753,18 @@ body.visual-gran .mistake-item { padding: 12px 0; border-bottom-width: 2px; font
   line-height: 1;
 }
 
-/* Fulles de llorer (vides) */
-.laurel .blade { fill: #3FA34D; stroke: #25712F; stroke-width: 1; stroke-linejoin: round; }
-.laurel .vein { stroke: #BFE8B8; stroke-width: 1; fill: none; stroke-linecap: round; }
-.laurel .stem { stroke: #25712F; stroke-width: 1.6; fill: none; stroke-linecap: round; }
-.laurel.lost .blade { fill: #E1E4EC; stroke: #C3C8D6; }
-.laurel.lost .vein { stroke: #F4F5FA; }
-.laurel.lost .stem { stroke: #C3C8D6; }
+/* Vides (mussols d'Atena) */
+.vida .orelles { stroke: #7A5129; stroke-width: 1.6; stroke-linecap: round; fill: none; }
+.vida .cos { fill: #B07A45; stroke: #7A5129; stroke-width: 1; }
+.vida .panxa { fill: #E9C79A; }
+.vida .ull { fill: #fff; stroke: #7A5129; stroke-width: 0.8; }
+.vida .nina { fill: #0E1442; }
+.vida .bec { fill: #F2A33A; }
+.vida .ulls-tancats { stroke: #C3C8D6; stroke-width: 1.4; stroke-linecap: round; fill: none; }
+.vida.lost .orelles { stroke: #C3C8D6; }
+.vida.lost .cos { fill: #E1E4EC; stroke: #C3C8D6; }
+.vida.lost .panxa { fill: #F4F5FA; }
+.vida.lost .bec { fill: #C3C8D6; }
 
 /* Explicació del Professor Skhole abans de la lliçó */
 .intro-area { padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
@@ -821,18 +826,15 @@ body.visual-gran .mistake-item { padding: 12px 0; border-bottom-width: 2px; font
 .results-emoji { font-size: 2.2rem; line-height: 1; }
 body.visual-gran .mascot-box .mascot-img { width: 64px; height: 64px; }
 
-/* Camí cap a l'Acròpolis: turó de sorra amb el temple al cim */
+/* Camí cap a l'Acròpolis: camí empedrat fins al temple del cim */
 .path-acropolis { position: relative; background: linear-gradient(#E8EEFF 0%, #FFF6DC 70%); }
-.path-acropolis::before {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; top: 150px; bottom: 0;
-  background: linear-gradient(#EAD9AF, #F3E6C4);
-  clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
-  opacity: .75;
-  pointer-events: none;
-}
-.path-acropolis > * { position: relative; z-index: 1; }
+.cami-svg { position: absolute; left: 0; top: 0; pointer-events: none; }
+.carretera-vora { fill: none; stroke: #C9CCD6; stroke-width: 40; stroke-linecap: round; }
+.carretera { fill: none; stroke: #F7F5EF; stroke-width: 34; stroke-linecap: round; }
+.carretera.feta { stroke: #F6E7B8; }
+.carretera-junts { fill: none; stroke: #DAD6CB; stroke-width: 34; stroke-dasharray: 2 20; }
+.path-acropolis .lesson-label { background: rgba(255, 255, 255, 0.9); border-radius: 10px; padding: 2px 8px; max-width: 130px; }
+.path-acropolis > *:not(.cami-svg) { position: relative; z-index: 1; }
 .temple { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 26px; padding: 0 16px; }
 .temple-name { font-weight: 800; color: var(--night); margin-top: 4px; }
 .temple-sub { font-size: 0.85rem; color: var(--ink-light); font-weight: 600; max-width: 260px; }
