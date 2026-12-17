@@ -1508,6 +1508,12 @@ const PROPERAMENT = [
     icona: "📚",
     titol: "Les teves propostes",
     text: "Aviat podràs repassar el que fas a classe: la teva família hi pujarà les propostes i Skoleo et prepararà exercicis."
+  },
+  {
+    id: "minijocs",
+    icona: "🎮",
+    titol: "Minijocs",
+    text: "Aviat podràs fer una pausa amb minijocs. Per jugar-hi, faràs servir els skoleos que guanyes fent lliçons."
   }
 ];
 
