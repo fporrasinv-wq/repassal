@@ -1393,7 +1393,7 @@ function renderProfileSelect() {
             el("div", { class: "curs-edit-label nivell-edit-label" }, "Quin nivell de dificultat?"),
             el(
               "div",
-              { class: "curs-options" },
+              { class: "curs-options nivell-options" },
               NIVELLS.map((n) => {
                 const available = isNivellAvailable(p.curs, n.id);
                 return el(
@@ -1440,7 +1440,7 @@ function renderProfileSelect() {
     el("div", { class: "curs-edit-label nivell-edit-label" }, "Nivell de dificultat"),
     el(
       "div",
-      { class: "curs-options" },
+      { class: "curs-options nivell-options" },
       NIVELLS.map((n) => {
         const available = isNivellAvailable(newProfileDraft.curs, n.id);
         return el(
