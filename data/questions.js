@@ -7778,7 +7778,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Les centèsimes ocupen la segona xifra després de la coma: 3 unitats i 2 centèsimes s'escriu 3,02.",
     "pregunta": "Com s'escriu en xifres «tres unitats i dues centèsimes»?",
     "opcions": [
       "3,02",
@@ -7832,7 +7832,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Les mil·lèsimes són la tercera xifra després de la coma. Per això, després de la coma escrivim 0, 0 i 3: 12,003.",
     "pregunta": "Escriu en xifres «dotze unitats i tres mil·lèsimes».",
     "resposta_correcta": "12,003",
     "respostes_acceptades": [
@@ -7850,7 +7850,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "3/4 vol dir 3 ÷ 4 = 0,75. També ho pots pensar així: 1/4 és 0,25 i tres vegades 0,25 fan 0,75.",
     "pregunta": "Quin nombre decimal és equivalent a la fracció 3/4?",
     "opcions": [
       "0,75",
@@ -7870,7 +7870,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "50 % vol dir 50 de cada 100, que és la meitat: 1/2.",
     "pregunta": "Quina fracció representa el 50 %?",
     "opcions": [
       "1/2",
@@ -7927,7 +7927,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "0,2 són 2 dècimes, és a dir, 2/10. Si simplifiquem dividint per 2, queda 1/5.",
     "pregunta": "Quina fracció és equivalent a 0,2?",
     "opcions": [
       "1/5",
@@ -7947,7 +7947,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Un percentatge diu quantes parts de 100 són. 1/4 és 1 part de cada 4, i 100 ÷ 4 = 25. Per tant, 1/4 = 25 %.",
     "pregunta": "Escriu com a percentatge la fracció 1/4.",
     "resposta_correcta": "25%",
     "respostes_acceptades": [
@@ -7970,7 +7970,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Per passar una fracció a percentatge, pensa quantes parts de 100 són: la meitat és 50, la desena part és 10.",
     "pregunta": "Relaciona cada fracció amb el seu percentatge.",
     "parelles": [
       {
@@ -8001,7 +8001,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Els múltiples de 5 acaben en 0 o en 5: 30 = 5 × 6.",
     "pregunta": "Quin d'aquests nombres és múltiple de 5?",
     "opcions": [
       "30",
@@ -8021,7 +8021,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Un divisor de 12 el divideix sense que sobri res: 12 ÷ 4 = 3, exacte.",
     "pregunta": "Quin és un divisor de 12?",
     "opcions": [
       "4",
@@ -8075,7 +8075,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Els múltiples de 7 són 7, 14, 21, 28… El primer que passa de 20 és el 21 (7 × 3).",
     "pregunta": "Escriu el primer múltiple de 7 més gran que 20.",
     "resposta_correcta": "21",
     "respostes_acceptades": [
@@ -8093,7 +8093,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "12 és a la taula del 3 (3 × 4) i també a la del 4 (4 × 3).",
     "pregunta": "Quin nombre és múltiple de 3 i de 4 alhora?",
     "opcions": [
       "12",
@@ -8113,7 +8113,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El perímetre és la vora (sumem costats); l'àrea és la superfície. El triangle és la meitat d'un rectangle, per això dividim per 2.",
     "pregunta": "Relaciona cada mesura amb la seva fórmula.",
     "parelles": [
       {
@@ -8140,7 +8140,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El perímetre és la suma dels quatre costats: 6 + 3 + 6 + 3 = 18 cm.",
     "pregunta": "Calcula el perímetre d'un rectangle de 6 cm de base i 3 cm d'alçada (en cm).",
     "resposta_correcta": "18",
     "respostes_acceptades": [
@@ -8159,7 +8159,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "L'àrea d'un rectangle és el nombre de quadrets que hi caben: files × columnes, és a dir, base × alçada.",
     "pregunta": "Com es calcula l'àrea d'un rectangle?",
     "opcions": [
       "Base × alçada",
@@ -8179,7 +8179,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Àrea = base × alçada = 5 × 4 = 20 cm².",
     "pregunta": "Calcula l'àrea d'un rectangle de 5 cm de base i 4 cm d'alçada (en cm²).",
     "resposta_correcta": "20",
     "respostes_acceptades": [
@@ -8214,7 +8214,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Àrea del triangle = (base × alçada) ÷ 2 = (8 × 5) ÷ 2 = 40 ÷ 2 = 20 cm².",
     "pregunta": "Quina és l'àrea d'un triangle de base 8 cm i alçada 5 cm?",
     "opcions": [
       "20 cm²",
@@ -8234,7 +8234,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Mitjana: repartir a parts iguals. Moda: la dada que està «de moda», la que surt més. Mediana: la del mig.",
     "pregunta": "Relaciona cada mesura estadística amb la seva definició.",
     "parelles": [
       {
@@ -8261,7 +8261,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Sumem les dades i dividim pel nombre de dades: (4 + 6 + 8) ÷ 3 = 18 ÷ 3 = 6.",
     "pregunta": "Calcula la mitjana de 4, 6 i 8.",
     "resposta_correcta": "6",
     "respostes_acceptades": [
@@ -8279,7 +8279,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La moda és la dada que es repeteix més vegades, com la cosa que està «de moda» i surt a tot arreu.",
     "pregunta": "Com s'anomena la dada que es repeteix més vegades en un conjunt?",
     "opcions": [
       "Moda",
@@ -8313,7 +8313,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El 7 surt dues vegades i les altres notes només una: la moda és 7.",
     "pregunta": "Quina és la moda d'aquestes notes: 6, 7, 7, 8, 9?",
     "opcions": [
       "7",
@@ -8333,7 +8333,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Sumem i dividim pel nombre de dades: (10 + 20 + 30) ÷ 3 = 60 ÷ 3 = 20.",
     "pregunta": "Calcula la mitjana de 10, 20 i 30.",
     "resposta_correcta": "20",
     "respostes_acceptades": [
@@ -8429,7 +8429,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Una potència és una multiplicació repetida: 5² = 5 × 5 = 25 i 2³ = 2 × 2 × 2 = 8.",
     "pregunta": "Relaciona cada potència amb el seu valor.",
     "parelles": [
       {
@@ -9372,7 +9372,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "L'exposició explica un tema amb dades i informació certa, com un text del llibre de medi.",
     "pregunta": "Quin tipus de text informa sobre un tema amb dades objectives?",
     "opcions": [
       "L'exposició",
@@ -9392,7 +9392,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Una narració explica uns fets: comença (inici), després passa alguna cosa que ho complica (nus) i al final es resol d'alguna manera (desenllaç).",
     "pregunta": "Quina és una característica típica de la narració?",
     "opcions": [
       "Té un inici, un nus i un desenllaç",
@@ -9412,7 +9412,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Pensa què vol fer cada text: explicar fets, dir com és una cosa, reproduir una conversa o informar d'un tema.",
     "pregunta": "Relaciona cada tipus de text amb el seu objectiu principal.",
     "parelles": [
       {
@@ -9443,7 +9443,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La narrativa explica històries en prosa amb un narrador: contes, novel·les, llegendes…",
     "pregunta": "A quin gènere literari pertanyen les novel·les i els contes?",
     "opcions": [
       "La narrativa",
@@ -9463,7 +9463,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El teatre s'escriu perquè uns actors el representin davant del públic, damunt d'un escenari.",
     "pregunta": "Quin gènere literari es representa sobre un escenari?",
     "opcions": [
       "El teatre",
@@ -9497,7 +9497,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El protagonista és el personatge principal; el narrador és la veu que explica la història dins del llibre; l'autor és la persona real que l'ha escrit.",
     "pregunta": "Relaciona cada paper de la història amb la seva definició.",
     "parelles": [
       {
@@ -9528,7 +9528,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "L'escenari respon a on i quan; el tema, a de què tracta; la trama, a què passa; el desenllaç, a com acaba.",
     "pregunta": "Relaciona cada element de la història amb la seva definició.",
     "parelles": [
       {
@@ -9559,7 +9559,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La trama és la cadena de fets que passen a la història, un darrere l'altre.",
     "pregunta": "Com s'anomena l'encadenament d'esdeveniments d'una història?",
     "opcions": [
       "La trama",
@@ -9579,7 +9579,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Cada categoria té una feina: el verb diu què passa, el nom anomena, l'adjectiu diu com és i l'article va davant del nom.",
     "pregunta": "Relaciona cada categoria gramatical amb la seva funció.",
     "parelles": [
       {
@@ -9610,7 +9610,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Cafè» és aguda (la síl·laba forta és l'última) i acaba en vocal; per això porta accent.",
     "pregunta": "Quina paraula porta accent?",
     "opcions": [
       "Cafè",
@@ -9644,7 +9644,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Un pronom substitueix un nom: en lloc de dir «en Pau», podem dir «ell».",
     "pregunta": "Quina paraula és un pronom?",
     "opcions": [
       "Ell",
@@ -9664,7 +9664,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Les preposicions uneixen paraules i no canvien mai: a, amb, de, per, en, sense…",
     "pregunta": "Quina d'aquestes paraules és una preposició?",
     "opcions": [
       "Amb",
@@ -9684,7 +9684,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "ordenar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "L'ordre habitual és qui fa l'acció (els nens), l'acció (juguen) i on la fa (al pati).",
     "pregunta": "Ordena les paraules per formar una frase ben construïda.",
     "elements_ordre_correcte": [
       "Els",
@@ -9818,7 +9818,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Amb el mestre o la mestra parlem amb respecte i amb un llenguatge més acurat que amb els amics: és el registre formal.",
     "pregunta": "Quan parlem amb un mestre o una mestra, quin registre és més adequat?",
     "opcions": [
       "El registre formal",
@@ -9852,7 +9852,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Si parles clar t'entenen, si mires el públic no es despisten i amb un guió no et perds.",
     "pregunta": "Relaciona cada element d'una bona exposició oral amb el motiu pel qual ajuda.",
     "parelles": [
       {
@@ -9879,7 +9879,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Per resoldre un conflicte cal escoltar què pensa l'altre i buscar una solució que vagi bé a tots dos.",
     "pregunta": "Quina és una bona estratègia per resoldre un conflicte parlant?",
     "opcions": [
       "Escoltar i buscar una solució junts",
@@ -9899,7 +9899,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Tota comunicació té qui parla i qui escolta (els participants) i una finalitat (el propòsit), a més del lloc i el moment.",
     "pregunta": "Quin d'aquests elements forma part de la situació comunicativa?",
     "opcions": [
       "Els participants i el propòsit",
@@ -10976,7 +10976,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Una fábula cuenta una historia (narrativo), un poema de amor expresa sentimientos (lírico) y una comedia se escribe para representarse en un escenario (dramático).",
     "pregunta": "Relaciona cada género literario con un ejemplo.",
     "parelles": [
       {
@@ -11003,7 +11003,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El verso es una línea; varios versos juntos forman una estrofa, y el poema es la obra entera.",
     "pregunta": "Relaciona cada término de la poesía con su definición.",
     "parelles": [
       {
@@ -12249,7 +12249,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Read» means «llegir». After «like», we use the -ing form: I like reading.",
     "pregunta": "How do you say «M'agrada llegir» in English?",
     "opcions": [
       "I like reading",
@@ -12301,7 +12301,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "In English, we say our age with «to be», not «to have»: I am eleven years old.",
     "pregunta": "How do you say «Tinc onze anys» in English?",
     "opcions": [
       "I am eleven years old",
@@ -12321,7 +12321,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "With «she», the verb «like» takes -s (likes), and after «likes» we use the -ing form: playing.",
     "pregunta": "Which sentence is correct?",
     "opcions": [
       "She likes playing football",
@@ -12341,7 +12341,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "ordenar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "In questions, the question word goes first: What is your favourite colour?",
     "pregunta": "Order the words to make a sentence.",
     "elements_ordre_correcte": [
       "What",
@@ -12361,7 +12361,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Supermarket» is the place where we buy food. It is very similar to «supermercat».",
     "pregunta": "How do you say «supermercat» in English?",
     "opcions": [
       "Supermarket",
@@ -12381,7 +12381,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "A library is a place where you can borrow books and give them back later.",
     "pregunta": "Where do you borrow books?",
     "opcions": [
       "At the library",
@@ -12451,7 +12451,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Think about what you do in each place: books in the library, doctors in the hospital, food in the supermarket.",
     "pregunta": "Match each place with its purpose.",
     "parelles": [
       {
@@ -12532,7 +12532,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "With «she», «he» and «it», the negative in present simple is «doesn't» + verb: She doesn't like…",
     "pregunta": "Choose the correct negative form: «She ___ like broccoli.»",
     "opcions": [
       "doesn't",
@@ -12552,7 +12552,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "With «you», questions in present simple start with «Do»: Do you like pizza?",
     "pregunta": "Choose the correct question: «___ you like pizza?»",
     "opcions": [
       "Do",
@@ -12572,7 +12572,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "With «he», «she» and «it», we add -s. Verbs ending in -sh add -es: brush → brushes.",
     "pregunta": "Complete: «He always ___ (brush) his teeth before bed.» Write the verb form.",
     "resposta_correcta": "brushes",
     "respostes_acceptades": [
@@ -12589,7 +12589,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "The first sentence of the text says Tom lives in a small village with his family.",
     "pregunta": "Where does Tom live?",
     "opcions": [
       "In a small village",
@@ -12610,7 +12610,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "The text says that every morning Tom walks to school with his sister.",
     "pregunta": "Who does Tom walk to school with?",
     "opcions": [
       "His sister",
@@ -12646,7 +12646,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "The text says «he walks to school», so he goes on foot.",
     "pregunta": "How does Tom go to school?",
     "opcions": [
       "He walks",
@@ -12667,7 +12667,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "The last sentence of the text says he plays with his dog in the garden.",
     "pregunta": "Where does Tom play with his dog?",
     "opcions": [
       "In the garden",
@@ -12703,7 +12703,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "In English, we use a capital letter at the start of a sentence and for names, like Laura.",
     "pregunta": "Which sentence has correct capitalisation?",
     "opcions": [
       "My name is Laura.",
@@ -12775,7 +12775,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "ordenar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "The order is: who (I), the verb (have got) and what (two brothers).",
     "pregunta": "Order the words to make a sentence.",
     "elements_ordre_correcte": [
       "I",
@@ -12795,7 +12795,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Once upon a time…» is the classic way to begin a story, like «Hi havia una vegada…».",
     "pregunta": "Which is a good opening sentence for a story?",
     "opcions": [
       "Once upon a time, there was a small village.",
@@ -13647,7 +13647,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "ordenar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Primer observem i ens preguntem, després proposem una possible resposta, la comprovem amb l'experiment i finalment en traiem conclusions.",
     "pregunta": "Ordena les fases del mètode científic.",
     "elements_ordre_correcte": [
       "Observar i fer-se preguntes",
@@ -13666,7 +13666,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Una hipòtesi és una idea del que creiem que passarà; l'experiment serveix per veure si és certa.",
     "pregunta": "Què és una hipòtesi?",
     "opcions": [
       "Una possible resposta que cal comprovar",
@@ -13700,7 +13700,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Si repetim l'experiment i surt el mateix, podem confiar en el resultat: no ha estat casualitat.",
     "pregunta": "Per què és important repetir un experiment diverses vegades?",
     "opcions": [
       "Per comprovar que els resultats són fiables",
@@ -13720,7 +13720,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El termòmetre mesura la temperatura; el regle, la longitud, i la balança, la massa.",
     "pregunta": "Quin instrument fem servir per mesurar la temperatura amb precisió?",
     "opcions": [
       "El termòmetre",
@@ -13754,7 +13754,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Les plantes són productores: fabriquen el seu propi aliment amb l'aigua, el diòxid de carboni de l'aire i l'energia de la llum del sol.",
     "pregunta": "Com s'anomenen els éssers vius que fabriquen el seu propi aliment?",
     "opcions": [
       "Productors",
@@ -13774,7 +13774,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Herbívors: plantes. Carnívors: animals. Omnívors: de tot. Els descomponedors aprofiten les restes d'éssers vius morts.",
     "pregunta": "Relaciona cada tipus d'ésser viu amb la seva alimentació.",
     "parelles": [
       {
@@ -13819,7 +13819,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "En una cadena alimentària, després de les plantes van els herbívors, i després els carnívors, que se'ls mengen.",
     "pregunta": "En una cadena alimentària, qui es menja els herbívors?",
     "opcions": [
       "Els carnívors",
@@ -13839,7 +13839,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Els productors són la base de la cadena: sense plantes, els herbívors no tindrien menjar, i després tampoc els carnívors.",
     "pregunta": "Què passaria si desapareguessin tots els productors d'un ecosistema?",
     "opcions": [
       "La resta de la cadena alimentària es veuria greument afectada",
@@ -13859,7 +13859,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La planta fabrica el seu aliment, el cérvol menja plantes, el llop menja animals i el bolet descompon restes.",
     "pregunta": "Relaciona cada organisme amb el seu paper a l'ecosistema.",
     "parelles": [
       {
@@ -13998,7 +13998,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Nutrició: aconseguir energia. Relació: notar el que passa i reaccionar. Reproducció: tenir descendència.",
     "pregunta": "Relaciona cada funció vital amb la seva definició.",
     "parelles": [
       {
@@ -14025,7 +14025,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Pensa en la feina de cada sistema: el nerviós detecta i respon, el digestiu transforma el menjar, l'excretor elimina residus.",
     "pregunta": "Relaciona cada sistema del cos amb la seva funció.",
     "parelles": [
       {
@@ -14070,7 +14070,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Gràcies a la reproducció neixen éssers vius nous de la mateixa espècie.",
     "pregunta": "Quina funció vital permet que neixin nous éssers vius de la mateixa espècie?",
     "opcions": [
       "La reproducció",
@@ -14090,7 +14090,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La nutrició és feina d'equip: el digestiu i el respiratori aconsegueixen nutrients i oxigen, el circulatori els reparteix i l'excretor elimina els residus.",
     "pregunta": "Quins aparells intervenen en la funció de nutrició?",
     "opcions": [
       "Digestiu, respiratori, circulatori i excretor",
@@ -15080,7 +15080,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Atmo- fa pensar en l'aire, hidro- en l'aigua, geo- en la terra i bio- en la vida.",
     "pregunta": "Relaciona cada part de la Terra amb el que la forma.",
     "parelles": [
       {
@@ -15199,7 +15199,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El temps és el d'avui (plou, fa sol); el clima és com sol ser el temps d'un lloc durant molts anys.",
     "pregunta": "Quina diferència hi ha entre temps atmosfèric i clima?",
     "opcions": [
       "El temps és el que fa un dia concret i el clima és la mitjana de molts anys",
@@ -15219,7 +15219,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Un gràfic de línies mostra bé com puja i baixa la temperatura mes a mes.",
     "pregunta": "Quin gràfic es fa servir sovint per representar la temperatura al llarg de l'any?",
     "opcions": [
       "Un gràfic de línies",
@@ -15253,7 +15253,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Els Pirineus són muntanyes altes i, com més amunt, més fred fa.",
     "pregunta": "Quina zona de Catalunya sol tenir temperatures més baixes a l'hivern?",
     "opcions": [
       "Els Pirineus",
@@ -15273,7 +15273,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Si anotem les dades durant molts anys, podem veure què es repeteix i què està canviant en el clima.",
     "pregunta": "Per què és útil registrar dades meteorològiques al llarg del temps?",
     "opcions": [
       "Per identificar patrons i canvis del clima",
@@ -15364,7 +15364,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "A les eleccions, la ciutadania major d'edat amb dret de vot tria els diputats que la representaran al Parlament.",
     "pregunta": "Qui elegeix els diputats del Parlament de Catalunya?",
     "opcions": [
       "La ciutadania, mitjançant el vot",
@@ -15384,7 +15384,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Les lleis són les normes que tothom ha de complir en un territori.",
     "pregunta": "Com s'anomena el conjunt de lleis que regeix un territori?",
     "opcions": [
       "L'ordenament legal o les lleis",
@@ -15418,7 +15418,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "ordenar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La història comença amb la Prehistòria i després venen l'edat antiga, la mitjana, la moderna i la contemporània, que és la nostra.",
     "pregunta": "Ordena cronològicament aquestes etapes històriques.",
     "elements_ordre_correcte": [
       "Prehistòria",
@@ -15438,7 +15438,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "L'edat mitjana és l'època dels castells, els cavallers i els senyors feudals.",
     "pregunta": "En quina etapa se situen els castells i els cavallers a Europa?",
     "opcions": [
       "L'edat mitjana",
@@ -15472,7 +15472,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Les fonts escrites són textos, les orals són records explicats de paraula i les patrimonials són objectes o llocs que es conserven.",
     "pregunta": "Relaciona cada tipus de font històrica amb un exemple.",
     "parelles": [
       {
@@ -15499,7 +15499,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Una entrevista recull el que una persona explica de paraula, per això és una font oral.",
     "pregunta": "Quin tipus de font històrica és una entrevista a una persona gran que explica records?",
     "opcions": [
       "Una font oral",
@@ -15533,7 +15533,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "L'ajuntament el governen l'alcalde o l'alcaldessa i els regidors. Els veïns voten i trien els regidors, i després els regidors trien l'alcalde o l'alcaldessa.",
     "pregunta": "Qui governa un ajuntament?",
     "opcions": [
       "L'alcalde o alcaldessa i els regidors",
@@ -15553,7 +15553,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La policia vigila que es respectin les normes de trànsit. A Catalunya ho fan els Mossos d'Esquadra i la policia local.",
     "pregunta": "Quina institució s'encarrega de fer complir les lleis de trànsit?",
     "opcions": [
       "La policia",
@@ -15587,7 +15587,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Conèixer altres cultures ens ajuda a entendre i respectar les persones que tenim al voltant.",
     "pregunta": "Per què és important conèixer la diversitat cultural del nostre entorn?",
     "opcions": [
       "Per respectar i valorar les diferents identitats i cultures",
@@ -15607,7 +15607,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La Unió Europea és un grup de països d'Europa que prenen decisions junts; les Nacions Unides reuneixen països de tot el món.",
     "pregunta": "Quina institució reuneix representants de diferents països europeus per prendre decisions comunes?",
     "opcions": [
       "La Unió Europea",
