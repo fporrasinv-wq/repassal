@@ -1173,7 +1173,13 @@ function resetProgress() {
 
 /* ---------------- Rendering ---------------- */
 
+let vistaAnterior = null;
+let camiMateria = null;
+
 function render() {
+  const entraAlCami = nav.view === "path" && (vistaAnterior !== "path" || camiMateria !== nav.subjectId);
+  vistaAnterior = nav.view;
+  camiMateria = nav.subjectId;
   root.innerHTML = "";
   if (nav.view === "profile-select") root.appendChild(renderProfileSelect());
   else if (nav.view === "home") root.appendChild(renderHome());
@@ -1183,7 +1189,18 @@ function render() {
   else if (nav.view === "pares") root.appendChild(renderPares());
 
   if (nav.view === "path") {
-    requestAnimationFrame(dibuixaCami);
+    requestAnimationFrame(() => {
+      dibuixaCami();
+      if (!entraAlCami) return;
+      // El camí puja de baix a dalt: en entrar, es mostra la lliçó que toca
+      // (on és Skhole), no el temple. Si ja estan totes fetes, el temple.
+      const seguent = document.querySelector(".lesson-node.next");
+      if (seguent) seguent.scrollIntoView({ block: "center" });
+      else if (!document.querySelector(".temple.reached")) {
+        const nodes = document.querySelectorAll(".lesson-node");
+        if (nodes.length) nodes[nodes.length - 1].scrollIntoView({ block: "center" });
+      } else window.scrollTo(0, 0);
+    });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(dibuixaCami);
   }
   requestAnimationFrame(() => {
