@@ -942,3 +942,14 @@ body.visual-gran .mascot-box .mascot-img { width: 64px; height: 64px; }
 .pares-pestanyes { display: flex; gap: 8px; padding: 0 16px 10px; overflow-x: auto; }
 .pares-pestanya { flex: none; border: 2px solid var(--border); background: var(--card); border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 0.95rem; color: var(--ink); }
 .pares-pestanya.on { border-color: var(--blue); background: #ddf4ff; color: #0a6ea8; }
+
+/* ---------- Icones pròpies (data/icones.js) ---------- */
+.icona-svg { display: inline-flex; width: 1.25em; height: 1.25em; vertical-align: middle; }
+.icona-svg svg { width: 100%; height: 100%; display: block; overflow: visible; }
+/* Al node del camí, la icona va dins un disc blanc perquè la taca de color
+   no es perdi sobre el fons de la matèria. */
+.lesson-node .icona-svg { width: 1.55em; height: 1.55em; padding: 0.14em; box-sizing: border-box; background: #fff; border-radius: 50%; }
+.path-title .icona-titol { width: 1.3em; height: 1.3em; margin-right: 2px; }
+.properament-grid .properament-icon .icona-svg { width: 1.6em; height: 1.6em; }
+.properament-modal-icon .icona-svg { width: 1.3em; height: 1.3em; }
+.stat-pill .icona-moneda { width: 1.35em; height: 1.35em; }

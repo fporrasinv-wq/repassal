@@ -258,6 +258,8 @@ function subjectsForCurs(curs, nivell) {
         key: lessonKeyFor(curs, materiaId, l.tema, lvl),
         title: l.tema,
         icon: l.icona,
+        lessonId: l.lessonId,
+        curs,
         questions: QUESTIONS.filter((q) => q.curs === curs && q.materia === materiaId && q.tema === l.tema && q.nivell === lvl)
       }));
     return { id: materiaId, name: meta.name, icon: meta.icon, color: meta.color, colorDark: meta.colorDark, lessons };
@@ -1324,6 +1326,27 @@ function el(tag, attrs = {}, children = []) {
   return node;
 }
 
+/* ---------------- Icones pròpies (data/icones.js) ---------------- */
+
+/* Torna l'element de la icona: l'SVG propi si n'hi ha, si no l'emoji de
+   data/meta.js. Els SVG són estàtics i escrits per nosaltres. */
+function iconaEl(svg, emoji, classe = "") {
+  if (svg) return el("span", { class: `icona-svg ${classe}`.trim(), "aria-hidden": "true", html: svg });
+  return document.createTextNode(emoji || "");
+}
+function iconaMateria(subject, classe) {
+  const svg = typeof ICONES_MATERIA !== "undefined" ? ICONES_MATERIA[subject.id] : null;
+  return iconaEl(svg, subject.icon, classe);
+}
+function iconaLlico(lesson) {
+  const perCurs = typeof ICONES_LLICO !== "undefined" ? ICONES_LLICO[lesson.curs] : null;
+  return iconaEl(perCurs ? perCurs[lesson.lessonId] : null, lesson.icon);
+}
+function iconaPropera(f) {
+  const svg = typeof ICONES_PROPERAMENT !== "undefined" ? ICONES_PROPERAMENT[f.id] : null;
+  return iconaEl(svg, f.icona);
+}
+
 /* ---------------- Logo (tauler «Logo B · Ulls al nom» del disseny) ---------------- */
 
 /* «Skoleo» amb les dues «o» com a ulls de mussol (nina daurada). Triat per
@@ -1664,7 +1687,7 @@ function renderTopStats() {
   return el("div", { class: "stats-row" }, [
     Object.keys(state.obertes || {}).length ? el("div", { class: "stat-pill parent-mode-badge", title: "S'han obert totes les lliçons d'alguna assignatura des del panell" }, "👪 Lliçons obertes") : null,
     el("div", { class: "stat-pill", title: "Ratxa de dies", html: `${streakColumn(state.streak)}<span>${state.streak}</span>` }),
-    el("div", { class: "stat-pill", title: "skoleos" }, [el("span", { class: "skoleo-coin" }, "S"), ` ${state.xp}`]),
+    el("div", { class: "stat-pill", title: "skoleos" }, [(typeof ICONA_MONEDA !== "undefined" ? iconaEl(ICONA_MONEDA, "", "icona-moneda") : el("span", { class: "skoleo-coin" }, "S")), ` ${state.xp}`]),
     el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
   ]);
 }
@@ -1749,7 +1772,7 @@ function renderProperament() {
       { class: "subject-grid properament-grid" },
       PROPERAMENT.map((f) =>
         el("button", { class: "subject-card properament-card", onclick: () => obrePropera(f.id) }, [
-          el("div", { class: "icon properament-icon" }, f.icona),
+          el("div", { class: "icon properament-icon" }, iconaPropera(f)),
           el("div", { class: "name" }, f.titol),
           el("div", { class: "sub" }, localStorage.getItem(properamentVolKey(f.id)) === "1" ? "👍 Ho vols!" : "🔒 Aviat")
         ])
@@ -1765,7 +1788,7 @@ function renderProperamentModal() {
   const jaHoVol = localStorage.getItem(properamentVolKey(f.id)) === "1";
   return el("div", { class: "properament-overlay", onclick: (e) => { if (e.target === e.currentTarget) tancaPropera(); } }, [
     el("div", { class: "properament-modal" }, [
-      el("div", { class: "properament-modal-icon" }, f.icona),
+      el("div", { class: "properament-modal-icon" }, iconaPropera(f)),
       el("h2", {}, f.titol),
       el("p", {}, f.text),
       jaHoVol
@@ -1833,7 +1856,7 @@ function renderHome() {
       "button",
       { class: "subject-card pop", style: `--card-border:${subject.colorDark}`, onclick: () => openSubject(subject.id) },
       [
-        el("div", { class: "icon" }, subject.icon),
+        el("div", { class: "icon" }, iconaMateria(subject)),
         el("div", { class: "name" }, subject.name),
         el("div", { class: "progress-track" }, [el("div", { class: "progress-fill", style: `width:${pct}%; background:${subject.color}` })]),
         el("div", { class: "sub" }, `${done}/${total}`)
@@ -1873,7 +1896,7 @@ function renderPath() {
   wrap.appendChild(
     el("div", { class: "path-header" }, [
       el("button", { class: "back-btn", onclick: goHome }, "←"),
-      el("div", { class: "path-title" }, `${subject.icon} ${subject.name}`),
+      el("div", { class: "path-title" }, [iconaMateria(subject, "icona-titol"), " ", subject.name]),
       el("div", { style: "flex:1" }),
       (state.obertes || {})[subject.id] ? el("div", { class: "stat-pill parent-mode-badge", title: "S'han obert totes les lliçons d'aquesta assignatura des del panell" }, "👪") : null,
       el("button", { class: "back-btn", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
@@ -1900,7 +1923,7 @@ function renderPath() {
         disabled: unlocked ? undefined : "true"
       },
       [
-        document.createTextNode(unlocked ? lesson.icon : "🔒"),
+        unlocked ? iconaLlico(lesson) : document.createTextNode("🔒"),
         prog.stars > 0 ? el("div", { class: "stars" }, "⭐".repeat(prog.stars)) : null
       ]
     );
