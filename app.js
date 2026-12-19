@@ -34,7 +34,7 @@ function frasesSkhole() {
   if (salutacio) frases.push(salutacio);
   const avui = todayISO();
   const ratxaViva = state.lastPlayISO === avui || state.lastPlayISO === addDaysISO(avui, -1);
-  if (ratxaViva && state.streak >= 2) frases.push(`Portes ${state.streak} dies seguits! El mussol d'Atena està ben despert!`);
+  if (ratxaViva && state.streak >= 2) frases.push(`Portes ${state.streak} dies seguits! Ets com un atleta d'Olímpia.`);
   const materia = state.ultimaMateria && subjects.find((s) => s.id === state.ultimaMateria);
   if (materia) {
     const idx = materia.lessons.findIndex((l, i) => lessonProgress(l.key).stars === 0 && isLessonUnlocked(materia, i));
@@ -1665,30 +1665,20 @@ function renderEditaPerfil() {
 
 /* ---------------- Pantalla: inici ---------------- */
 
-/* Ratxa: el mussol d'Atena (estil C: contorn de tinta i taca de color desplaçada).
-   0 dies: dorm (ulls tancats). 1-6: despert, taca blava. 7-29: taca daurada.
-   30 o més: taca daurada i corona de llorer. Les vides també són mussols,
-   però només surten dins la lliçó; la ratxa només a la pantalla d'inici. */
-function streakMussol(days) {
-  const n = Math.max(0, days | 0);
-  const night = "#0E1442", or = "#FFD23F";
-  const taca = n === 0 ? "#D9DCE6" : n < 7 ? "#BFD0FF" : or;
-  const cos = "M9 9l3 4h12l3-4v3c3 3 4 7 4 11 0 8-6 13-13 13S5 31 5 23c0-4 1-8 4-11z";
-  let svg = `<svg class="streak-mussol" viewBox="0 0 36 40" width="26" height="29" aria-hidden="true">`;
-  svg += `<path d="${cos}" fill="${taca}" transform="translate(2.5 2.5)"/>`;
-  svg += `<path d="${cos}" fill="none" stroke="${night}" stroke-width="2.2" stroke-linejoin="round"/>`;
-  if (n === 0) {
-    svg += `<path d="M9 20h6M21 20h6" stroke="${night}" stroke-width="2.2" stroke-linecap="round"/>`;
-  } else {
-    svg += `<circle cx="12.5" cy="20" r="4.6" fill="#fff" stroke="${night}" stroke-width="2"/>`;
-    svg += `<circle cx="23.5" cy="20" r="4.6" fill="#fff" stroke="${night}" stroke-width="2"/>`;
-    svg += `<circle cx="12.8" cy="20.3" r="2" fill="${night}"/><circle cx="23.2" cy="20.3" r="2" fill="${night}"/>`;
+/* Ratxa: una columna grega que guanya un bloc cada dia (7 dies = columna completa amb capitell). */
+function streakColumn(days) {
+  const n = Math.max(0, Math.min(7, days | 0));
+  const sand = "#E8D2A0", night = "#0E1442", empty = "#F3F1EA";
+  let svg = `<svg class="streak-col" viewBox="0 0 24 34" width="20" height="28" aria-hidden="true">`;
+  // base
+  svg += `<rect x="3" y="30" width="18" height="3" rx="1" fill="${n > 0 ? sand : empty}" stroke="${night}" stroke-width="1.2"/>`;
+  // 5 blocs de fust (dies 2-6)
+  for (let i = 0; i < 5; i++) {
+    const y = 25 - i * 4.4;
+    svg += `<rect x="6" y="${y}" width="12" height="4.4" fill="${n >= i + 2 ? sand : empty}" stroke="${night}" stroke-width="1"/>`;
   }
-  svg += `<path d="M16.6 25l1.4 2.2 1.4-2.2z" fill="${night}"/>`;
-  if (n >= 30) {
-    svg += `<path d="M7 8c2-4 6-6 11-6s9 2 11 6" fill="none" stroke="#2E9E63" stroke-width="2" stroke-linecap="round"/>`;
-    svg += `<path d="M9 5.5l-1.5-2M13 3.3l-1-2.2M23 3.3l1-2.2M27 5.5l1.5-2" stroke="#2E9E63" stroke-width="2" stroke-linecap="round"/>`;
-  }
+  // capitell (dia 7)
+  svg += `<rect x="3" y="1" width="18" height="3.5" rx="1" fill="${n >= 7 ? sand : empty}" stroke="${night}" stroke-width="1.2"/>`;
   svg += `</svg>`;
   return svg;
 }
@@ -1696,7 +1686,7 @@ function streakMussol(days) {
 function renderTopStats() {
   return el("div", { class: "stats-row" }, [
     Object.keys(state.obertes || {}).length ? el("div", { class: "stat-pill parent-mode-badge", title: "S'han obert totes les lliçons d'alguna assignatura des del panell" }, "👪 Lliçons obertes") : null,
-    el("div", { class: "stat-pill", title: "Ratxa de dies", html: `${streakMussol(state.streak)}<span>${state.streak}</span>` }),
+    el("div", { class: "stat-pill", title: "Ratxa de dies", html: `${streakColumn(state.streak)}<span>${state.streak}</span>` }),
     el("div", { class: "stat-pill", title: "skoleos" }, [(typeof ICONA_MONEDA !== "undefined" ? iconaEl(ICONA_MONEDA, "", "icona-moneda") : el("span", { class: "skoleo-coin" }, "S")), ` ${state.xp}`]),
     el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
   ]);
