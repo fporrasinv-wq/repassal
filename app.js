@@ -34,7 +34,7 @@ function frasesSkhole() {
   if (salutacio) frases.push(salutacio);
   const avui = todayISO();
   const ratxaViva = state.lastPlayISO === avui || state.lastPlayISO === addDaysISO(avui, -1);
-  if (ratxaViva && state.streak >= 2) frases.push(`Portes ${state.streak} dies seguits! Ets com un atleta d'Olímpia.`);
+  if (ratxaViva && state.streak >= 2) frases.push(`Portes ${state.streak} dies seguits! Com Ulisses, cada dia una illa més a prop d'Ítaca.`);
   const materia = state.ultimaMateria && subjects.find((s) => s.id === state.ultimaMateria);
   if (materia) {
     const idx = materia.lessons.findIndex((l, i) => lessonProgress(l.key).stars === 0 && isLessonUnlocked(materia, i));
@@ -1665,20 +1665,23 @@ function renderEditaPerfil() {
 
 /* ---------------- Pantalla: inici ---------------- */
 
-/* Ratxa: una columna grega que guanya un bloc cada dia (7 dies = columna completa amb capitell). */
-function streakColumn(days) {
+/* Ratxa: el viatge d'Ulisses. La barca avança una illa cada dia; als 7 dies arriba a Ítaca.
+   Estil C: contorn de tinta i taca de color desplaçada (mar blau). */
+function streakVaixell(days) {
   const n = Math.max(0, Math.min(7, days | 0));
-  const sand = "#E8D2A0", night = "#0E1442", empty = "#F3F1EA";
-  let svg = `<svg class="streak-col" viewBox="0 0 24 34" width="20" height="28" aria-hidden="true">`;
-  // base
-  svg += `<rect x="3" y="30" width="18" height="3" rx="1" fill="${n > 0 ? sand : empty}" stroke="${night}" stroke-width="1.2"/>`;
-  // 5 blocs de fust (dies 2-6)
-  for (let i = 0; i < 5; i++) {
-    const y = 25 - i * 4.4;
-    svg += `<rect x="6" y="${y}" width="12" height="4.4" fill="${n >= i + 2 ? sand : empty}" stroke="${night}" stroke-width="1"/>`;
+  const night = "#0E1442", mar = "#1E9BE8", or = "#FFD23F", buit = "#F3F1EA";
+  let svg = `<svg class="streak-vaixell" viewBox="0 0 44 34" width="36" height="28" aria-hidden="true">`;
+  // taca de mar desplaçada
+  svg += `<path d="M10.5 18.5h26l-4 7h-18z" fill="${mar}" opacity="0.55"/>`;
+  // buc, pal i vela
+  svg += `<path d="M8 16h26l-4 7H12z" fill="#fff" stroke="${night}" stroke-width="2" stroke-linejoin="round"/>`;
+  svg += `<path d="M21 16V3" stroke="${night}" stroke-width="2" stroke-linecap="round"/>`;
+  svg += `<path d="M21 4l9 9h-9z" fill="${n > 0 ? or : "#fff"}" stroke="${night}" stroke-width="1.8" stroke-linejoin="round"/>`;
+  // 7 illes: les visitades en daurat, l'última (Ítaca) més gran
+  for (let i = 0; i < 7; i++) {
+    const x = 4 + i * 6, r = i === 6 ? 2.9 : 2.3;
+    svg += `<circle cx="${x}" cy="30" r="${r}" fill="${n > i ? or : buit}" stroke="${night}" stroke-width="1"/>`;
   }
-  // capitell (dia 7)
-  svg += `<rect x="3" y="1" width="18" height="3.5" rx="1" fill="${n >= 7 ? sand : empty}" stroke="${night}" stroke-width="1.2"/>`;
   svg += `</svg>`;
   return svg;
 }
@@ -1686,8 +1689,8 @@ function streakColumn(days) {
 function renderTopStats() {
   return el("div", { class: "stats-row" }, [
     Object.keys(state.obertes || {}).length ? el("div", { class: "stat-pill parent-mode-badge", title: "S'han obert totes les lliçons d'alguna assignatura des del panell" }, "👪 Lliçons obertes") : null,
-    el("div", { class: "stat-pill", title: "Ratxa de dies", html: `${streakColumn(state.streak)}<span>${state.streak}</span>` }),
-    el("div", { class: "stat-pill", title: "skoleos" }, [el("span", { class: "skoleo-coin" }, "S"), ` ${state.xp}`]),
+    el("div", { class: "stat-pill", title: "Ratxa de dies: el viatge d'Ulisses cap a Ítaca", html: `${streakVaixell(state.streak)}<span>${state.streak}</span>` }),
+    el("div", { class: "stat-pill", title: "skoleos" }, [(typeof ICONA_MONEDA !== "undefined" ? iconaEl(ICONA_MONEDA, "", "icona-moneda") : el("span", { class: "skoleo-coin" }, "S")), ` ${state.xp}`]),
     el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
   ]);
 }
