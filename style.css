@@ -800,8 +800,8 @@ body.visual-gran .mistake-item { padding: 12px 0; border-bottom-width: 2px; font
 .expl-dot.on { background: var(--brand); width: 26px; border-radius: 999px; }
 .bottom-bar-inner .expl-prev { flex: 0 0 auto; padding: 14px 16px; }
 
-/* Ratxa (viatge d'Ulisses) i suggeriments */
-.stat-pill .streak-vaixell { vertical-align: middle; margin-right: 4px; }
+/* Ratxa (mussol d'Atena) i suggeriments */
+.stat-pill .streak-mussol { vertical-align: middle; margin-right: 4px; }
 .feedback-box { padding: 12px 16px 0; }
 .inici-botons { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 16px 16px 0; }
 .inici-botons .btn { width: 100%; min-width: 0; padding-left: 8px; padding-right: 8px; }

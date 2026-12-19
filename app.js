@@ -34,7 +34,7 @@ function frasesSkhole() {
   if (salutacio) frases.push(salutacio);
   const avui = todayISO();
   const ratxaViva = state.lastPlayISO === avui || state.lastPlayISO === addDaysISO(avui, -1);
-  if (ratxaViva && state.streak >= 2) frases.push(`Portes ${state.streak} dies seguits! Com Ulisses, cada dia una illa més a prop d'Ítaca.`);
+  if (ratxaViva && state.streak >= 2) frases.push(`Portes ${state.streak} dies seguits! El mussol d'Atena està ben despert!`);
   const materia = state.ultimaMateria && subjects.find((s) => s.id === state.ultimaMateria);
   if (materia) {
     const idx = materia.lessons.findIndex((l, i) => lessonProgress(l.key).stars === 0 && isLessonUnlocked(materia, i));
@@ -1665,22 +1665,29 @@ function renderEditaPerfil() {
 
 /* ---------------- Pantalla: inici ---------------- */
 
-/* Ratxa: el viatge d'Ulisses. La barca avança una illa cada dia; als 7 dies arriba a Ítaca.
-   Estil C: contorn de tinta i taca de color desplaçada (mar blau). */
-function streakVaixell(days) {
-  const n = Math.max(0, Math.min(7, days | 0));
-  const night = "#0E1442", mar = "#1E9BE8", or = "#FFD23F", buit = "#F3F1EA";
-  let svg = `<svg class="streak-vaixell" viewBox="0 0 44 34" width="36" height="28" aria-hidden="true">`;
-  // taca de mar desplaçada
-  svg += `<path d="M10.5 18.5h26l-4 7h-18z" fill="${mar}" opacity="0.55"/>`;
-  // buc, pal i vela
-  svg += `<path d="M8 16h26l-4 7H12z" fill="#fff" stroke="${night}" stroke-width="2" stroke-linejoin="round"/>`;
-  svg += `<path d="M21 16V3" stroke="${night}" stroke-width="2" stroke-linecap="round"/>`;
-  svg += `<path d="M21 4l9 9h-9z" fill="${n > 0 ? or : "#fff"}" stroke="${night}" stroke-width="1.8" stroke-linejoin="round"/>`;
-  // 7 illes: les visitades en daurat, l'última (Ítaca) més gran
-  for (let i = 0; i < 7; i++) {
-    const x = 4 + i * 6, r = i === 6 ? 2.9 : 2.3;
-    svg += `<circle cx="${x}" cy="30" r="${r}" fill="${n > i ? or : buit}" stroke="${night}" stroke-width="1"/>`;
+/* Ratxa: el mussol d'Atena (estil C: contorn de tinta i taca de color desplaçada).
+   0 dies: dorm (ulls tancats). 1-6: despert, taca blava. 7-29: taca daurada.
+   30 o més: taca daurada i corona de llorer. Les vides també són mussols,
+   però només surten dins la lliçó; la ratxa només a la pantalla d'inici. */
+function streakMussol(days) {
+  const n = Math.max(0, days | 0);
+  const night = "#0E1442", or = "#FFD23F";
+  const taca = n === 0 ? "#D9DCE6" : n < 7 ? "#BFD0FF" : or;
+  const cos = "M9 9l3 4h12l3-4v3c3 3 4 7 4 11 0 8-6 13-13 13S5 31 5 23c0-4 1-8 4-11z";
+  let svg = `<svg class="streak-mussol" viewBox="0 0 36 40" width="26" height="29" aria-hidden="true">`;
+  svg += `<path d="${cos}" fill="${taca}" transform="translate(2.5 2.5)"/>`;
+  svg += `<path d="${cos}" fill="none" stroke="${night}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  if (n === 0) {
+    svg += `<path d="M9 20h6M21 20h6" stroke="${night}" stroke-width="2.2" stroke-linecap="round"/>`;
+  } else {
+    svg += `<circle cx="12.5" cy="20" r="4.6" fill="#fff" stroke="${night}" stroke-width="2"/>`;
+    svg += `<circle cx="23.5" cy="20" r="4.6" fill="#fff" stroke="${night}" stroke-width="2"/>`;
+    svg += `<circle cx="12.8" cy="20.3" r="2" fill="${night}"/><circle cx="23.2" cy="20.3" r="2" fill="${night}"/>`;
+  }
+  svg += `<path d="M16.6 25l1.4 2.2 1.4-2.2z" fill="${night}"/>`;
+  if (n >= 30) {
+    svg += `<path d="M7 8c2-4 6-6 11-6s9 2 11 6" fill="none" stroke="#2E9E63" stroke-width="2" stroke-linecap="round"/>`;
+    svg += `<path d="M9 5.5l-1.5-2M13 3.3l-1-2.2M23 3.3l1-2.2M27 5.5l1.5-2" stroke="#2E9E63" stroke-width="2" stroke-linecap="round"/>`;
   }
   svg += `</svg>`;
   return svg;
@@ -1689,7 +1696,7 @@ function streakVaixell(days) {
 function renderTopStats() {
   return el("div", { class: "stats-row" }, [
     Object.keys(state.obertes || {}).length ? el("div", { class: "stat-pill parent-mode-badge", title: "S'han obert totes les lliçons d'alguna assignatura des del panell" }, "👪 Lliçons obertes") : null,
-    el("div", { class: "stat-pill", title: "Ratxa de dies: el viatge d'Ulisses cap a Ítaca", html: `${streakVaixell(state.streak)}<span>${state.streak}</span>` }),
+    el("div", { class: "stat-pill", title: "Ratxa de dies", html: `${streakMussol(state.streak)}<span>${state.streak}</span>` }),
     el("div", { class: "stat-pill", title: "skoleos" }, [(typeof ICONA_MONEDA !== "undefined" ? iconaEl(ICONA_MONEDA, "", "icona-moneda") : el("span", { class: "skoleo-coin" }, "S")), ` ${state.xp}`]),
     el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
   ]);
