@@ -281,3 +281,8 @@
 - Sesión 65, Moneda amb el mateix estil (19 de desembre): la moneda dels skoleos passa a ser una icona SVG d'estil C (`ICONA_MONEDA` a `data/icones.js`). Per a la ratxa es van provar una barca d'Ulisses i un mussol; cap no va convèncer Tico i la ratxa continua amb la columna grega (es repensarà a la fase 1).
   - Provat (Playwright, 390 i 320 px, perfil de 5è, ratxa 0, 3, 7 i 30): la columna i la moneda SVG surten a la fila de dalt, la fila no es parteix i no hi ha errors a la consola.
   - NO provat: mòbil real (iPhone).
+- Sesión 64, Dos arreglos vistos per Tico a l'iPhone (20 de desembre):
+  - En tornar d'una assignatura o d'una lliçó a l'inici, la pantalla es quedava a baix (on hi ha el Panell d'adults) i calia pujar a mà. Ara, cada cop que es canvia de pantalla es comença per dalt (el camí de cada assignatura manté el seu desplaçament fins a la lliçó que toca).
+  - Amb lliçons obertes des del Panell d'adults, l'etiqueta «👪 Lliçons obertes» trepitjava el logo. Ara és només la icona 👪 (com dins de cada assignatura), les xifres de la capçalera són una mica més compactes en mòbil i, si tot i així no hi cabés, baixen a una segona línia en lloc de trepitjar el logo.
+  - Provat (Playwright): abans del canvi, tornar d'una assignatura deixava l'inici a 709 px de dalt; després, a 0; en sortir dels resultats i d'una lliçó també; capçalera amb lliçons obertes a 390 i 320 px sense trepitjar-se ni desbordar (captures revisades); les proves de perfils, scroll del camí, vides, Properament i camí segueixen bé; cap error de JavaScript.
+  - NO provat: iPhone real.

@@ -1275,6 +1275,9 @@ let camiMateria = null;
 
 function render() {
   const entraAlCami = nav.view === "path" && (vistaAnterior !== "path" || camiMateria !== nav.subjectId);
+  // En canviar de pantalla (per exemple, de la lliçó a l'inici) es comença
+  // per dalt. El camí té el seu propi desplaçament, més avall.
+  const canviaVista = vistaAnterior !== nav.view;
   vistaAnterior = nav.view;
   camiMateria = nav.subjectId;
   root.innerHTML = "";
@@ -1287,6 +1290,8 @@ function render() {
   else if (nav.view === "lesson") root.appendChild(renderLesson());
   else if (nav.view === "results") root.appendChild(renderResults());
   else if (nav.view === "pares") root.appendChild(renderPares());
+
+  if (canviaVista && nav.view !== "path") window.scrollTo(0, 0);
 
   if (nav.view === "path") {
     requestAnimationFrame(() => {
@@ -1685,7 +1690,7 @@ function streakColumn(days) {
 
 function renderTopStats() {
   return el("div", { class: "stats-row" }, [
-    Object.keys(state.obertes || {}).length ? el("div", { class: "stat-pill parent-mode-badge", title: "S'han obert totes les lliçons d'alguna assignatura des del panell" }, "👪 Lliçons obertes") : null,
+    Object.keys(state.obertes || {}).length ? el("div", { class: "stat-pill parent-mode-badge", title: "S'han obert totes les lliçons d'alguna assignatura des del Panell d'adults", "aria-label": "Lliçons obertes des del Panell d'adults" }, "👪") : null,
     el("div", { class: "stat-pill", title: "Ratxa de dies", html: `${streakColumn(state.streak)}<span>${state.streak}</span>` }),
     el("div", { class: "stat-pill", title: "skoleos" }, [(typeof ICONA_MONEDA !== "undefined" ? iconaEl(ICONA_MONEDA, "", "icona-moneda") : el("span", { class: "skoleo-coin" }, "S")), ` ${state.xp}`]),
     el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
