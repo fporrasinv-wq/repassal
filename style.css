@@ -967,3 +967,27 @@ body.visual-gran .mascot-box .mascot-img { width: 64px; height: 64px; }
 @media (max-width: 370px) {
   .logo-nom { font-size: 28px; }
 }
+
+/* ---------------- Lectura en veu alta (veu.js, 1r) ---------------- */
+.veu-btn {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--card);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.veu-btn:active { transform: translateY(1px); }
+.q-text.amb-veu { display: flex; align-items: flex-start; gap: 10px; }
+.q-text.amb-veu .veu-btn { margin-top: 2px; }
+.text-card.amb-veu .veu-btn-text { float: right; margin: 0 0 6px 8px; }
+.option-row { display: flex; align-items: stretch; gap: 8px; }
+.option-row .option-btn { flex: 1 1 auto; min-width: 0; }
+.option-row .veu-btn { align-self: center; }

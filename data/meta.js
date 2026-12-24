@@ -1097,7 +1097,8 @@ const CURSOS = [
     "visual": {
       "uppercase": true,
       "mida": "gran",
-      "maxOpcionsPerPregunta": 4
+      "maxOpcionsPerPregunta": 4,
+      "veu": true
     }
   },
   {

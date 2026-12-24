@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skoleo · Veus del mòbil</title>
+<!-- Pàgina de prova (fase 1): mostra quines veus té aquest mòbil per a la
+     lectura en veu alta de 1r (veu.js) i permet escoltar-les. No és part
+     de l'app i no envia res. -->
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 16px; background: #f7f7f7; color: #1b2a4a; }
+  h1 { font-size: 1.3rem; margin: 0 0 6px; }
+  p { margin: 6px 0 12px; line-height: 1.4; }
+  .bloc { background: #fff; border: 2px solid #e5e5e5; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+  .bloc h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  .veu { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid #eee; }
+  .veu:first-of-type { border-top: 0; }
+  .nom { font-weight: 600; }
+  .detall { font-size: 0.85rem; color: #666; }
+  button { font-size: 1rem; padding: 8px 12px; border-radius: 10px; border: 2px solid #1cb0f6; background: #ddf4ff; cursor: pointer; }
+  .cap { color: #c40000; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Veus d'aquest mòbil</h1>
+<p>Aquesta pàgina diu quines veus té el mòbil per llegir en veu alta les preguntes de 1r. Toca «Escolta» per sentir cada veu. Si a «Català» no surt cap veu, el mòbil no en té i l'app sonaria amb una altra llengua o no sonaria.</p>
+<div id="resultat"><p>Carregant les veus…</p></div>
+<script>
+  const PROVES = {
+    ca: { titol: "Català", frase: "Hola! Quin número ve just abans del 15? Molt bé!" },
+    es: { titol: "Castellano", frase: "¡Hola! ¿Cuántas sílabas tiene la palabra mariposa?" },
+    en: { titol: "English", frase: "Hello! How do you say apple in English?" }
+  };
+
+  function escolta(veu, frase) {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(frase);
+    if (veu) { u.voice = veu; u.lang = veu.lang; }
+    u.rate = 0.9;
+    speechSynthesis.speak(u);
+  }
+
+  function pinta() {
+    const cont = document.getElementById("resultat");
+    cont.textContent = "";
+    if (!("speechSynthesis" in window)) {
+      const p = document.createElement("p");
+      p.className = "cap";
+      p.textContent = "Aquest navegador no pot llegir en veu alta.";
+      cont.appendChild(p);
+      return;
+    }
+    const veus = speechSynthesis.getVoices() || [];
+    Object.entries(PROVES).forEach(([codi, prova]) => {
+      const bloc = document.createElement("div");
+      bloc.className = "bloc";
+      const h = document.createElement("h2");
+      const seves = veus.filter((v) => String(v.lang).toLowerCase().replace("_", "-").split("-")[0] === codi);
+      h.textContent = `${prova.titol} (${seves.length})`;
+      bloc.appendChild(h);
+      if (!seves.length) {
+        const p = document.createElement("p");
+        p.className = "cap";
+        p.textContent = "Cap veu en aquesta llengua.";
+        bloc.appendChild(p);
+      }
+      seves.forEach((v) => {
+        const fila = document.createElement("div");
+        fila.className = "veu";
+        const info = document.createElement("div");
+        const nom = document.createElement("div");
+        nom.className = "nom";
+        nom.textContent = v.name;
+        const det = document.createElement("div");
+        det.className = "detall";
+        det.textContent = `${v.lang}${v.localService ? " · al mòbil" : " · per internet"}${v.default ? " · per defecte" : ""}`;
+        info.appendChild(nom);
+        info.appendChild(det);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = "Escolta";
+        b.addEventListener("click", () => escolta(v, prova.frase));
+        fila.appendChild(info);
+        fila.appendChild(b);
+        bloc.appendChild(fila);
+      });
+      cont.appendChild(bloc);
+    });
+    const total = document.createElement("p");
+    total.className = "detall";
+    total.textContent = `Veus totals al mòbil: ${veus.length}.`;
+    cont.appendChild(total);
+  }
+
+  if ("speechSynthesis" in window && typeof speechSynthesis.addEventListener === "function") {
+    speechSynthesis.addEventListener("voiceschanged", pinta);
+  }
+  pinta();
+  setTimeout(pinta, 1000);
+</script>
+</body>
+</html>
