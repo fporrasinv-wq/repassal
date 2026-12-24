@@ -20,9 +20,9 @@ const VEU_LLENGUA = { cat: "ca-ES", cas: "es-ES", eng: "en-GB" };
 
 // Paraules per llegir els signes de les operacions de matemàtiques.
 const VEU_SIGNES = {
-  ca: { mes: "més", menys: "menys", igual: "és igual a", quant: "quant fa?", signeIgual: "igual", gran: "més gran que", petit: "més petit que" },
-  es: { mes: "más", menys: "menos", igual: "es igual a", quant: "¿cuánto es?", signeIgual: "igual", gran: "mayor que", petit: "menor que" },
-  en: { mes: "plus", menys: "minus", igual: "equals", quant: "what is it?", signeIgual: "equals", gran: "greater than", petit: "less than" }
+  ca: { mes: "més", menys: "menys", igual: "és igual a", quant: "quant fa?", seguent: "quin ve després?", signeIgual: "igual", gran: "més gran que", petit: "més petit que" },
+  es: { mes: "más", menys: "menos", igual: "es igual a", quant: "¿cuánto es?", seguent: "¿cuál va después?", signeIgual: "igual", gran: "mayor que", petit: "menor que" },
+  en: { mes: "plus", menys: "minus", igual: "equals", quant: "what is it?", seguent: "what comes next?", signeIgual: "equals", gran: "greater than", petit: "less than" }
 };
 
 let veusDelMobil = [];
@@ -74,7 +74,10 @@ function textPerLlegir(text, lang) {
   let t = String(text || "");
   t = t.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, " ");
   t = t.replace(/[«»"]/g, "");
-  t = t.replace(/_{2,}/g, " … ");
+  // Un buit al final d'una sèrie («2, 4, 6, __?») es llegeix com una pregunta;
+  // un buit al mig de la frase («She ___ happy»), com una pausa curta.
+  t = t.replace(/,?\s*_{2,}\s*\?\s*$/, `, ${s.seguent}`);
+  t = t.replace(/\s*_{2,}\s*/g, ", ");
   t = t.replace(/\s*=\s*\?\s*$/, `, ${s.quant}`);
   t = t.replace(/(\d)\s*\+\s*(?=\d)/g, `$1 ${s.mes} `);
   t = t.replace(/(\d)\s*[-−]\s*(?=\d)/g, `$1 ${s.menys} `);
