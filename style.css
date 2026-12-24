@@ -140,7 +140,10 @@ button {
 /* ---------- Properament ---------- */
 .properament { margin-top: 4px; }
 .properament-title { padding: 6px 20px 0; font-weight: 800; font-size: 1.05rem; color: var(--ink-light); }
-.properament-grid { padding-top: 10px; }
+.properament-grid { padding-top: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.properament-card { padding: 14px 6px; text-align: center; }
+.properament-card .name { font-size: 0.85rem; line-height: 1.2; }
+.properament-grid .properament-icon { font-size: 1.25rem; white-space: nowrap; height: 2rem; line-height: 2rem; }
 .properament-card { background: #EEF0F4; box-shadow: none; border-bottom: 5px solid #D5D9E2; }
 .properament-card .name { color: #6B7184; }
 .properament-icon { filter: grayscale(1); opacity: 0.55; animation: none; font-size: 1.8rem; }
@@ -350,11 +353,14 @@ button {
   font-family: inherit;
 }
 .curs-btn.selected { border-color: var(--blue); background: #ddf4ff; }
+/* Nivells: tres en una fila, tots de la mateixa alçada. */
+.nivell-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nivell-options .curs-btn { display: flex; flex-direction: column; justify-content: center; min-height: 64px; padding: 10px 4px; }
 .curs-btn-label { font-weight: 800; font-size: 0.95rem; }
 .curs-btn-sub { font-size: 0.78rem; color: var(--ink-light); font-weight: 600; margin-top: 2px; }
 
 /* ---------- Subject path (lesson map) ---------- */
-.path-header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
+.path-header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; position: sticky; top: 0; z-index: 10; background: var(--bg, #F7F8FC); box-shadow: 0 1px 0 rgba(14, 20, 66, 0.06); }
 
 .back-btn {
   background: var(--card);
@@ -747,13 +753,18 @@ body.visual-gran .mistake-item { padding: 12px 0; border-bottom-width: 2px; font
   line-height: 1;
 }
 
-/* Fulles de llorer (vides) */
-.laurel .blade { fill: #3FA34D; stroke: #25712F; stroke-width: 1; stroke-linejoin: round; }
-.laurel .vein { stroke: #BFE8B8; stroke-width: 1; fill: none; stroke-linecap: round; }
-.laurel .stem { stroke: #25712F; stroke-width: 1.6; fill: none; stroke-linecap: round; }
-.laurel.lost .blade { fill: #E1E4EC; stroke: #C3C8D6; }
-.laurel.lost .vein { stroke: #F4F5FA; }
-.laurel.lost .stem { stroke: #C3C8D6; }
+/* Vides (mussols d'Atena) */
+.vida .orelles { stroke: #7A5129; stroke-width: 1.6; stroke-linecap: round; fill: none; }
+.vida .cos { fill: #B07A45; stroke: #7A5129; stroke-width: 1; }
+.vida .panxa { fill: #E9C79A; }
+.vida .ull { fill: #fff; stroke: #7A5129; stroke-width: 0.8; }
+.vida .nina { fill: #0E1442; }
+.vida .bec { fill: #F2A33A; }
+.vida .ulls-tancats { stroke: #C3C8D6; stroke-width: 1.4; stroke-linecap: round; fill: none; }
+.vida.lost .orelles { stroke: #C3C8D6; }
+.vida.lost .cos { fill: #E1E4EC; stroke: #C3C8D6; }
+.vida.lost .panxa { fill: #F4F5FA; }
+.vida.lost .bec { fill: #C3C8D6; }
 
 /* Explicació del Professor Skhole abans de la lliçó */
 .intro-area { padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
@@ -765,9 +776,35 @@ body.visual-gran .mistake-item { padding: 12px 0; border-bottom-width: 2px; font
 .intro-text { font-size: 1.05rem; line-height: 1.45; }
 .intro-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; padding: 0 4px; }
 
+/* Explicació per passos (data/explicacions.js) */
+.expl-btn { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; background: var(--brand-soft); color: var(--brand-dark); border: 2px solid var(--brand); border-radius: 999px; padding: 5px 11px 5px 8px; font-weight: 800; font-size: 0.85rem; cursor: pointer; box-shadow: 0 3px 0 rgba(42,59,219,0.25); }
+.expl-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(42,59,219,0.25); }
+.expl-btn-ico { font-size: 1.05rem; line-height: 1; }
+.q-kicker-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.q-kicker-row .q-kicker { margin-bottom: 0; }
+.expl-open { color: var(--brand-dark); border-color: var(--brand); }
+.expl-header-title { flex: 1; font-weight: 800; color: var(--brand-dark); font-size: 1.05rem; }
+.expl-count { font-weight: 800; color: var(--ink-light); font-size: 0.95rem; }
+.expl-area { padding: 8px 16px 120px; display: flex; flex-direction: column; gap: 16px; }
+.expl-card { background: var(--card); border: 2px solid var(--border); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); touch-action: pan-y; }
+.expl-card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.expl-avatar { width: 56px; height: 56px; flex: 0 0 56px; border-radius: 50%; background: var(--brand-soft); border: 3px solid var(--brand); overflow: hidden; }
+.expl-kicker { font-size: 0.8rem; font-weight: 700; color: var(--ink-light); }
+.expl-title { font-size: 1.25rem; font-weight: 800; color: var(--night); line-height: 1.2; }
+.expl-text { font-size: 1.08rem; line-height: 1.5; }
+.expl-example { margin-top: 14px; background: #FFF8DC; border-left: 5px solid var(--gold); border-radius: 12px; padding: 12px 14px; font-size: 1.08rem; font-weight: 700; line-height: 1.6; white-space: pre-wrap; color: var(--night); }
+.expl-example.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 600; white-space: pre; overflow-x: auto; }
+.expl-dots { display: flex; justify-content: center; gap: 8px; }
+.expl-dot { width: 10px; height: 10px; border-radius: 50%; background: #d6d9e6; }
+.expl-dot.done { background: #9aa3e8; }
+.expl-dot.on { background: var(--brand); width: 26px; border-radius: 999px; }
+.bottom-bar-inner .expl-prev { flex: 0 0 auto; padding: 14px 16px; }
+
 /* Ratxa (columna grega) i suggeriments */
 .stat-pill .streak-col { vertical-align: middle; margin-right: 4px; }
 .feedback-box { padding: 12px 16px 0; }
+.inici-botons { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 16px 16px 0; }
+.inici-botons .btn { width: 100%; min-width: 0; padding-left: 8px; padding-right: 8px; }
 .prova-activa { margin: 0 16px 12px; padding: 6px 12px; border-radius: 10px; background: #EEF0FD; color: #2A3BDB; text-align: center; font-size: 0.8rem; font-weight: 700; }
 .avis-fi-prova { margin: 0 16px 14px; padding: 14px; border-radius: 20px; background: #EEF0FD; border: 2px solid #2A3BDB; display: flex; flex-direction: column; gap: 8px; color: #0E1442; }
 .avis-fi-titol { font-weight: 800; font-size: 1.05rem; }
@@ -781,24 +818,23 @@ body.visual-gran .mistake-item { padding: 12px 0; border-bottom-width: 2px; font
 .avis-ios-text { flex: 1; line-height: 1.35; }
 .avis-ios-btn { flex: none; padding: 8px 14px; }
 .feedback-btn { text-decoration: none; text-align: center; display: block; }
+/* Suggeriments: secundari (gris i més petit) perquè no competeixi amb els botons de joc. */
+.btn.feedback-btn { color: var(--ink-light); padding: 10px 16px; font-size: 0.85rem; }
 
 /* Professor Skhole a la pantalla de resultats */
 .results-img { height: 150px; width: auto; display: block; margin: 0 auto 4px; }
 .results-emoji { font-size: 2.2rem; line-height: 1; }
 body.visual-gran .mascot-box .mascot-img { width: 64px; height: 64px; }
 
-/* Camí cap a l'Acròpolis: turó de sorra amb el temple al cim */
+/* Camí cap a l'Acròpolis: camí empedrat fins al temple del cim */
 .path-acropolis { position: relative; background: linear-gradient(#E8EEFF 0%, #FFF6DC 70%); }
-.path-acropolis::before {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; top: 150px; bottom: 0;
-  background: linear-gradient(#EAD9AF, #F3E6C4);
-  clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
-  opacity: .75;
-  pointer-events: none;
-}
-.path-acropolis > * { position: relative; z-index: 1; }
+.cami-svg { position: absolute; left: 0; top: 0; pointer-events: none; }
+.carretera-vora { fill: none; stroke: #C9CCD6; stroke-width: 40; stroke-linecap: round; }
+.carretera { fill: none; stroke: #F7F5EF; stroke-width: 34; stroke-linecap: round; }
+.carretera.feta { stroke: #F6E7B8; }
+.carretera-junts { fill: none; stroke: #DAD6CB; stroke-width: 34; stroke-dasharray: 2 20; }
+.path-acropolis .lesson-label { background: rgba(255, 255, 255, 0.9); border-radius: 10px; padding: 2px 8px; max-width: 130px; }
+.path-acropolis > *:not(.cami-svg) { position: relative; z-index: 1; }
 .temple { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 26px; padding: 0 16px; }
 .temple-name { font-weight: 800; color: var(--night); margin-top: 4px; }
 .temple-sub { font-size: 0.85rem; color: var(--ink-light); font-weight: 600; max-width: 260px; }
@@ -807,3 +843,127 @@ body.visual-gran .mascot-box .mascot-img { width: 64px; height: 64px; }
 .walker-left { right: calc(50% + 52px); }
 .walker-right { left: calc(50% + 52px); }
 .lesson-wrap { position: relative; }
+
+/* Panell de pares (pares.js) */
+.pin-input { letter-spacing: 0.5em; text-align: center; font-size: 1.3rem; max-width: 160px; }
+.pin-nota { font-size: 0.85rem; color: var(--ink-light); margin: 4px 0 10px; }
+.parent-challenge-actions { flex-wrap: wrap; }
+.pares-title { flex: 1; font-weight: 800; color: var(--brand-dark); font-size: 1.05rem; }
+.pares-area { padding: 4px 16px 40px; display: flex; flex-direction: column; gap: 12px; max-width: 640px; margin: 0 auto; }
+.pares-buit { background: var(--brand-soft); color: var(--brand-dark); border-radius: 14px; padding: 12px 14px; font-weight: 700; }
+.pares-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pares-xifra { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 12px; }
+.pares-xifra-lbl { font-size: 0.75rem; font-weight: 800; color: var(--ink-light); text-transform: uppercase; letter-spacing: .03em; }
+.pares-xifra-val { font-size: 1.35rem; font-weight: 800; color: var(--night); margin: 2px 0; }
+.pares-xifra-sub { font-size: 0.78rem; color: var(--ink-light); }
+.pares-destacats { display: flex; flex-direction: column; gap: 8px; }
+.pares-destacat { display: flex; align-items: center; gap: 12px; background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 10px 12px; }
+.pares-destacat-ico { font-size: 1.6rem; }
+.pares-destacat-lbl { font-size: 0.75rem; font-weight: 800; color: var(--ink-light); text-transform: uppercase; }
+.pares-destacat-val { font-weight: 800; color: var(--night); }
+.pares-destacat-sub { font-size: 0.8rem; color: var(--ink-light); }
+.pares-h { margin: 10px 0 0; font-size: 1rem; color: var(--night); }
+.pares-materies { display: flex; flex-direction: column; gap: 8px; }
+.pares-materia { background: var(--card); border: 2px solid var(--border); border-radius: 14px; padding: 10px 12px; }
+.pares-materia-top { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+.pares-materia-nom { flex: 1; }
+.pares-materia-pct { color: var(--night); }
+.pares-barra { height: 10px; background: #eceef5; border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
+.pares-barra-ple { height: 100%; border-radius: 999px; }
+.pares-materia-info { font-size: 0.8rem; color: var(--ink-light); }
+.pares-fallades, .pares-llicons { display: flex; flex-direction: column; gap: 8px; }
+.pares-fallada { background: #FFF4F4; border-left: 4px solid var(--red); border-radius: 10px; padding: 8px 12px; }
+.pares-fallada-q { font-weight: 700; }
+.pares-fallada-info { font-size: 0.78rem; color: var(--ink-light); margin-top: 2px; }
+.pares-llico { display: flex; justify-content: space-between; gap: 10px; background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 8px 12px; font-size: 0.92rem; }
+.pares-llico-t { font-weight: 800; white-space: nowrap; }
+.pares-nota { font-size: 0.85rem; color: var(--ink-light); }
+.pares-obrir { display: flex; flex-direction: column; gap: 6px; }
+.pares-switch { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
+.pares-switch input { width: 22px; height: 22px; accent-color: var(--brand); }
+.pares-peu { margin-top: 10px; font-size: 0.8rem; color: var(--ink-light); display: flex; flex-direction: column; gap: 12px; }
+
+/* ---------- Logo de la capçalera ---------- */
+.topbar .brand.logo { gap: 10px; color: var(--brand); min-width: 0; }
+.logo-nom { display: inline-flex; align-items: baseline; font-weight: 800; font-size: 40px; line-height: 1; color: var(--brand); letter-spacing: 0; }
+.logo-ull { display: inline-block; position: relative; box-sizing: border-box; width: .58em; height: .58em; border-radius: 50%; border: .13em solid var(--brand); margin: 0 .02em; }
+.logo-ull span { position: absolute; width: .2em; height: .2em; border-radius: 50%; background: var(--gold); left: .08em; top: .06em; }
+@media (max-width: 370px) {
+  .logo-nom { font-size: 31px; }
+  .topbar { gap: 6px; padding-left: 12px; padding-right: 12px; }
+  .topbar .stat-pill { padding-left: 8px; padding-right: 8px; }
+}
+
+/* ---------- Perfils: «Qui juga avui?», «Nou perfil», «Perfil d'X» ---------- */
+.profile-card.current { border: 3px solid var(--ok); background: #EFFAF3; }
+.profile-card .profile-badge { display: inline-block; margin-top: 4px; color: #fff; background: var(--ok); }
+.profile-juga-btn {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 12px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 10px 12px;
+  box-shadow: 0 3px 0 var(--brand-dark);
+}
+.profile-juga-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--brand-dark); }
+.profile-card .profile-edit-btn { width: 42px; height: 42px; padding: 0; border: 2px solid var(--border); border-radius: 12px; background: var(--card); opacity: 1; }
+.perfils-accions { display: flex; flex-direction: column; gap: 10px; padding: 6px 20px 4px; }
+.afegeix-perfil-btn { border-style: dashed; }
+
+.pantalla-cap { position: sticky; top: 0; z-index: 10; background: var(--bg); }
+.pantalla-titol { flex: 1; font-weight: 800; font-size: 1.2rem; color: var(--night); }
+.camp-label { font-weight: 800; font-size: 0.95rem; margin: 14px 0 8px; }
+.camp-label:first-child { margin-top: 0; }
+.camp-nota { font-size: 0.85rem; color: var(--ink-light); text-align: center; margin-top: 6px; min-height: 1em; }
+.camp-nota:empty { display: none; }
+.camp-nota.info { text-align: left; background: #eef7ff; border-radius: 12px; padding: 10px 12px; margin-top: 14px; }
+.camp-boto { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+
+.esborra-zona { display: flex; justify-content: center; padding: 28px 20px 30px; }
+.esborra-perfil-btn {
+  background: var(--card);
+  color: #D93A3A;
+  border: 2px solid #F2B8B8;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 8px 14px;
+}
+.modal-fons { position: fixed; inset: 0; background: rgba(14, 20, 66, 0.45); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+.modal-caixa { background: var(--card); border-radius: 20px; padding: 22px 20px 18px; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+.modal-titol { font-weight: 800; font-size: 1.15rem; color: var(--night); }
+.modal-text { font-size: 0.95rem; color: var(--ink); margin-bottom: 6px; }
+.btn.btn-vermell { background: #D93A3A; box-shadow: 0 4px 0 #A82424; }
+
+/* ---------- Panell d'adults: pestanyes per perfil ---------- */
+.pares-pestanyes { display: flex; gap: 8px; padding: 0 16px 10px; overflow-x: auto; }
+.pares-pestanya { flex: none; border: 2px solid var(--border); background: var(--card); border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 0.95rem; color: var(--ink); }
+.pares-pestanya.on { border-color: var(--blue); background: #ddf4ff; color: #0a6ea8; }
+
+/* ---------- Icones pròpies (data/icones.js) ---------- */
+.icona-svg { display: inline-flex; width: 1.25em; height: 1.25em; vertical-align: middle; }
+.icona-svg svg { width: 100%; height: 100%; display: block; overflow: visible; }
+/* Al node del camí, la icona va dins un disc blanc perquè la taca de color
+   no es perdi sobre el fons de la matèria. */
+.lesson-node .icona-svg { width: 1.55em; height: 1.55em; padding: 0.14em; box-sizing: border-box; background: #fff; border-radius: 50%; }
+.path-title .icona-titol { width: 1.3em; height: 1.3em; margin-right: 2px; }
+.properament-grid .properament-icon .icona-svg { width: 1.6em; height: 1.6em; }
+.properament-modal-icon .icona-svg { width: 1.3em; height: 1.3em; }
+.stat-pill .icona-moneda { width: 1.35em; height: 1.35em; }
+
+/* La capçalera no s'ha de trepitjar mai: el logo no s'encongeix i, si no
+   hi cap tot (mòbil petit amb «Lliçons obertes»), les xifres baixen a una
+   segona línia, a la dreta. */
+.topbar { flex-wrap: wrap; row-gap: 8px; }
+.topbar .brand.logo { flex: none; }
+.topbar .stats-row { margin-left: auto; }
+@media (max-width: 420px) {
+  .stats-row { gap: 5px; }
+  .topbar .stat-pill { padding: 4px 7px; font-size: 0.88rem; }
+}
+@media (max-width: 370px) {
+  .logo-nom { font-size: 28px; }
+}

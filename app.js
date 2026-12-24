@@ -12,14 +12,50 @@ function skholeImg(cls, full) {
   return el("img", { class: cls, src: full ? "img/skhole.png" : "img/skhole-cap.png", alt: "Professor Skhole", draggable: "false" });
 }
 
-const MASCOT_MESSAGES = [
-  "Hola! Sóc el Professor Skhole!",
-  "Vinga, juguem junts!",
-  "Tu pots fer-ho molt bé!",
-  "Cada exercici suma skoleos!",
-  "Anem a aprendre jugant!",
-  "M'agrada molt jugar amb tu!"
+/* Frases del Professor Skhole a l'inici (triades per Tico el 17 de desembre).
+   La salutació depèn de l'hora; la ratxa i la lliçó que toca només surten
+   quan tenen sentit. En obrir l'app surt la salutació; després, a l'atzar. */
+const FRASES_FIXES = [
+  "Equivocar-se també és aprendre.",
+  "Sabies que «escola» ve del grec «skholé»? Volia dir temps lliure!",
+  "Als nens de l'antiga Grècia els feien escriure en tauletes de cera."
 ];
+
+function salutacioSkhole(nom, hora) {
+  if (hora >= 6 && hora < 14) return `Bon dia, ${nom}! Som-hi?`;
+  if (hora >= 14 && hora < 20) return `Bona tarda, ${nom}! Què aprenem avui?`;
+  if (hora >= 20 && hora < 22) return `Bon vespre, ${nom}! Una lliçó curteta abans de sopar?`;
+  return null;
+}
+
+function frasesSkhole() {
+  const frases = [];
+  const salutacio = profile ? salutacioSkhole(profile.name, new Date().getHours()) : null;
+  if (salutacio) frases.push(salutacio);
+  const avui = todayISO();
+  const ratxaViva = state.lastPlayISO === avui || state.lastPlayISO === addDaysISO(avui, -1);
+  if (ratxaViva && state.streak >= 2) frases.push(`Portes ${state.streak} dies seguits! Ets com un atleta d'Olímpia.`);
+  const materia = state.ultimaMateria && subjects.find((s) => s.id === state.ultimaMateria);
+  if (materia) {
+    const idx = materia.lessons.findIndex((l, i) => lessonProgress(l.key).stars === 0 && isLessonUnlocked(materia, i));
+    if (idx !== -1) frases.push(`Avui et toca ${materia.lessons[idx].title}. T'hi apuntes?`);
+  }
+  return { salutacio, totes: frases.concat(FRASES_FIXES) };
+}
+
+let fraseSkhole = null;
+let salutacioFeta = false;
+function triaFraseSkhole() {
+  const { salutacio, totes } = frasesSkhole();
+  if (salutacio && !salutacioFeta) {
+    salutacioFeta = true;
+    fraseSkhole = salutacio;
+    return;
+  }
+  const altres = totes.length > 1 ? totes.filter((f) => f !== fraseSkhole) : totes;
+  fraseSkhole = altres[Math.floor(Math.random() * altres.length)];
+}
+
 
 /* ---------------- Sound engine (Web Audio, sense fitxers externs) ---------------- */
 
@@ -222,6 +258,8 @@ function subjectsForCurs(curs, nivell) {
         key: lessonKeyFor(curs, materiaId, l.tema, lvl),
         title: l.tema,
         icon: l.icona,
+        lessonId: l.lessonId,
+        curs,
         questions: QUESTIONS.filter((q) => q.curs === curs && q.materia === materiaId && q.tema === l.tema && q.nivell === lvl)
       }));
     return { id: materiaId, name: meta.name, icon: meta.icon, color: meta.color, colorDark: meta.colorDark, lessons };
@@ -252,7 +290,7 @@ function stateKeyFor(profileId) {
 }
 
 function defaultGameState() {
-  return { xp: 0, streak: 0, lastPlayISO: null, lessons: {}, parentMode: false, qstats: {}, introsSeen: {} };
+  return { xp: 0, streak: 0, lastPlayISO: null, lessons: {}, obertes: {}, qstats: {}, introsSeen: {} };
 }
 
 function loadGameState(profileId) {
@@ -277,10 +315,9 @@ let state = defaultGameState();
 let subjects = [];
 let nav = { view: "profile-select" };
 let session = null;
-let mascotMsgIndex = Math.floor(Math.random() * MASCOT_MESSAGES.length);
 let newProfileDraft = { name: "", curs: primerCursObert(), nivell: "normal" };
-let editingProfileId = null;
-let parentChallenge = null;
+let editDraft = null; // { id, name, curs, nivell } mentre s'edita un perfil
+let confirmaEsborrar = false;
 
 function bootProfile() {
   const id = getCurrentProfileId();
@@ -318,7 +355,8 @@ function activateProfile(p, opts) {
     /* res */
   }
   if (!opts || opts.goHomeAfter !== false) {
-    mascotMsgIndex = Math.floor(Math.random() * MASCOT_MESSAGES.length);
+    fraseSkhole = null;
+    salutacioFeta = false;
     nav = { view: "home" };
   }
 }
@@ -343,98 +381,102 @@ function selectProfile(id) {
   render();
 }
 
-function toggleEditCurs(id) {
+/* Pantalla «Perfil d'X» (✏️): s'edita una còpia i només es desa amb
+   «Desa els canvis». És el mateix perfil: el progrés de cada curs i nivell
+   es guarda per separat i es retroba si s'hi torna. */
+function obreEditaPerfil(id) {
+  const p = getProfileById(id);
+  if (!p) return;
   playClick();
-  editingProfileId = editingProfileId === id ? null : id;
-  parentChallenge = null;
+  editDraft = { id: p.id, name: p.name, curs: p.curs, nivell: profileNivell(p) };
+  confirmaEsborrar = false;
+  nav = { view: "profile-edit", profileId: id };
   render();
+  window.scrollTo(0, 0);
 }
 
-function toggleParentChallenge(profileId) {
+function tornaAPerfils() {
   playClick();
-  if (parentChallenge && parentChallenge.profileId === profileId) {
-    parentChallenge = null;
-  } else {
-    parentChallenge = {
-      profileId,
-      a: 6 + Math.floor(Math.random() * 4),
-      b: 6 + Math.floor(Math.random() * 4),
-      input: "",
-      error: false
-    };
-  }
-  editingProfileId = null;
+  editDraft = null;
+  confirmaEsborrar = false;
+  nav = { view: "profile-select" };
   render();
+  window.scrollTo(0, 0);
 }
 
-function cancelParentChallenge() {
-  playClick();
-  parentChallenge = null;
-  render();
-}
-
-function submitParentChallenge() {
-  if (!parentChallenge) return;
-  const expected = parentChallenge.a * parentChallenge.b;
-  const given = parseInt(parentChallenge.input, 10);
-  if (given === expected) {
-    toggleParentModeForProfile(parentChallenge.profileId);
-    playComplete(false);
-    parentChallenge = null;
-  } else {
-    playWrong();
-    parentChallenge = {
-      profileId: parentChallenge.profileId,
-      a: 6 + Math.floor(Math.random() * 4),
-      b: 6 + Math.floor(Math.random() * 4),
-      input: "",
-      error: true
-    };
-  }
-  render();
-}
-
-function toggleParentModeForProfile(id) {
-  const st = loadGameState(id);
-  st.parentMode = !st.parentMode;
-  localStorage.setItem(stateKeyFor(id), JSON.stringify(st));
-  if (profile && profile.id === id) {
-    state.parentMode = st.parentMode;
-  }
-}
-
-function changeProfileCurs(id, newCurs) {
+function desaEditaPerfil() {
+  if (!editDraft) return;
+  const name = (editDraft.name || "").trim();
+  if (!name) return;
   const profiles = loadProfiles();
-  const p = profiles.find((x) => x.id === id);
-  if (!p || p.curs === newCurs || !cursObert(newCurs)) return;
-  p.curs = newCurs;
-  if (!isNivellAvailable(newCurs, profileNivell(p))) p.nivell = "normal";
+  const p = profiles.find((x) => x.id === editDraft.id);
+  if (!p) return tornaAPerfils();
+  p.name = name;
+  if (cursObert(editDraft.curs)) p.curs = editDraft.curs;
+  p.nivell = isNivellAvailable(p.curs, editDraft.nivell) ? editDraft.nivell : "normal";
   saveProfiles(profiles);
-  if (profile && profile.id === id) {
-    profile.curs = newCurs;
+  if (profile && profile.id === p.id) {
+    profile.name = p.name;
+    profile.curs = p.curs;
     profile.nivell = p.nivell;
-    subjects = subjectsForCurs(newCurs, profileNivell(profile));
-    applyCursVisual(newCurs);
+    subjects = subjectsForCurs(p.curs, profileNivell(p));
+    applyCursVisual(p.curs);
   }
-  editingProfileId = null;
+  editDraft = null;
   playComplete(false);
+  nav = { view: "profile-select" };
   render();
+  window.scrollTo(0, 0);
 }
 
+/* Esborra un perfil i tot el que l'app hi desa al dispositiu. */
+function esborraPerfil(id) {
+  const profiles = loadProfiles().filter((x) => x.id !== id);
+  saveProfiles(profiles);
+  try {
+    localStorage.removeItem(stateKeyFor(id));
+    const prefix = `skoleo_vull__${id}__`;
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith(prefix))
+      .forEach((k) => localStorage.removeItem(k));
+  } catch (e) {
+    /* res */
+  }
+  if (profile && profile.id === id) {
+    profile = null;
+    state = defaultGameState();
+    subjects = [];
+    setCurrentProfileId(null);
+  }
+  editDraft = null;
+  confirmaEsborrar = false;
+  playClick();
+  nav = { view: profiles.length ? "profile-select" : "profile-new" };
+  render();
+  window.scrollTo(0, 0);
+}
+
+/* Des de l'inici, quan proposa passar al nivell següent. */
 function changeProfileNivell(id, newNivell) {
   const profiles = loadProfiles();
   const p = profiles.find((x) => x.id === id);
-  if (!p || profileNivell(p) === newNivell) return;
-  if (!isNivellAvailable(p.curs, newNivell)) return;
+  if (!p || profileNivell(p) === newNivell || !isNivellAvailable(p.curs, newNivell)) return;
   p.nivell = newNivell;
   saveProfiles(profiles);
   if (profile && profile.id === id) {
     profile.nivell = newNivell;
     subjects = subjectsForCurs(profile.curs, newNivell);
   }
-  editingProfileId = null;
   playComplete(false);
   render();
+}
+
+function obreNouPerfil() {
+  playClick();
+  newProfileDraft = { name: "", curs: primerCursObert(), nivell: "normal" };
+  nav = { view: "profile-new" };
+  render();
+  window.scrollTo(0, 0);
 }
 
 function submitNewProfile() {
@@ -448,7 +490,7 @@ function submitNewProfile() {
 }
 
 function goHome() {
-  mascotMsgIndex = Math.floor(Math.random() * MASCOT_MESSAGES.length);
+  fraseSkhole = null;
   playClick();
   nav = { view: "home" };
   render();
@@ -489,7 +531,7 @@ function lessonProgress(lessonKey) {
 }
 
 function isLessonUnlocked(subject, idx) {
-  if (state.parentMode) return true;
+  if (state.obertes && state.obertes[subject.id]) return true;
   if (idx === 0) return true;
   const prev = subject.lessons[idx - 1];
   return lessonProgress(prev.key).stars > 0;
@@ -666,9 +708,117 @@ function startLesson(subjectId, lessonKey) {
 
 /* Explicació del Professor Skhole abans de la lliçó (data/intros.js). */
 function introKeyFor(subjectId, title) {
-  if (typeof INTROS === "undefined" || !profile) return null;
+  if (!profile) return null;
   const key = `${profile.curs}|${subjectId}|${title}`;
-  return INTROS[key] ? key : null;
+  if (explicacioDe(key)) return key;
+  return typeof INTROS !== "undefined" && INTROS[key] ? key : null;
+}
+
+/* Explicació per passos (data/explicacions.js). Si una lliçó en té,
+   la targeta d'inici mostra el resum i el botó «Explicació» obre els passos. */
+function explicacioDe(key) {
+  if (typeof EXPLICACIONS === "undefined" || !key) return null;
+  const e = EXPLICACIONS[key];
+  return e && Array.isArray(e.passos) && e.passos.length ? e : null;
+}
+
+function obreExplicacio(desDe) {
+  if (!session) return;
+  session.expl = { pas: 0, desDe };
+  playClick();
+  render();
+}
+
+function tancaExplicacio() {
+  if (!session || !session.expl) return;
+  const desDe = session.expl.desDe;
+  session.expl = null;
+  if (desDe === "intro") session.showIntro = true;
+  playClick();
+  render();
+}
+
+function canviaPas(delta) {
+  const e = session && session.expl && explicacioDe(session.introKey);
+  if (!e) return;
+  const nou = session.expl.pas + delta;
+  if (nou < 0 || nou >= e.passos.length) return;
+  session.expl.pas = nou;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function acabaExplicacio() {
+  if (!session || !session.expl) return;
+  const desDe = session.expl.desDe;
+  session.expl = null;
+  if (desDe === "intro") closeIntro();
+  else {
+    playClick();
+    render();
+  }
+}
+
+function renderExplicacio() {
+  const e = explicacioDe(session.introKey);
+  const subject = getSubject(session.subjectId);
+  const lesson = subject && subject.lessons.find((l) => l.key === session.lessonKey);
+  const n = e.passos.length;
+  const i = Math.min(session.expl.pas, n - 1);
+  const pas = e.passos[i];
+  const ultim = i === n - 1;
+  const desDeIntro = session.expl.desDe === "intro";
+
+  const wrap = el("div", { class: "expl-screen" });
+  wrap.appendChild(
+    el("div", { class: "lesson-header" }, [
+      el("button", { class: "back-btn", title: "Tanca l'explicació", onclick: tancaExplicacio }, "✕"),
+      el("div", { class: "expl-header-title" }, "📖 Explicació"),
+      el("div", { class: "expl-count" }, `${i + 1} / ${n}`)
+    ])
+  );
+
+  const card = el("div", { class: "expl-card pop" }, [
+    el("div", { class: "expl-card-top" }, [
+      el("div", { class: "expl-avatar" }, skholeImg("intro-img")),
+      el("div", {}, [
+        el("div", { class: "expl-kicker" }, lesson ? lesson.title : ""),
+        el("div", { class: "expl-title" }, pas.titol)
+      ])
+    ]),
+    el("div", { class: "expl-text" }, pas.text),
+    pas.exemple ? el("div", { class: `expl-example ${pas.mono ? "mono" : ""}` }, pas.exemple) : null
+  ]);
+  // Lliscar el dit cap a l'esquerra o la dreta també canvia de pas.
+  let x0 = null;
+  card.addEventListener("touchstart", (ev) => { x0 = ev.touches[0].clientX; }, { passive: true });
+  card.addEventListener("touchend", (ev) => {
+    if (x0 === null) return;
+    const dx = ev.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (dx < -50) canviaPas(1);
+    else if (dx > 50) canviaPas(-1);
+  });
+
+  const punts = el(
+    "div",
+    { class: "expl-dots" },
+    e.passos.map((_, k) => el("span", { class: `expl-dot ${k === i ? "on" : ""} ${k < i ? "done" : ""}` }))
+  );
+
+  wrap.appendChild(el("div", { class: "expl-area" }, [card, punts]));
+
+  wrap.appendChild(
+    el("div", { class: "bottom-bar" }, [
+      el("div", { class: "bottom-bar-inner" }, [
+        el("button", { class: "btn btn-outline expl-prev", disabled: i === 0 ? "true" : undefined, onclick: () => canviaPas(-1) }, "‹ Enrere"),
+        ultim
+          ? el("button", { class: "btn btn-primary btn-full", onclick: acabaExplicacio }, desDeIntro ? "Comencem!" : "Torna a la pregunta")
+          : el("button", { class: "btn btn-primary btn-full", onclick: () => canviaPas(1) }, "Següent ›")
+      ])
+    ])
+  );
+  return wrap;
 }
 
 function closeIntro() {
@@ -682,14 +832,15 @@ function closeIntro() {
 }
 
 function renderIntro() {
+  const expl = explicacioDe(session.introKey);
   const subject = getSubject(session.subjectId);
   const lesson = subject && subject.lessons.find((l) => l.key === session.lessonKey);
   const wrap = el("div", {});
   wrap.appendChild(
     el("div", { class: "lesson-header" }, [
-      el("button", { class: "back-btn", onclick: () => { const sid = session.subjectId; session = null; sid ? openSubject(sid) : goHome(); } }, "✕"),
+      el("button", { class: "back-btn", onclick: surtDeLaLliço }, "✕"),
       el("div", { class: "bar-track" }, [el("div", { class: "bar-fill", style: "width:0%" })]),
-      laurelHearts(session.hearts)
+      videsIcones(session.hearts)
     ])
   );
   wrap.appendChild(
@@ -698,26 +849,32 @@ function renderIntro() {
       el("div", { class: "intro-card pop" }, [
         el("div", { class: "intro-avatar" }, skholeImg("intro-img")),
         el("div", { class: "intro-who" }, "Professor Skhole t'explica"),
-        el("div", { class: "intro-text" }, INTROS[session.introKey])
+        el("div", { class: "intro-text" }, expl ? expl.resum : INTROS[session.introKey])
       ]),
-      el("button", { class: "btn btn-primary btn-full", onclick: closeIntro }, "Entesos, comencem!")
+      expl
+        ? el("button", { class: "btn btn-outline btn-full expl-open", onclick: () => obreExplicacio("intro") }, `📖 Veure l'explicació (${expl.passos.length} passos)`)
+        : null,
+      el("button", { class: "btn btn-primary btn-full", onclick: closeIntro }, expl ? "Comencem!" : "Entesos, comencem!")
     ])
   );
   return wrap;
 }
 
-/* Vides: fulles de llorer (les perdudes, en gris). */
-function laurelHearts(n) {
-  // Fulla de llorer: llarga, punxeguda per dos extrems, lleugerament inclinada, amb tija i nervis.
-  const leaf = (lost) =>
-    `<svg class="laurel${lost ? " lost" : ""}" viewBox="0 0 24 28" width="24" height="28" aria-hidden="true">` +
-    `<g transform="rotate(18 12 14)">` +
-    `<path class="blade" d="M12 1.5C17.2 7 17.8 16 12 24.5 6.2 16 6.8 7 12 1.5z"/>` +
-    `<path class="stem" d="M12 24.5V27.5"/>` +
-    `<path class="vein" d="M12 4.5V24M12 9l-3.6-2.6M12 9l3.6-2.6M12 14l-4.6-3M12 14l4.6-3M12 19l-4-2.6M12 19l4-2.6"/>` +
-    `</g></svg>`;
+/* Vides: mussols d'Atena (els perduts s'adormen i queden en gris). */
+function videsIcones(n) {
+  const mussol = (lost) =>
+    `<svg class="vida${lost ? " lost" : ""}" viewBox="0 0 24 28" width="24" height="28" aria-hidden="true">` +
+    `<path class="orelles" d="M5 6l2.5 3M19 6l-2.5 3"/>` +
+    `<ellipse class="cos" cx="12" cy="16.5" rx="8" ry="10"/>` +
+    `<ellipse class="panxa" cx="12" cy="20" rx="4.6" ry="5.4"/>` +
+    (lost
+      ? `<path class="ulls-tancats" d="M6.5 13.3h4M13.5 13.3h4"/>`
+      : `<circle class="ull" cx="8.6" cy="12.8" r="3"/><circle class="ull" cx="15.4" cy="12.8" r="3"/>` +
+        `<circle class="nina" cx="8.9" cy="13" r="1.4"/><circle class="nina" cx="15.1" cy="13" r="1.4"/>`) +
+    `<path class="bec" d="M11 15.6l1 1.6 1-1.6z"/>` +
+    `</svg>`;
   let html = "";
-  for (let i = 0; i < 5; i++) html += leaf(i >= n);
+  for (let i = 0; i < 5; i++) html += mussol(i >= n);
   return el("div", { class: "hearts", role: "img", "aria-label": `${n} vides`, html });
 }
 
@@ -1004,8 +1161,51 @@ function nextQuestion() {
   }
 }
 
+/* Temps d'ús per al panell de pares (pares.js). Es compta el temps des que
+   s'obre una lliçó o un repàs fins que s'acaba o se surt, amb un màxim de
+   30 minuts per si el mòbil es queda obert. */
+const TEMPS_MAX_S = 30 * 60;
+
+function registraTemps(acabada) {
+  if (!session || !session.t0 || session.tempsDesat) return;
+  session.tempsDesat = true;
+  const s = Math.min(TEMPS_MAX_S, Math.max(0, Math.round((Date.now() - session.t0) / 1000)));
+  if (!s) return;
+  if (!state.temps) state.temps = { total: 0, dies: {}, materies: {}, des: todayISO() };
+  const t = state.temps;
+  const avui = todayISO();
+  t.total = (t.total || 0) + s;
+  t.dies = t.dies || {};
+  t.dies[avui] = (t.dies[avui] || 0) + s;
+  const limit = addDaysISO(avui, -90);
+  Object.keys(t.dies).forEach((d) => {
+    if (d < limit) delete t.dies[d];
+  });
+  if (session.subjectId) {
+    t.materies = t.materies || {};
+    t.materies[session.subjectId] = (t.materies[session.subjectId] || 0) + s;
+  }
+  if (acabada && session.lessonKey && !session.isRepas) {
+    if (!state.tempsLlicons) state.tempsLlicons = {};
+    const l = state.tempsLlicons[session.lessonKey] || { s: 0, n: 0 };
+    l.s += s;
+    l.n += 1;
+    state.tempsLlicons[session.lessonKey] = l;
+  }
+  saveGameState();
+}
+
+function surtDeLaLliço() {
+  if (!session) return;
+  const sid = session.subjectId;
+  registraTemps(false);
+  session = null;
+  sid ? openSubject(sid) : goHome();
+}
+
 function finishLesson(opts) {
   const outOfHearts = !!(opts && opts.outOfHearts);
+  registraTemps(!outOfHearts);
   const answeredCount = outOfHearts ? session.idx : session.queue.length;
   const total = session.queue.length;
   const accuracy = total ? session.correctCount / total : 0;
@@ -1022,6 +1222,7 @@ function finishLesson(opts) {
     if (stars === 3) xpEarned += 20;
 
     const prev = lessonProgress(session.lessonKey);
+    state.ultimaMateria = session.subjectId;
     state.lessons[session.lessonKey] = {
       stars: Math.max(prev.stars, stars),
       bestAccuracy: Math.max(prev.bestAccuracy, accuracy),
@@ -1069,14 +1270,44 @@ function resetProgress() {
 
 /* ---------------- Rendering ---------------- */
 
+let vistaAnterior = null;
+let camiMateria = null;
+
 function render() {
+  const entraAlCami = nav.view === "path" && (vistaAnterior !== "path" || camiMateria !== nav.subjectId);
+  // En canviar de pantalla (per exemple, de la lliçó a l'inici) es comença
+  // per dalt. El camí té el seu propi desplaçament, més avall.
+  const canviaVista = vistaAnterior !== nav.view;
+  vistaAnterior = nav.view;
+  camiMateria = nav.subjectId;
   root.innerHTML = "";
   if (nav.view === "profile-select") root.appendChild(renderProfileSelect());
+  else if (nav.view === "profile-new") root.appendChild(renderNouPerfil());
+  else if (nav.view === "profile-edit") root.appendChild(renderEditaPerfil());
+  else if (nav.view === "pares-pin") root.appendChild(renderParesPin());
   else if (nav.view === "home") root.appendChild(renderHome());
   else if (nav.view === "path") root.appendChild(renderPath());
   else if (nav.view === "lesson") root.appendChild(renderLesson());
   else if (nav.view === "results") root.appendChild(renderResults());
+  else if (nav.view === "pares") root.appendChild(renderPares());
 
+  if (canviaVista && nav.view !== "path") window.scrollTo(0, 0);
+
+  if (nav.view === "path") {
+    requestAnimationFrame(() => {
+      dibuixaCami();
+      if (!entraAlCami) return;
+      // El camí puja de baix a dalt: en entrar, es mostra la lliçó que toca
+      // (on és Skhole), no el temple. Si ja estan totes fetes, el temple.
+      const seguent = document.querySelector(".lesson-node.next");
+      if (seguent) seguent.scrollIntoView({ block: "center" });
+      else if (!document.querySelector(".temple.reached")) {
+        const nodes = document.querySelectorAll(".lesson-node");
+        if (nodes.length) nodes[nodes.length - 1].scrollIntoView({ block: "center" });
+      } else window.scrollTo(0, 0);
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(dibuixaCami);
+  }
   requestAnimationFrame(() => {
     const input = document.getElementById("fill-input") || document.getElementById("profile-name-input");
     if (input) input.focus();
@@ -1098,6 +1329,36 @@ function el(tag, attrs = {}, children = []) {
     node.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
   });
   return node;
+}
+
+/* ---------------- Icones pròpies (data/icones.js) ---------------- */
+
+/* Torna l'element de la icona: l'SVG propi si n'hi ha, si no l'emoji de
+   data/meta.js. Els SVG són estàtics i escrits per nosaltres. */
+function iconaEl(svg, emoji, classe = "") {
+  if (svg) return el("span", { class: `icona-svg ${classe}`.trim(), "aria-hidden": "true", html: svg });
+  return document.createTextNode(emoji || "");
+}
+function iconaMateria(subject, classe) {
+  const svg = typeof ICONES_MATERIA !== "undefined" ? ICONES_MATERIA[subject.id] : null;
+  return iconaEl(svg, subject.icon, classe);
+}
+function iconaLlico(lesson) {
+  const perCurs = typeof ICONES_LLICO !== "undefined" ? ICONES_LLICO[lesson.curs] : null;
+  return iconaEl(perCurs ? perCurs[lesson.lessonId] : null, lesson.icon);
+}
+function iconaPropera(f) {
+  const svg = typeof ICONES_PROPERAMENT !== "undefined" ? ICONES_PROPERAMENT[f.id] : null;
+  return iconaEl(svg, f.icona);
+}
+
+/* ---------------- Logo (tauler «Logo B · Ulls al nom» del disseny) ---------------- */
+
+/* «Skoleo» amb les dues «o» com a ulls de mussol (nina daurada). Triat per
+   Tico el 17 de desembre: sense icona, perquè la capçalera no quedi plena. */
+function logoSkoleo() {
+  const ull = '<span class="logo-ull" aria-hidden="true"><span></span></span>';
+  return el("div", { class: "brand logo", role: "img", "aria-label": "Skoleo" }, [el("span", { class: "logo-nom", html: `Sk${ull}le${ull}` })]);
 }
 
 /* ---------------- Pantalla: selecció de perfil ---------------- */
@@ -1210,176 +1471,200 @@ function avisInstallarIOS() {
   ]);
 }
 
+/* Botons de curs i de nivell, compartits per «Nou perfil» i «Perfil d'X». */
+function triaCursINivell(draft) {
+  return [
+    el("div", { class: "camp-label" }, "Quin curs fa?"),
+    el(
+      "div",
+      { class: "curs-options" },
+      cursosAmbProperament().map(({ c, actiu }) =>
+        cursButton(c, actiu, draft.curs === c.id, () => {
+          draft.curs = c.id;
+          if (!isNivellAvailable(c.id, draft.nivell)) draft.nivell = "normal";
+          render();
+        })
+      )
+    ),
+    el("div", { class: "camp-label" }, "Quin nivell?"),
+    el(
+      "div",
+      { class: "curs-options nivell-options" },
+      NIVELLS.map((n) => {
+        const available = isNivellAvailable(draft.curs, n.id);
+        return el(
+          "button",
+          {
+            class: `curs-btn ${draft.nivell === n.id ? "selected" : ""} ${available ? "" : "disabled"}`,
+            disabled: available ? undefined : "true",
+            onclick: () => { draft.nivell = n.id; render(); }
+          },
+          [el("div", { class: "curs-btn-label" }, n.label), !available ? el("div", { class: "curs-btn-sub" }, "Aviat") : null]
+        );
+      })
+    )
+  ];
+}
+
+function capcaleraAmbTornar(titol, onBack) {
+  return el("div", { class: "lesson-header pantalla-cap" }, [
+    onBack ? el("button", { class: "back-btn", title: "Torna", onclick: onBack }, "←") : null,
+    el("div", { class: "pantalla-titol" }, titol)
+  ]);
+}
+
+/* Pantalla 1: «Qui juga avui?». Només per triar qui juga. */
 function renderProfileSelect() {
-  const wrap = el("div", { class: "profile-screen" });
   const profiles = loadProfiles();
+  if (!profiles.length) return renderNouPerfil();
+  const wrap = el("div", { class: "profile-screen" });
 
   wrap.appendChild(
     el("div", { class: "topbar" }, [
-      el("div", { class: "brand" }, "Skoleo"),
+      logoSkoleo(),
       el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
     ])
   );
-
-  wrap.appendChild(
-    el("div", { class: "hero" }, [
-      el("h1", {}, profiles.length ? "Qui juga avui?" : "Benvingut o benvinguda!"),
-      el("p", {}, "Tria el teu perfil o crea'n un de nou")
-    ])
-  );
-  const avisProva = provaActivaAvis();
-  if (avisProva) wrap.appendChild(avisProva);
+  wrap.appendChild(el("div", { class: "hero" }, [el("h1", {}, "Qui juga avui?")]));
   const avisIOS = avisInstallarIOS();
   if (avisIOS) wrap.appendChild(avisIOS);
   const codiProva = demanaCodiProva();
   if (codiProva) wrap.appendChild(codiProva);
 
-  if (profile) {
+  wrap.appendChild(
+    el("div", { class: "mascot-box" }, [skholeImg("mascot-img"), el("div", { class: "mascot-text" }, "Toca el teu perfil per començar a jugar.")])
+  );
+
+  const list = el("div", { class: "profile-list" });
+  profiles.forEach((p) => {
+    const info = cursInfo(p.curs);
+    const isCurrent = profile && profile.id === p.id;
+    list.appendChild(
+      el("div", { class: `profile-card ${isCurrent ? "current" : ""}` }, [
+        el("button", { class: "profile-card-main", onclick: () => selectProfile(p.id) }, [
+          el("div", { class: "profile-avatar" }, "🧒"),
+          el("div", { class: "profile-info" }, [
+            el("div", { class: "profile-name" }, p.name),
+            el("div", { class: "profile-curs" }, `${info.label} · ${nivellInfo(profileNivell(p)).label}`),
+            isCurrent ? el("div", { class: "profile-badge" }, "Jugant ara") : null
+          ])
+        ]),
+        el("button", { class: "profile-edit-btn", title: `Edita el perfil de ${p.name}`, "aria-label": `Edita el perfil de ${p.name}`, onclick: () => obreEditaPerfil(p.id) }, "✏️"),
+        el("button", { class: "profile-juga-btn", onclick: () => selectProfile(p.id) }, "▶ Juga")
+      ])
+    );
+  });
+  wrap.appendChild(list);
+
+  wrap.appendChild(
+    el("div", { class: "perfils-accions" }, [
+      el("button", { class: "btn btn-outline btn-full afegeix-perfil-btn", onclick: obreNouPerfil }, "➕ Afegeix un perfil"),
+      el("button", { class: "btn btn-outline btn-full", onclick: () => obrePinParesPantalla() }, `👪 ${NOM_PANELL}`)
+    ])
+  );
+  wrap.appendChild(el("div", { class: "feedback-box" }, feedbackButton()));
+  return wrap;
+}
+
+/* Pantalla 2: «Nou perfil». El botó només s'activa amb un nom. */
+function renderNouPerfil() {
+  const hiHaPerfils = loadProfiles().length > 0;
+  const wrap = el("div", { class: "profile-screen" });
+  if (hiHaPerfils) {
+    wrap.appendChild(capcaleraAmbTornar("Nou perfil", tornaAPerfils));
+  } else {
     wrap.appendChild(
-      el("div", { class: "mascot-box" }, [
-        skholeImg("mascot-img"),
-        el("div", { class: "mascot-text" }, `Ara mateix jugaves com a ${profile.name}. Pots seguir o canviar de perfil.`)
+      el("div", { class: "topbar" }, [
+        logoSkoleo(),
+        el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
+      ])
+    );
+    wrap.appendChild(el("div", { class: "hero" }, [el("h1", {}, "Benvingut o benvinguda!"), el("p", {}, "Crea el teu perfil per començar.")]));
+    const avisIOS = avisInstallarIOS();
+    if (avisIOS) wrap.appendChild(avisIOS);
+    const codiProva = demanaCodiProva();
+    if (codiProva) wrap.appendChild(codiProva);
+  }
+  const boto = el(
+    "button",
+    { class: "btn btn-primary btn-full", id: "comenca-btn", onclick: submitNewProfile, disabled: newProfileDraft.name.trim() ? undefined : "true" },
+    "Comença a jugar"
+  );
+  const nota = el("div", { class: "camp-nota", id: "comenca-nota" }, newProfileDraft.name.trim() ? "" : "El botó s'activa quan escrius el nom.");
+  wrap.appendChild(
+    el("div", { class: "new-profile-box" }, [
+      el("div", { class: "camp-label" }, "Com es diu?"),
+      el("input", {
+        id: "profile-name-input",
+        class: "profile-input",
+        type: "text",
+        maxlength: "24",
+        placeholder: "Nom del nen o la nena",
+        value: newProfileDraft.name,
+        oninput: (e) => {
+          newProfileDraft.name = e.target.value;
+          const ple = !!newProfileDraft.name.trim();
+          if (ple) boto.removeAttribute("disabled");
+          else boto.setAttribute("disabled", "true");
+          nota.textContent = ple ? "" : "El botó s'activa quan escrius el nom.";
+        },
+        onkeydown: (e) => { if (e.key === "Enter") submitNewProfile(); }
+      }),
+      ...triaCursINivell(newProfileDraft),
+      el("div", { class: "camp-boto" }, [boto, nota])
+    ])
+  );
+  if (!hiHaPerfils) wrap.appendChild(el("div", { class: "feedback-box" }, feedbackButton()));
+  return wrap;
+}
+
+/* Pantalla 3: «Perfil d'X» (✏️): nom, curs i nivell del mateix perfil + esborrar. */
+function renderEditaPerfil() {
+  const p = getProfileById(nav.profileId);
+  if (!p || !editDraft || editDraft.id !== p.id) {
+    nav = { view: "profile-select" };
+    return renderProfileSelect();
+  }
+  const wrap = el("div", { class: "profile-screen" });
+  wrap.appendChild(capcaleraAmbTornar(`Perfil d${/^[aeiouàèéíòóúh]/i.test(p.name) ? "'" : "e "}${p.name}`, tornaAPerfils));
+  const desa = el("button", { class: "btn btn-primary btn-full", onclick: desaEditaPerfil, disabled: editDraft.name.trim() ? undefined : "true" }, "Desa els canvis");
+  wrap.appendChild(
+    el("div", { class: "new-profile-box" }, [
+      el("div", { class: "camp-label" }, "Nom"),
+      el("input", {
+        id: "profile-name-input",
+        class: "profile-input",
+        type: "text",
+        maxlength: "24",
+        value: editDraft.name,
+        oninput: (e) => {
+          editDraft.name = e.target.value;
+          if (editDraft.name.trim()) desa.removeAttribute("disabled");
+          else desa.setAttribute("disabled", "true");
+        }
+      }),
+      ...triaCursINivell(editDraft),
+      el("div", { class: "camp-nota info" }, "És el mateix perfil: no se'n crea cap de nou. El progrés de cada nivell es guarda; si tornes a Normal, el retrobes."),
+      el("div", { class: "camp-boto" }, [desa, el("button", { class: "btn btn-outline btn-full", onclick: tornaAPerfils }, "Cancel·la")])
+    ])
+  );
+  wrap.appendChild(
+    el("div", { class: "esborra-zona" }, [
+      el("button", { class: "esborra-perfil-btn", onclick: () => { playClick(); confirmaEsborrar = true; render(); } }, "🗑️ Esborra aquest perfil")
+    ])
+  );
+  if (confirmaEsborrar) {
+    wrap.appendChild(
+      el("div", { class: "modal-fons", onclick: (e) => { if (e.target === e.currentTarget) { confirmaEsborrar = false; render(); } } }, [
+        el("div", { class: "modal-caixa", role: "dialog", "aria-modal": "true" }, [
+          el("div", { class: "modal-titol" }, `Esborrar el perfil d${/^[aeiouàèéíòóúh]/i.test(p.name) ? "'" : "e "}${p.name}?`),
+          el("div", { class: "modal-text" }, "Se n'esborrarà tot el progrés: lliçons, estrelles, skoleos i estadístiques. No es pot desfer."),
+          el("button", { class: "btn btn-danger btn-full btn-vermell", onclick: () => esborraPerfil(p.id) }, "Sí, esborra'l"),
+          el("button", { class: "btn btn-outline btn-full", onclick: () => { playClick(); confirmaEsborrar = false; render(); } }, "No, torna enrere")
+        ])
       ])
     );
   }
-
-  if (profiles.length > 0) {
-    const list = el("div", { class: "profile-list" });
-    profiles.forEach((p) => {
-      const info = cursInfo(p.curs);
-      const isCurrent = profile && profile.id === p.id;
-      const isEditing = editingProfileId === p.id;
-      const isChallenging = parentChallenge && parentChallenge.profileId === p.id;
-      const parentModeOn = loadGameState(p.id).parentMode;
-      const card = el("div", { class: `profile-card ${isCurrent ? "current" : ""}` }, [
-        el(
-          "button",
-          { class: "profile-card-main", onclick: () => selectProfile(p.id) },
-          [
-            el("div", { class: "profile-avatar" }, "🧒"),
-            el("div", { class: "profile-info" }, [
-              el("div", { class: "profile-name" }, p.name),
-              el("div", { class: "profile-curs" }, `${info.label} · ${info.edat} · ${nivellInfo(profileNivell(p)).label}`)
-            ]),
-            isCurrent ? el("div", { class: "profile-badge" }, "Actiu") : null
-          ]
-        ),
-        el("button", { class: "profile-edit-btn", title: "Canvia el curs", onclick: () => toggleEditCurs(p.id) }, "✏️"),
-        el(
-          "button",
-          {
-            class: `profile-edit-btn parent-mode-btn ${parentModeOn ? "active" : ""}`,
-            title: "Mode pares",
-            onclick: () => toggleParentChallenge(p.id)
-          },
-          "👪"
-        )
-      ]);
-      list.appendChild(card);
-      if (isChallenging) {
-        list.appendChild(
-          el("div", { class: "curs-edit-box parent-challenge-box" }, [
-            el(
-              "div",
-              { class: "curs-edit-label" },
-              `Per ${parentModeOn ? "desactivar" : "activar"} el Mode pares de ${p.name}, resol: ${parentChallenge.a} × ${parentChallenge.b} = ?`
-            ),
-            el("input", {
-              class: "profile-input parent-challenge-input",
-              type: "number",
-              inputmode: "numeric",
-              value: parentChallenge.input,
-              oninput: (e) => { parentChallenge.input = e.target.value; },
-              onkeydown: (e) => { if (e.key === "Enter") submitParentChallenge(); }
-            }),
-            parentChallenge.error ? el("div", { class: "parent-challenge-error" }, "No és correcte. Torna-ho a provar.") : null,
-            el("div", { class: "parent-challenge-actions" }, [
-              el("button", { class: "btn btn-primary", onclick: submitParentChallenge }, "Comprova"),
-              el("button", { class: "reset-link", onclick: cancelParentChallenge }, "Cancel·la")
-            ])
-          ])
-        );
-      }
-      if (isEditing) {
-        list.appendChild(
-          el("div", { class: "curs-edit-box" }, [
-            el("div", { class: "curs-edit-label" }, `Quin curs fa ${p.name} ara?`),
-            el(
-              "div",
-              { class: "curs-options" },
-              cursosAmbProperament().map(({ c, actiu }) =>
-                cursButton(c, actiu, p.curs === c.id, () => changeProfileCurs(p.id, c.id))
-              )
-            ),
-            el("div", { class: "curs-edit-label nivell-edit-label" }, "Quin nivell de dificultat?"),
-            el(
-              "div",
-              { class: "curs-options" },
-              NIVELLS.map((n) => {
-                const available = isNivellAvailable(p.curs, n.id);
-                return el(
-                  "button",
-                  {
-                    class: `curs-btn ${profileNivell(p) === n.id ? "selected" : ""} ${available ? "" : "disabled"}`,
-                    disabled: available ? undefined : "true",
-                    onclick: () => changeProfileNivell(p.id, n.id)
-                  },
-                  [el("div", { class: "curs-btn-label" }, n.label), !available ? el("div", { class: "curs-btn-sub" }, "Aviat") : null]
-                );
-              })
-            )
-          ])
-        );
-      }
-    });
-    wrap.appendChild(list);
-  }
-
-  const form = el("div", { class: "new-profile-box" }, [
-    el("h3", {}, "➕ Nou perfil"),
-    el("input", {
-      id: "profile-name-input",
-      class: "profile-input",
-      type: "text",
-      maxlength: "24",
-      placeholder: "Nom del nen o la nena",
-      value: newProfileDraft.name,
-      oninput: (e) => { newProfileDraft.name = e.target.value; },
-      onkeydown: (e) => { if (e.key === "Enter") submitNewProfile(); }
-    }),
-    el(
-      "div",
-      { class: "curs-options" },
-      cursosAmbProperament().map(({ c, actiu }) =>
-        cursButton(c, actiu, newProfileDraft.curs === c.id, () => {
-          newProfileDraft.curs = c.id;
-          if (!isNivellAvailable(c.id, newProfileDraft.nivell)) newProfileDraft.nivell = "normal";
-          render();
-        })
-      )
-    ),
-    el("div", { class: "curs-edit-label nivell-edit-label" }, "Nivell de dificultat"),
-    el(
-      "div",
-      { class: "curs-options" },
-      NIVELLS.map((n) => {
-        const available = isNivellAvailable(newProfileDraft.curs, n.id);
-        return el(
-          "button",
-          {
-            class: `curs-btn ${newProfileDraft.nivell === n.id ? "selected" : ""} ${available ? "" : "disabled"}`,
-            disabled: available ? undefined : "true",
-            onclick: () => { newProfileDraft.nivell = n.id; render(); }
-          },
-          [el("div", { class: "curs-btn-label" }, n.label), !available ? el("div", { class: "curs-btn-sub" }, "Aviat") : null]
-        );
-      })
-    ),
-    el("button", { class: "btn btn-primary btn-full", onclick: submitNewProfile }, "Comença a jugar")
-  ]);
-  wrap.appendChild(form);
-  wrap.appendChild(el("div", { class: "feedback-box" }, feedbackButton()));
-
   return wrap;
 }
 
@@ -1405,9 +1690,9 @@ function streakColumn(days) {
 
 function renderTopStats() {
   return el("div", { class: "stats-row" }, [
-    state.parentMode ? el("div", { class: "stat-pill parent-mode-badge", title: "Mode pares actiu: totes les lliçons desbloquejades" }, "👪 Mode pares") : null,
+    Object.keys(state.obertes || {}).length ? el("div", { class: "stat-pill parent-mode-badge", title: "S'han obert totes les lliçons d'alguna assignatura des del Panell d'adults", "aria-label": "Lliçons obertes des del Panell d'adults" }, "👪") : null,
     el("div", { class: "stat-pill", title: "Ratxa de dies", html: `${streakColumn(state.streak)}<span>${state.streak}</span>` }),
-    el("div", { class: "stat-pill", title: "skoleos" }, [el("span", { class: "skoleo-coin" }, "S"), ` ${state.xp}`]),
+    el("div", { class: "stat-pill", title: "skoleos" }, [(typeof ICONA_MONEDA !== "undefined" ? iconaEl(ICONA_MONEDA, "", "icona-moneda") : el("span", { class: "skoleo-coin" }, "S")), ` ${state.xp}`]),
     el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
   ]);
 }
@@ -1429,6 +1714,12 @@ const PROPERAMENT = [
     icona: "📚",
     titol: "Les teves propostes",
     text: "Aviat podràs repassar el que fas a classe: la teva família hi pujarà les propostes i Skoleo et prepararà exercicis."
+  },
+  {
+    id: "minijocs",
+    icona: "🎮",
+    titol: "Minijocs",
+    text: "Aviat podràs fer una pausa amb minijocs. Per jugar-hi, faràs servir els skoleos que guanyes fent lliçons."
   }
 ];
 
@@ -1486,7 +1777,7 @@ function renderProperament() {
       { class: "subject-grid properament-grid" },
       PROPERAMENT.map((f) =>
         el("button", { class: "subject-card properament-card", onclick: () => obrePropera(f.id) }, [
-          el("div", { class: "icon properament-icon" }, f.icona),
+          el("div", { class: "icon properament-icon" }, iconaPropera(f)),
           el("div", { class: "name" }, f.titol),
           el("div", { class: "sub" }, localStorage.getItem(properamentVolKey(f.id)) === "1" ? "👍 Ho vols!" : "🔒 Aviat")
         ])
@@ -1502,7 +1793,7 @@ function renderProperamentModal() {
   const jaHoVol = localStorage.getItem(properamentVolKey(f.id)) === "1";
   return el("div", { class: "properament-overlay", onclick: (e) => { if (e.target === e.currentTarget) tancaPropera(); } }, [
     el("div", { class: "properament-modal" }, [
-      el("div", { class: "properament-modal-icon" }, f.icona),
+      el("div", { class: "properament-modal-icon" }, iconaPropera(f)),
       el("h2", {}, f.titol),
       el("p", {}, f.text),
       jaHoVol
@@ -1517,7 +1808,7 @@ function renderHome() {
   const wrap = el("div", {});
   wrap.appendChild(
     el("div", { class: "topbar" }, [
-      el("div", { class: "brand" }, "Skoleo"),
+      logoSkoleo(),
       renderTopStats()
     ])
   );
@@ -1537,7 +1828,7 @@ function renderHome() {
   wrap.appendChild(
     el("div", { class: "mascot-box" }, [
       skholeImg("mascot-img"),
-      el("div", { class: "mascot-text" }, MASCOT_MESSAGES[mascotMsgIndex])
+      el("div", { class: "mascot-text" }, fraseSkhole || (triaFraseSkhole(), fraseSkhole))
     ])
   );
 
@@ -1570,7 +1861,7 @@ function renderHome() {
       "button",
       { class: "subject-card pop", style: `--card-border:${subject.colorDark}`, onclick: () => openSubject(subject.id) },
       [
-        el("div", { class: "icon" }, subject.icon),
+        el("div", { class: "icon" }, iconaMateria(subject)),
         el("div", { class: "name" }, subject.name),
         el("div", { class: "progress-track" }, [el("div", { class: "progress-fill", style: `width:${pct}%; background:${subject.color}` })]),
         el("div", { class: "sub" }, `${done}/${total}`)
@@ -1581,6 +1872,12 @@ function renderHome() {
   wrap.appendChild(grid);
   wrap.appendChild(renderProperament());
 
+  wrap.appendChild(
+    el("div", { class: "inici-botons" }, [
+      el("button", { class: "btn btn-outline", onclick: switchProfile }, "👤 Canvia de perfil"),
+      el("button", { class: "btn btn-outline", onclick: obrePanellDesDeInici }, `👪 ${NOM_PANELL}`)
+    ])
+  );
   wrap.appendChild(el("div", { class: "feedback-box" }, feedbackButton()));
   const modal = renderProperamentModal();
   if (modal) wrap.appendChild(modal);
@@ -1588,8 +1885,6 @@ function renderHome() {
     el("div", { class: "footer-note" }, [
       document.createTextNode("Contingut basat en el currículum d'Educació Primària de la Generalitat de Catalunya."),
       document.createElement("br"),
-      el("button", { class: "reset-link", onclick: switchProfile }, "Canvia de perfil"),
-      document.createTextNode(" · "),
       el("button", { class: "reset-link", onclick: resetProgress }, "Esborra el progrés")
     ])
   );
@@ -1606,9 +1901,9 @@ function renderPath() {
   wrap.appendChild(
     el("div", { class: "path-header" }, [
       el("button", { class: "back-btn", onclick: goHome }, "←"),
-      el("div", { class: "path-title" }, `${subject.icon} ${subject.name}`),
+      el("div", { class: "path-title" }, [iconaMateria(subject, "icona-titol"), " ", subject.name]),
       el("div", { style: "flex:1" }),
-      state.parentMode ? el("div", { class: "stat-pill parent-mode-badge", title: "Mode pares actiu: totes les lliçons desbloquejades" }, "👪") : null,
+      (state.obertes || {})[subject.id] ? el("div", { class: "stat-pill parent-mode-badge", title: "S'han obert totes les lliçons d'aquesta assignatura des del panell" }, "👪") : null,
       el("button", { class: "back-btn", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
     ])
   );
@@ -1633,7 +1928,7 @@ function renderPath() {
         disabled: unlocked ? undefined : "true"
       },
       [
-        document.createTextNode(unlocked ? lesson.icon : "🔒"),
+        unlocked ? iconaLlico(lesson) : document.createTextNode("🔒"),
         prog.stars > 0 ? el("div", { class: "stars" }, "⭐".repeat(prog.stars)) : null
       ]
     );
@@ -1664,6 +1959,43 @@ function renderPath() {
   return wrap;
 }
 
+/* Camí empedrat que puja de lliçó en lliçó fins al temple. Es dibuixa
+   després de pintar la pantalla perquè cal saber on ha quedat cada node.
+   El tram ja fet (entre dues lliçons acabades) és daurat. */
+function dibuixaCami() {
+  const path = document.querySelector(".path-acropolis");
+  if (!path) return;
+  const vell = path.querySelector(".cami-svg");
+  if (vell) vell.remove();
+  const pr = path.getBoundingClientRect();
+  const punts = [...path.querySelectorAll(".lesson-wrap")].map((w) => {
+    const n = w.querySelector(".lesson-node").getBoundingClientRect();
+    return { x: n.left + n.width / 2 - pr.left, y: n.top + n.height / 2 - pr.top, fet: w.querySelector(".stars") !== null };
+  });
+  const temple = path.querySelector(".temple-svg");
+  if (!temple || !punts.length) return;
+  const tr = temple.getBoundingClientRect();
+  punts.unshift({ x: tr.left + tr.width / 2 - pr.left, y: tr.bottom - pr.top - 6, fet: false });
+  // Una corba en S de cada node al de sobre (de baix a dalt).
+  const trams = [];
+  for (let i = punts.length - 1; i > 0; i--) {
+    const a = punts[i], b = punts[i - 1], m = (a.y - b.y) / 2;
+    trams.push({ d: `M${a.x} ${a.y}C${a.x} ${a.y - m} ${b.x} ${b.y + m} ${b.x} ${b.y}`, fet: a.fet && b.fet });
+  }
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "cami-svg");
+  svg.setAttribute("width", Math.round(pr.width));
+  svg.setAttribute("height", Math.round(path.scrollHeight));
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML =
+    trams.map((t) => `<path class="carretera-vora" d="${t.d}"/>`).join("") +
+    trams.map((t) => `<path class="carretera${t.fet ? " feta" : ""}" d="${t.d}"/>`).join("") +
+    trams.map((t) => `<path class="carretera-junts" d="${t.d}"/>`).join("");
+  path.insertBefore(svg, path.firstChild);
+}
+
+window.addEventListener("resize", () => { if (nav && nav.view === "path") dibuixaCami(); });
+
 /* Temple del final del camí (només decoratiu: no es pot prémer). */
 function templeCard(subject, reached) {
   const sand = "#E8D2A0", night = "#0E1442";
@@ -1686,6 +2018,7 @@ function templeCard(subject, reached) {
 /* ---------------- Pantalla: lliçó en curs ---------------- */
 
 function renderLesson() {
+  if (session.expl && explicacioDe(session.introKey)) return renderExplicacio();
   if (session.showIntro) return renderIntro();
   const q = currentQuestion();
   const total = session.queue.length;
@@ -1695,15 +2028,25 @@ function renderLesson() {
 
   wrap.appendChild(
     el("div", { class: "lesson-header" }, [
-      el("button", { class: "back-btn", onclick: () => { const subjectId = session.subjectId; session = null; subjectId ? openSubject(subjectId) : goHome(); } }, "✕"),
+      el("button", { class: "back-btn", onclick: surtDeLaLliço }, "✕"),
       el("div", { class: "bar-track" }, [el("div", { class: "bar-fill", style: `width:${pct}%` })]),
-      session.introKey ? el("button", { class: "intro-btn", title: "Torna a veure l'explicació", onclick: () => { session.showIntro = true; render(); } }, "📜") : null,
-      laurelHearts(session.hearts)
+      session.introKey && !explicacioDe(session.introKey)
+        ? el("button", { class: "intro-btn", title: "Torna a veure l'explicació", onclick: () => { session.showIntro = true; render(); } }, "📜")
+        : null,
+      videsIcones(session.hearts)
     ])
   );
 
   const qArea = el("div", { class: "question-area" });
-  qArea.appendChild(el("div", { class: "q-kicker" }, `${session.isRepas ? "🔁 Repàs — " : ""}Pregunta ${session.idx + 1} de ${total}`));
+  const kicker = el("div", { class: "q-kicker" }, `${session.isRepas ? "🔁 Repàs — " : ""}Pregunta ${session.idx + 1} de ${total}`);
+  qArea.appendChild(
+    explicacioDe(session.introKey)
+      ? el("div", { class: "q-kicker-row" }, [
+          kicker,
+          el("button", { class: "expl-btn", title: "Explicació de la lliçó", onclick: () => obreExplicacio("lliçó") }, [el("span", { class: "expl-btn-ico" }, "📖"), el("span", { class: "expl-btn-txt" }, "Explicació")])
+        ])
+      : kicker
+  );
   if (q.text) qArea.appendChild(el("div", { class: "text-card" }, q.text));
   qArea.appendChild(el("div", { class: "q-text pop" }, q.pregunta));
 

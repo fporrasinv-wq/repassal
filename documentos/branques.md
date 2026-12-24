@@ -6,7 +6,7 @@ al 8 de gener de 2027), el repositori té dues branques de treball.
 | Branca | Què és | Qui la veu | On es veu |
 | --- | --- | --- | --- |
 | `main` | L'app que fan servir les famílies | Infants i famílies | GitHub Pages: https://fporrasinv-wq.github.io/repassal/ |
-| `fase1` | L'app de la fase 1, en construcció | Només Tico | Netlify, adreça fixa de la branca (`fase1--<lloc>.netlify.app`) |
+| `fase1` | L'app de la fase 1, en construcció | Només Tico | Netlify: https://fase1--repassal-previa.netlify.app |
 
 ## A quina branca va cada canvi
 
