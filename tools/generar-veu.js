@@ -17,8 +17,8 @@
    ({ "ca-ES|frase": "audio/veu/<hash>.mp3" }). Si un àudio ja existeix,
    no el torna a generar (no gasta res). Per regenerar-ne un, esborra'l.
 
-   De moment només genera català (ca-ES). Castellà i anglès continuen amb
-   la veu del mòbil.
+   Genera català (ca-ES), castellà (es-ES) i anglès (en-GB), cada un amb
+   el seu estil (ESTILS).
 
    Clau: la crida va a aiplatform.googleapis.com amb la capçalera
    x-goog-api-key. A l'entorn del núvol la clau la posa el proxy (secret
@@ -39,17 +39,21 @@ const MODEL = "gemini-2.5-flash-tts";
 const VEU = "Erinome";
 const URL_API = `https://aiplatform.googleapis.com/v1/publishers/google/models/${MODEL}:generateContent`;
 // To triat per Tico (25 des 2026): tranquil, neutre, ni infantil ni enèrgic, ritme normal.
-const ESTIL =
-  "Read in Catalan in a calm, natural and neutral tone, like a kind teacher speaking normally to a student. " +
-  "Not childish, not overly enthusiastic. Normal conversational pace, clear pronunciation. " +
-  "Say only the text between the quotes, exactly once, and nothing else: ";
+// L'anglès, més a poc a poc (30 des: a Tico li semblava massa ràpid).
+const COMU = "Not childish, not overly enthusiastic. Clear pronunciation. Say only the text between the quotes, exactly once, and nothing else: ";
+const ESTILS = {
+  "ca-ES": "Read in Catalan in a calm, natural and neutral tone, like a kind teacher speaking normally to a student. Normal conversational pace. " + COMU,
+  "es-ES": "Read in Spanish from Spain (Castilian accent) in a calm, natural and neutral tone, like a kind teacher speaking normally to a student. Normal conversational pace. " + COMU,
+  "en-GB": "Read in British English in a calm, natural and neutral tone, like a kind teacher speaking to a young Catalan child who is starting to learn English. Speak a little slower than normal conversation. Say it only once, never repeat any word. " +
+    "Words or numbers inside « » that are Catalan must be said in Catalan, with Catalan pronunciation (for example «6» is said 'sis', «pare» is said as the Catalan word); do not translate them. Everything else in English. " + COMU
+};
 // Una lletra sola es llegeix pel seu nom (com ho diria la mestra).
 const NOMS_LLETRES = {
   A: "a", B: "be", C: "ce", D: "de", E: "e", F: "efa", G: "ge", H: "hac", I: "i", J: "jota", K: "ca",
   L: "ela", M: "ema", N: "ena", O: "o", P: "pe", Q: "cu", R: "erra", S: "essa", T: "te", U: "u",
   V: "ve", W: "ve doble", X: "ics", Y: "i grega", Z: "zeta"
 };
-const LLENGUES_GENERADES = new Set(["ca-ES"]);
+const LLENGUES_GENERADES = new Set(Object.keys(ESTILS));
 const FRASES_APP = ["Molt bé!", "La resposta correcta és:"];
 
 function carrega(fitxers) {
@@ -82,15 +86,19 @@ function escriuIndex(index) {
   fs.writeFileSync(INDEX, cos);
 }
 
-function genera(frase, desti) {
-  let dita = NOMS_LLETRES[frase.toUpperCase()] && frase.length === 1 ? NOMS_LLETRES[frase.toUpperCase()] : frase;
+const RETALLA =
+  "silenceremove=start_periods=1:start_threshold=-45dB,areverse," +
+  "silenceremove=start_periods=1:start_threshold=-45dB,areverse,adelay=100,apad=pad_dur=0.15";
+
+function genera(frase, lang, desti) {
+  let dita = lang === "ca-ES" && frase.length === 1 && NOMS_LLETRES[frase.toUpperCase()] ? NOMS_LLETRES[frase.toUpperCase()] : frase;
   // Amb dos punts al final el model s'inventa una continuació: hi posem punt.
   dita = dita.replace(/:\s*$/, ".");
   const cos = {
-    contents: [{ role: "user", parts: [{ text: `${ESTIL}"${dita}"` }] }],
+    contents: [{ role: "user", parts: [{ text: `${ESTILS[lang]}"${dita}"` }] }],
     generationConfig: {
       responseModalities: ["AUDIO"],
-      speechConfig: { languageCode: "ca-ES", voiceConfig: { prebuiltVoiceConfig: { voiceName: VEU } } }
+      speechConfig: { languageCode: lang, voiceConfig: { prebuiltVoiceConfig: { voiceName: VEU } } }
     }
   };
   const clau = process.env.GOOGLE_API_KEY || "valor-que-posa-el-proxy";
@@ -103,8 +111,8 @@ function genera(frase, desti) {
   const part = resposta.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
   if (!part) throw new Error("La resposta no porta àudio");
   const pcm = Buffer.from(part.inlineData.data, "base64");
-  // PCM de 16 bits, mono, 24 kHz → MP3 mono de 48 kbps.
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "pipe:0", "-b:a", "48k", desti], { input: pcm });
+  // PCM de 16 bits, mono, 24 kHz → MP3 mono de 48 kbps, sense silencis llargs al principi ni al final.
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "pipe:0", "-af", RETALLA, "-b:a", "48k", desti], { input: pcm });
   return pcm.length / 48000;
 }
 
@@ -134,7 +142,10 @@ function main() {
     const lang = veuLlenguaDe(materia);
     if (!LLENGUES_GENERADES.has(lang)) return;
     const frase = textPerLlegir(String(text), lang);
-    if (frase) frases.set(clauDe(lang, frase), frase);
+    // A l'anglès, el model rep el text amb les «» per saber què és català
+    // («How do you say «6»…» → «sis», no «six», que regalaria la resposta).
+    const perModel = lang === "en-GB" && /«[^»]+»/.test(text) ? String(text).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, "").replace(/\s*_{2,}\s*/g, " ... ").trim() : frase;
+    if (frase) frases.set(clauDe(lang, frase), perModel);
   };
   FRASES_APP.forEach((t) => afegeix(t, "cat"));
   for (const q of triades) {
@@ -158,7 +169,7 @@ function main() {
     if (fs.existsSync(desti)) continue;
     if (sec) { console.log("generaria:", frase); nous++; continue; }
     try {
-      segons += genera(frase, desti);
+      segons += genera(frase, clau.split("|")[0], desti);
       nous++;
       console.log(`✓ ${fitxer}  ${frase}`);
     } catch (e) {
