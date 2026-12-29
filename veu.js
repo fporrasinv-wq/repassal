@@ -6,12 +6,11 @@
    sentir-la. El text de les lliçons de comprensió lectora NO es llegeix
    sol (l'objectiu és que el llegeixi l'infant), però té un botó 🔊.
 
-   Motor actual: la veu del mateix mòbil (Web Speech API,
-   speechSynthesis). No cal cap fitxer ni cap clau, però la veu canvia
-   d'un mòbil a l'altre i, si el mòbil no té veu catalana, pot sonar amb
-   accent castellà o no sonar. Per això és un prototip: més endavant es
-   pot afegir el motor «mp3» (àudios pregravats) sense canviar app.js,
-   perquè app.js només crida parla(), callaVeu() i botoVeu().
+   Dos motors: àudios pregravats amb la veu Erinome de Google (motor
+   «mp3», vegeu més avall) i, per a les frases que encara no en tenen,
+   la veu del mateix mòbil (Web Speech API, speechSynthesis), que canvia
+   d'un mòbil a l'altre i sona més robòtica. app.js només crida
+   parla(), callaVeu() i botoVeu().
 
    S'activa per curs amb "veu": true a CURSOS[].visual (data/meta.js).
    La pàgina veus.html mostra quines veus té el mòbil. */
@@ -92,32 +91,88 @@ function textPerLlegir(text, lang) {
   return t.replace(/\s+/g, " ").trim();
 }
 
+/* Motor «mp3»: si una frase té àudio pregravat (índex VEU_AUDIOS de
+   data/veu-audios.js, generat amb tools/generar-veu.js, veu Erinome de
+   Google), es reprodueix aquell àudio; si no, es llegeix amb la veu del
+   mòbil. Es fa servir un sol element <audio> per a tot (a l'iPhone,
+   reutilitzar-lo evita que bloquegi la reproducció automàtica). */
+let veuAudio = null;
+let veuTorn = 0; // canvia a cada parla()/callaVeu(): atura la cua anterior
+
+function audioPregravat(lang, frase) {
+  if (typeof VEU_AUDIOS === "undefined") return null;
+  return VEU_AUDIOS[`${lang}|${frase}`] || null;
+}
+
+function elementAudio() {
+  if (!veuAudio && typeof Audio !== "undefined") veuAudio = new Audio();
+  return veuAudio;
+}
+
+function parlaAmbMobil(frase, lang, seguent) {
+  if (!veuDisponible()) return seguent();
+  const u = new SpeechSynthesisUtterance(frase);
+  u.lang = lang;
+  const veu = triaVeu(lang);
+  if (veu) u.voice = veu;
+  u.rate = 0.9; // una mica més a poc a poc per a 1r
+  u.onend = seguent;
+  u.onerror = seguent;
+  window.speechSynthesis.speak(u);
+}
+
+function parlaAmbAudio(src, frase, lang, seguent, torn) {
+  const a = elementAudio();
+  if (!a) return parlaAmbMobil(frase, lang, seguent);
+  let fet = false;
+  const acaba = (ambMobil) => {
+    if (fet || torn !== veuTorn) return;
+    fet = true;
+    a.onended = a.onerror = null;
+    // Si l'àudio no es pot carregar o reproduir, la mateixa frase amb la veu del mòbil.
+    if (ambMobil) parlaAmbMobil(frase, lang, seguent);
+    else seguent();
+  };
+  a.onended = () => acaba(false);
+  a.onerror = () => acaba(true);
+  a.src = src;
+  const p = a.play();
+  if (p && typeof p.catch === "function") p.catch(() => acaba(true));
+}
+
 /* Llegeix un text o una llista de textos, un darrere l'altre. Cada
    element de la llista pot ser un text (en la llengua de «materia») o
    { text, materia } (en la seva pròpia llengua). Talla el que
    s'estigués llegint abans. */
 function parla(textos, materia) {
-  if (!veuDisponible()) return;
   const llista = (Array.isArray(textos) ? textos : [textos])
     .map((t) => (t && typeof t === "object" ? t : { text: t, materia }))
-    .filter((t) => t.text);
+    .filter((t) => t.text)
+    .map((t) => {
+      const lang = veuLlenguaDe(t.materia);
+      const frase = textPerLlegir(t.text, lang);
+      return { lang, frase, src: audioPregravat(lang, frase) };
+    })
+    .filter((t) => t.frase);
+  callaVeu();
   if (!llista.length) return;
-  const synth = window.speechSynthesis;
-  synth.cancel();
-  llista.forEach((t) => {
-    const lang = veuLlenguaDe(t.materia);
-    const frase = textPerLlegir(t.text, lang);
-    if (!frase) return;
-    const u = new SpeechSynthesisUtterance(frase);
-    u.lang = lang;
-    const veu = triaVeu(lang);
-    if (veu) u.voice = veu;
-    u.rate = 0.9; // una mica més a poc a poc per a 1r
-    synth.speak(u);
-  });
+  const torn = veuTorn;
+  let i = 0;
+  const seguent = () => {
+    if (torn !== veuTorn || i >= llista.length) return;
+    const t = llista[i++];
+    if (t.src) parlaAmbAudio(t.src, t.frase, t.lang, seguent, torn);
+    else parlaAmbMobil(t.frase, t.lang, seguent);
+  };
+  seguent();
 }
 
 function callaVeu() {
+  veuTorn++;
+  if (veuAudio) {
+    veuAudio.onended = veuAudio.onerror = null;
+    veuAudio.pause();
+  }
   if (veuDisponible()) window.speechSynthesis.cancel();
 }
 
