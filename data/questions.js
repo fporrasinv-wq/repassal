@@ -51,7 +51,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Comptant cap enrere: 15, 14. El número que ve just abans del 15 és el 14.",
     "pregunta": "Quin número ve just abans del 15?",
     "opcions": [
       "14",
@@ -71,7 +71,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El 17 és més gran que el 12: quan comptem, el 17 arriba més tard.",
     "pregunta": "Quin número és més gran: el 17 o el 12?",
     "opcions": [
       "17",
@@ -105,7 +105,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Comptem saltant de 2 en 2: 2, 4, 6, 8. Després del 6 ve el 8.",
     "pregunta": "Compta de 2 en 2: 2, 4, 6, __?",
     "opcions": [
       "8",
@@ -125,7 +125,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Si comptem els ous un per un, n'hi ha 12.",
     "pregunta": "Quants ous hi ha? 🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚",
     "resposta_correcta": "12",
     "respostes_acceptades": [
@@ -142,7 +142,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El signe > vol dir «més gran que». Per exemple: 9 > 4.",
     "pregunta": "Quin signe fem servir quan un número és més gran que un altre?",
     "opcions": [
       ">",
@@ -162,7 +162,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "8 + 2 = 10, i 10 + 3 = 13. Per tant, 8 + 5 = 13.",
     "pregunta": "8 + 5 = ?",
     "opcions": [
       "13",
@@ -182,7 +182,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "12 - 2 = 10, i 10 - 2 = 8. Per tant, 12 - 4 = 8.",
     "pregunta": "12 - 4 = ?",
     "opcions": [
       "8",
@@ -202,7 +202,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "9 + 1 = 10, i 10 + 6 = 16. Per tant, 9 + 7 = 16.",
     "pregunta": "9 + 7 = ?",
     "resposta_correcta": "16",
     "respostes_acceptades": [
@@ -219,7 +219,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "15 - 5 = 10, i 10 - 1 = 9. Per tant, 15 - 6 = 9.",
     "pregunta": "15 - 6 = ?",
     "opcions": [
       "9",
@@ -253,7 +253,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Si de 20 en traiem 5, en queden 15.",
     "pregunta": "20 - 5 = ?",
     "resposta_correcta": "15",
     "respostes_acceptades": [
@@ -270,7 +270,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El doble de 4 és 8, perquè 4 + 4 = 8.",
     "pregunta": "Quin és el doble de 4?",
     "opcions": [
       "8",
@@ -290,7 +290,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La meitat de 10 és 5, perquè 5 + 5 = 10.",
     "pregunta": "Quina és la meitat de 10?",
     "opcions": [
       "5",
@@ -324,7 +324,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El doble de 6 és 12, perquè 6 + 6 = 12.",
     "pregunta": "Quin és el doble de 6?",
     "opcions": [
       "12",
@@ -344,7 +344,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La meitat de 8 és 4, perquè 4 + 4 = 8.",
     "pregunta": "Quina és la meitat de 8?",
     "opcions": [
       "4",
@@ -364,7 +364,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El doble de 5 és 10, perquè 5 + 5 = 10.",
     "pregunta": "El doble de 5 és quant?",
     "resposta_correcta": "10",
     "respostes_acceptades": [
@@ -381,7 +381,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Si en tenia 8 i li'n donen 5 més, sumem: 8 + 5 = 13.",
     "pregunta": "En Joan té 8 caramels i li'n regalen 5 més. Quants en té ara?",
     "opcions": [
       "13",
@@ -401,7 +401,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Si en tenia 15 i n'ha perdut 6, restem: 15 - 6 = 9.",
     "pregunta": "La Laia tenia 15 cromos i n'ha perdut 6. Quants li queden?",
     "opcions": [
       "9",
@@ -421,7 +421,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Quan les dues agulles apunten al 12, són les 12 en punt.",
     "pregunta": "Quina hora marca un rellotge quan les dues agulles apunten al 12?",
     "opcions": [
       "Les 12 en punt",
@@ -455,7 +455,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Un any té 12 mesos: de gener a desembre.",
     "pregunta": "Quants mesos té un any?",
     "opcions": [
       "12",
@@ -475,7 +475,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "ordenar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "De més petit a més gran: 3, 9, 14 i 18.",
     "pregunta": "Ordena aquests números de més petit a més gran.",
     "elements_ordre_correcte": [
       "3",
@@ -494,7 +494,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Pilota» té tres síl·labes: pi-lo-ta.",
     "pregunta": "Quantes síl·labes té la paraula «Pilota»?",
     "opcions": [
       "3",
@@ -514,7 +514,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Taula» comença amb la T, que és una consonant. Ocell, elefant i aranya comencen amb vocal.",
     "pregunta": "Quina paraula comença amb consonant?",
     "opcions": [
       "Taula",
@@ -548,7 +548,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Les vocals són a, e, i, o, u. La E és una vocal.",
     "pregunta": "Quina d'aquestes lletres és una vocal?",
     "opcions": [
       "E",
@@ -568,7 +568,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Papallona» té quatre síl·labes: pa-pa-llo-na.",
     "pregunta": "Quantes síl·labes té «Papallona»?",
     "opcions": [
       "4",
@@ -588,7 +588,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "ordenar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Pi-lo-ta: primer «pi», després «lo» i al final «ta».",
     "pregunta": "Ordena les síl·labes per formar la paraula «Pilota».",
     "elements_ordre_correcte": [
       "Pi",
@@ -606,7 +606,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El plural de «casa» és «cases»: la a del final es converteix en es.",
     "pregunta": "Quin és el plural de «Casa»?",
     "opcions": [
       "Cases",
@@ -626,7 +626,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El plural de «flor» és «flors»: afegim una s al final.",
     "pregunta": "Quin és el plural de «Flor»?",
     "opcions": [
       "Flors",
@@ -660,7 +660,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Gats» són molts; si només n'hi ha un, és un «gat».",
     "pregunta": "Quin és el singular de «Gats»?",
     "opcions": [
       "Gat",
@@ -680,7 +680,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El contrari de «gran» és «petit».",
     "pregunta": "Quina paraula és el contrari de «Gran»?",
     "opcions": [
       "Petit",
@@ -700,7 +700,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Nen → nena, gat → gata, gos → gossa, avi → àvia.",
     "pregunta": "Relaciona cada paraula amb la seva forma femenina.",
     "parelles": [
       {
@@ -731,7 +731,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El text diu que el gos d'en Pol es diu Bolet.",
     "pregunta": "Com es diu el gos d'en Pol?",
     "opcions": [
       "Bolet",
@@ -752,7 +752,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El text diu que cada tarda van al parc.",
     "pregunta": "On van cada tarda en Pol i el seu gos?",
     "opcions": [
       "Al parc",
@@ -788,7 +788,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El text diu que al parc juguen amb la pilota.",
     "pregunta": "Amb què juguen al parc en Pol i el seu gos?",
     "opcions": [
       "Amb la pilota",
@@ -809,7 +809,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El text diu que en Pol té un gos petit.",
     "pregunta": "Quina mida té el gos d'en Pol?",
     "opcions": [
       "Petit",
@@ -845,7 +845,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La poma, la pera i el plàtan són fruites. La cadira és un moble.",
     "pregunta": "Quina paraula NO és una fruita?",
     "opcions": [
       "Cadira",
@@ -865,7 +865,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Pastís» i «anís» rimen perquè acaben igual: -ís.",
     "pregunta": "Quina paraula rima amb «Pastís»?",
     "opcions": [
       "Anís",
@@ -899,7 +899,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El gat, el peix i l'ocell són animals. La cadira és un moble.",
     "pregunta": "Quina paraula NO és un animal?",
     "opcions": [
       "Cadira",
@@ -939,7 +939,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Sol» i «sabata» comencen amb la mateixa lletra: la S.",
     "pregunta": "Quina paraula comença amb la mateixa lletra que «Sol»?",
     "opcions": [
       "Sabata",
@@ -959,7 +959,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Pelota» tiene tres sílabas: pe-lo-ta.",
     "pregunta": "¿Cuántas sílabas tiene la palabra «Pelota»?",
     "opcions": [
       "3",
@@ -979,7 +979,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Mesa» empieza con la M, que es una consonante. Oso, elefante y araña empiezan con vocal.",
     "pregunta": "¿Qué palabra empieza con consonante?",
     "opcions": [
       "Mesa",
@@ -1013,7 +1013,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Las vocales son a, e, i, o, u. La E es una vocal.",
     "pregunta": "¿Cuál de estas letras es una vocal?",
     "opcions": [
       "E",
@@ -1033,7 +1033,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Mariposa» tiene cuatro sílabas: ma-ri-po-sa.",
     "pregunta": "¿Cuántas sílabas tiene «Mariposa»?",
     "opcions": [
       "4",
@@ -1053,7 +1053,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "ordenar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Pe-lo-ta: primero «pe», después «lo» y al final «ta».",
     "pregunta": "Ordena las sílabas para formar la palabra «Pelota».",
     "elements_ordre_correcte": [
       "Pe",
@@ -1071,7 +1071,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El plural de «casa» es «casas»: añadimos una s al final.",
     "pregunta": "¿Cuál es el plural de «Casa»?",
     "opcions": [
       "Casas",
@@ -1091,7 +1091,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El plural de «flor» es «flores»: como acaba en consonante, añadimos -es.",
     "pregunta": "¿Cuál es el plural de «Flor»?",
     "opcions": [
       "Flores",
@@ -1125,7 +1125,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Gatos» son muchos; si solo hay uno, es un «gato».",
     "pregunta": "¿Cuál es el singular de «Gatos»?",
     "opcions": [
       "Gato",
@@ -1145,7 +1145,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Lo contrario de «grande» es «pequeño».",
     "pregunta": "¿Cuál es el contrario de «Grande»?",
     "opcions": [
       "Pequeño",
@@ -1165,7 +1165,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Niño → niña, gato → gata, perro → perra, abuelo → abuela.",
     "pregunta": "Relaciona cada palabra con su forma femenina.",
     "parelles": [
       {
@@ -1196,7 +1196,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El texto dice que el pez de Ana se llama Nemo.",
     "pregunta": "¿Cómo se llama el pez de Ana?",
     "opcions": [
       "Nemo",
@@ -1217,7 +1217,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El texto dice que el pez es de color naranja.",
     "pregunta": "¿De qué color es el pez?",
     "opcions": [
       "Naranja",
@@ -1253,7 +1253,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El texto dice que le da de comer cada mañana, antes de ir al colegio.",
     "pregunta": "¿Cuándo le da de comer Ana al pez?",
     "opcions": [
       "Antes de ir al colegio",
@@ -1274,7 +1274,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El texto dice que Ana tiene un pez.",
     "pregunta": "¿Qué animal tiene Ana?",
     "opcions": [
       "Un pez",
@@ -1310,7 +1310,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La manzana, la pera y el plátano son frutas. La silla es un mueble.",
     "pregunta": "¿Qué palabra NO es una fruta?",
     "opcions": [
       "Silla",
@@ -1330,7 +1330,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Ratón» y «camión» riman porque acaban igual: -ón.",
     "pregunta": "¿Qué palabra rima con «Ratón»?",
     "opcions": [
       "Camión",
@@ -1364,7 +1364,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El gato, el pez y el pájaro son animales. La silla es un mueble.",
     "pregunta": "¿Qué palabra NO es un animal?",
     "opcions": [
       "Silla",
@@ -1384,7 +1384,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Pan» y «flan» riman porque acaban igual: -an.",
     "pregunta": "¿Qué palabra rima con «Pan»?",
     "opcions": [
       "Flan",
@@ -1404,7 +1404,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Sol» y «silla» empiezan con la misma letra: la S.",
     "pregunta": "¿Qué palabra empieza con la misma letra que «Sol»?",
     "opcions": [
       "Silla",
@@ -1424,7 +1424,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«6» in English is «six».",
     "pregunta": "How do you say «6» in English?",
     "opcions": [
       "Six",
@@ -1444,7 +1444,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«9» in English is «nine».",
     "pregunta": "How do you say «9» in English?",
     "opcions": [
       "Nine",
@@ -1478,7 +1478,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Eight» is the number 8.",
     "pregunta": "What number is «eight»?",
     "opcions": [
       "8",
@@ -1498,7 +1498,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "resposta_escrita",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Seven» is the number 7.",
     "pregunta": "Write the number for «seven».",
     "resposta_correcta": "7",
     "respostes_acceptades": [
@@ -1515,7 +1515,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "ordenar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Three is 3, six is 6, eight is 8 and ten is 10.",
     "pregunta": "Order these numbers from smallest to biggest.",
     "elements_ordre_correcte": [
       "three",
@@ -1534,7 +1534,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Pare» in English is «father».",
     "pregunta": "How do you say «pare» in English?",
     "opcions": [
       "Father",
@@ -1554,7 +1554,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Mà» in English is «hand».",
     "pregunta": "How do you say «mà» in English? ✋",
     "opcions": [
       "Hand",
@@ -1588,7 +1588,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Germana» in English is «sister».",
     "pregunta": "How do you say «germana» in English?",
     "opcions": [
       "Sister",
@@ -1608,7 +1608,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Peu» in English is «foot».",
     "pregunta": "How do you say «peu» in English? 🦶",
     "opcions": [
       "Foot",
@@ -1628,7 +1628,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Mare is mother, pare is father, germà is brother and germana is sister.",
     "pregunta": "Match each family word.",
     "parelles": [
       {
@@ -1659,7 +1659,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Poma» in English is «apple».",
     "pregunta": "How do you say «poma» in English? 🍎",
     "opcions": [
       "Apple",
@@ -1679,7 +1679,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Pa» in English is «bread».",
     "pregunta": "How do you say «pa» in English? 🍞",
     "opcions": [
       "Bread",
@@ -1713,7 +1713,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Cavall» in English is «horse».",
     "pregunta": "How do you say «cavall» in English? 🐴",
     "opcions": [
       "Horse",
@@ -1733,7 +1733,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "«Porc» in English is «pig».",
     "pregunta": "How do you say «porc» in English? 🐷",
     "opcions": [
       "Pig",
@@ -1753,7 +1753,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "ordenar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "The sentence is: I like apples.",
     "pregunta": "Order the words to make a sentence.",
     "elements_ordre_correcte": [
       "I",
@@ -1771,7 +1771,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "With «this» we use «is»: This is a dog.",
     "pregunta": "Complete: «This ___ a dog.»",
     "opcions": [
       "is",
@@ -1791,7 +1791,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "With «these» we use «are»: These are cats.",
     "pregunta": "Complete: «These ___ cats.»",
     "opcions": [
       "are",
@@ -1825,7 +1825,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "With «I» we use «am»: I am six years old.",
     "pregunta": "Complete: «I ___ six years old.»",
     "opcions": [
       "am",
@@ -1865,7 +1865,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "ordenar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "The sentence is: He has got a cat.",
     "pregunta": "Order the words to make a sentence.",
     "elements_ordre_correcte": [
       "He",
@@ -1885,7 +1885,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El fill del teu germà o de la teva germana és el teu nebot.",
     "pregunta": "Com es diu el fill del teu germà?",
     "opcions": [
       "Nebot",
@@ -1905,7 +1905,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Normalment, els avis viuen a casa seva.",
     "pregunta": "On viuen normalment els avis?",
     "opcions": [
       "A casa seva",
@@ -1939,7 +1939,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La filla dels teus pares que no ets tu és la teva germana.",
     "pregunta": "Com es diu la filla dels teus pares que no ets tu?",
     "opcions": [
       "Germana",
@@ -1959,7 +1959,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El pare, la mare i l'avi són família. El veí viu a prop, però no és de la família.",
     "pregunta": "Quin d'aquests NO forma part de la família?",
     "opcions": [
       "El veí",
@@ -1979,7 +1979,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "L'avi és el pare del teu pare o de la teva mare: per això sol ser més gran que el net.",
     "pregunta": "Qui sol ser més gran, l'avi o el net?",
     "opcions": [
       "L'avi",
@@ -1999,7 +1999,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Quan algú parla, l'escoltem en silenci per entendre el que diu.",
     "pregunta": "Què hem de fer quan algú parla a classe?",
     "opcions": [
       "Escoltar en silenci",
@@ -2019,7 +2019,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Si ens fem mal a l'escola, ho diem al mestre o a la mestra, que ens ajudarà.",
     "pregunta": "Qui ens ajuda si ens fem mal a l'escola?",
     "opcions": [
       "El mestre o la mestra",
@@ -2053,7 +2053,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "A la biblioteca llegim llibres en silenci per no molestar ningú.",
     "pregunta": "Què fem a la biblioteca de l'escola?",
     "opcions": [
       "Llegir llibres en silenci",
@@ -2073,7 +2073,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Les coses es demanen amb «si us plau» i després es diu «gràcies».",
     "pregunta": "Com hem de demanar les coses?",
     "opcions": [
       "Si us plau i gràcies",
@@ -2093,7 +2093,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Abans d'entrar a classe fem una fila per entrar amb ordre.",
     "pregunta": "Què fem abans d'entrar a classe?",
     "opcions": [
       "Fer una fila",
@@ -2113,7 +2113,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "A la biblioteca podem agafar llibres en préstec i després els tornem.",
     "pregunta": "On podem agafar llibres en préstec?",
     "opcions": [
       "A la biblioteca",
@@ -2133,7 +2133,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El carter o la cartera porta les cartes i els paquets a les cases.",
     "pregunta": "Qui ens porta les cartes i els paquets a casa?",
     "opcions": [
       "El carter o la cartera",
@@ -2167,7 +2167,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Al mercat hi ha parades on venen carn, peix, fruita i verdura.",
     "pregunta": "On comprem la carn i el peix?",
     "opcions": [
       "Al mercat",
@@ -2187,7 +2187,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Els bombers apaguen els incendis.",
     "pregunta": "Qui ens ajuda a apagar un incendi?",
     "opcions": [
       "Els bombers",
@@ -2207,7 +2207,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Quan el semàfor és vermell, hem d'esperar. Amb el verd, podem passar.",
     "pregunta": "Quin color té el semàfor quan hem d'esperar?",
     "opcions": [
       "Vermell",
@@ -2227,7 +2227,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El dentista ens cuida les dents.",
     "pregunta": "Qui ens cuida les dents?",
     "opcions": [
       "El dentista",
@@ -2247,7 +2247,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El forner o la fornera fa el pa cada dia al forn.",
     "pregunta": "Qui fa el pa cada dia?",
     "opcions": [
       "El forner o la fornera",
@@ -2281,7 +2281,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El jardiner o la jardinera cuida les plantes i els jardins.",
     "pregunta": "Qui cuida les plantes i els jardins?",
     "opcions": [
       "El jardiner o la jardinera",
@@ -2301,7 +2301,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El conductor o la conductora condueix l'autobús.",
     "pregunta": "Qui condueix l'autobús?",
     "opcions": [
       "El conductor o la conductora",
@@ -2321,7 +2321,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El cuiner o la cuinera cuina els plats al restaurant.",
     "pregunta": "Qui cuina els plats en un restaurant?",
     "opcions": [
       "El cuiner o la cuinera",
@@ -2341,7 +2341,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La cria del gos es diu cadell.",
     "pregunta": "Com es diu la cria del gos?",
     "opcions": [
       "Cadell",
@@ -2361,7 +2361,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La cria del gat es diu gatet.",
     "pregunta": "Com es diu la cria del gat?",
     "opcions": [
       "Gatet",
@@ -2395,7 +2395,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La cria del cavall es diu poltre.",
     "pregunta": "Com es diu la cria del cavall?",
     "opcions": [
       "Poltre",
@@ -2415,7 +2415,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "La cria de l'ovella es diu xai.",
     "pregunta": "Com es diu la cria de l'ovella?",
     "opcions": [
       "Xai",
@@ -2435,7 +2435,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Gos → cadell, gat → gatet, vaca → vedell, cavall → poltre.",
     "pregunta": "Relaciona cada animal amb la seva cria.",
     "parelles": [
       {
@@ -2466,7 +2466,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Els peixos viuen a l'aigua i respiren dins l'aigua.",
     "pregunta": "On viu el peix?",
     "opcions": [
       "A l'aigua",
@@ -2486,7 +2486,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El conill viu en un cau, un forat que fa sota terra.",
     "pregunta": "On viu el conill?",
     "opcions": [
       "En un cau sota terra",
@@ -2520,7 +2520,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "L'os polar viu a llocs molt freds, on hi ha gel i neu.",
     "pregunta": "On viu l'os polar?",
     "opcions": [
       "A llocs molt freds",
@@ -2540,7 +2540,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El camell viu al desert, on fa molta calor i hi ha poca aigua.",
     "pregunta": "On viu el camell?",
     "opcions": [
       "Al desert",
@@ -2560,7 +2560,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "L'aigua del mar és salada. L'aigua dels rius és dolça.",
     "pregunta": "On viuen els peixos del mar?",
     "opcions": [
       "A l'aigua salada",
@@ -2580,7 +2580,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Un pollet surt d'un ou que ha post la gallina.",
     "pregunta": "D'on surt un pollet?",
     "opcions": [
       "D'un ou",
@@ -2600,7 +2600,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Una llavor necessita aigua, llum i terra per créixer.",
     "pregunta": "Què necessita una llavor per créixer?",
     "opcions": [
       "Aigua, llum i terra",
@@ -2634,7 +2634,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "L'eruga es tanca en un capoll i, quan en surt, és una papallona.",
     "pregunta": "Què es converteix en una papallona?",
     "opcions": [
       "Una eruga",
@@ -2654,7 +2654,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "Primer hi ha la llavor, després creix la planta i després surt la flor.",
     "pregunta": "Quin és l'ordre correcte de creixement d'una planta?",
     "opcions": [
       "Llavor → Planta → Flor",
@@ -2688,7 +2688,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "El termòmetre mesura la temperatura: si fa fred o calor.",
     "pregunta": "Quin instrument mesura la temperatura?",
     "opcions": [
       "El termòmetre",
@@ -2708,7 +2708,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "A la tardor les fulles de molts arbres es tornen grogues i cauen.",
     "pregunta": "A quina estació els arbres es queden sense fulles?",
     "opcions": [
       "Tardor",
@@ -2742,7 +2742,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "L'aigua dels mars i dels rius s'evapora, puja i forma els núvols.",
     "pregunta": "Què fa que es formin els núvols?",
     "opcions": [
       "L'aigua que s'evapora",
@@ -2762,7 +2762,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "L'ordre de les estacions és primavera, estiu, tardor i hivern. Just abans de l'estiu ve la primavera.",
     "pregunta": "Quina estació ve just abans de l'estiu?",
     "opcions": [
       "Primavera",
@@ -2782,7 +2782,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "A l'hivern fa més fred i és quan és més probable que nevi.",
     "pregunta": "Quan és més probable que nevi?",
     "opcions": [
       "A l'hivern",
