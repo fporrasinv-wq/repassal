@@ -885,7 +885,7 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "«Gos» i «Ós» rimen perquè acaben amb un so semblant; «Pa» no hi rima.",
+    "explicacio": "«Gos» i «Os» rimen perquè acaben amb un so semblant; «Pa» no hi rima.",
     "pregunta": "«Gos» i «Pa» rimen.",
     "resposta_correcta": false
   },
@@ -1980,10 +1980,10 @@ const QUESTIONS = [
     "tipus": "test",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "Qui sol ser més gran, l'avi o el nét?",
+    "pregunta": "Qui sol ser més gran, l'avi o el net?",
     "opcions": [
       "L'avi",
-      "El nét",
+      "El net",
       "Són iguals",
       "Cap dels dos"
     ],
@@ -2521,7 +2521,7 @@ const QUESTIONS = [
     "tipus": "test",
     "origen": "curriculum_base",
     "explicacio": "",
-    "pregunta": "On viu l'ós polar?",
+    "pregunta": "On viu l'os polar?",
     "opcions": [
       "A llocs molt freds",
       "A llocs molt calents",

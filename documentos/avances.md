@@ -312,3 +312,4 @@
   - 1r_eng-4_q5: «She ___ happy» passa de resposta escrita a test (is/are/am/be), perquè escrita admetia «was», «isn't»… Afegida l'explicació. Nou avís «massa-test» a la lliçó (91 avisos), acceptat.
   - Ids i ordre sense canvis (comprovat amb un script: 1088 preguntes, mateix ordre). `node tools/validar.js`: 0 errors. Àudios nous generats i esborrat el de «Casa».
   - Pendent de Tico: «nét» (soc-1_q6), «ós polar» (nat-2_q4) i l'explicació de cat-4_q3 («Ós») amb la norma de 2017 (net, os).
+- Sesión 70, Fase 1: diacrítics de 1r segons la norma de 2017, amb el vistiplau de Tico (30 de desembre). Comprovat al DIEC: «os» (l'animal, «os polar: Os blanc») i «net» (fill d'un fill) s'escriuen sense accent. Canviats: 1r_soc-1_q6 «nét» → «net» (enunciat i opció), 1r_nat-2_q4 «ós polar» → «os polar» i l'explicació de 1r_cat-4_q3 «Ós» → «Os». Àudios refets. Ids i ordre sense canvis; `node tools/validar.js` 0 errors (91 avisos).
