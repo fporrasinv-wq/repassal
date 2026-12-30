@@ -485,6 +485,463 @@ const QUESTIONS = [
     ]
   },
   {
+    "id": "1r_mat-5_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Nombres fins al 99",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "47 són 4 desenes i 7 unitats. Té 4 desenes.",
+    "pregunta": "Quantes desenes té el número 47?",
+    "opcions": [
+      "4",
+      "7",
+      "40",
+      "11"
+    ],
+    "resposta_correcta": "4"
+  },
+  {
+    "id": "1r_mat-5_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Nombres fins al 99",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "3 desenes són 30, i 30 + 5 = 35.",
+    "pregunta": "Quin número són 3 desenes i 5 unitats?",
+    "opcions": [
+      "35",
+      "53",
+      "8",
+      "305"
+    ],
+    "resposta_correcta": "35"
+  },
+  {
+    "id": "1r_mat-5_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Nombres fins al 99",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "60 són 6 desenes, és a dir, 6 vegades 10, i cap unitat.",
+    "pregunta": "El número 60 té 6 desenes i cap unitat.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_mat-5_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Nombres fins al 99",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Després del 59 ve el 60: canviem de desena.",
+    "pregunta": "Quin número ve just després del 59?",
+    "opcions": [
+      "60",
+      "58",
+      "50",
+      "69"
+    ],
+    "resposta_correcta": "60"
+  },
+  {
+    "id": "1r_mat-5_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Nombres fins al 99",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "resposta_escrita",
+    "origen": "curriculum_base",
+    "explicacio": "4 desenes i 6 unitats formen el 46.",
+    "pregunta": "Quant fan 40 + 6?",
+    "resposta_correcta": "46",
+    "respostes_acceptades": [
+      "46",
+      "quaranta-sis",
+      "quarantasis"
+    ]
+  },
+  {
+    "id": "1r_mat-5_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Nombres fins al 99",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "Mirem primer les desenes: 2, 3, 5 i 7. Ordenats: 23, 32, 57 i 75.",
+    "pregunta": "Ordena els números de més petit a més gran.",
+    "elements_ordre_correcte": [
+      "23",
+      "32",
+      "57",
+      "75"
+    ]
+  },
+  {
+    "id": "1r_mat-6_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Monedes i bitllets d'euro",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Un euro són 100 cèntims.",
+    "pregunta": "Quants cèntims té un euro?",
+    "opcions": [
+      "100",
+      "10",
+      "50",
+      "1000"
+    ],
+    "resposta_correcta": "100"
+  },
+  {
+    "id": "1r_mat-6_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Monedes i bitllets d'euro",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Els bitllets d'euro són de 5, 10, 20, 50 euros… No n'hi ha de 3 euros.",
+    "pregunta": "Hi ha bitllets de 3 euros.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_mat-6_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Monedes i bitllets d'euro",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Cinc monedes d'1 euro fan 5 euros: 1 + 1 + 1 + 1 + 1 = 5.",
+    "pregunta": "Un bitllet de 5 euros val el mateix que cinc monedes d'1 euro.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_mat-6_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Monedes i bitllets d'euro",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "2 + 2 = 4. Tens 4 euros.",
+    "pregunta": "Tens dues monedes de 2 euros. Quants euros tens?",
+    "opcions": [
+      "4 euros",
+      "2 euros",
+      "3 euros",
+      "22 euros"
+    ],
+    "resposta_correcta": "4 euros"
+  },
+  {
+    "id": "1r_mat-6_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Monedes i bitllets d'euro",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "5 - 3 = 2. Et tornen 2 euros.",
+    "pregunta": "Un gelat costa 3 euros i pagues amb un bitllet de 5 euros. Quant et tornen?",
+    "opcions": [
+      "2 euros",
+      "3 euros",
+      "8 euros",
+      "1 euro"
+    ],
+    "resposta_correcta": "2 euros"
+  },
+  {
+    "id": "1r_mat-6_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Monedes i bitllets d'euro",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "1 + 1 = 2, 5 + 5 = 10 i 10 + 10 = 20. I dues monedes de 50 cèntims fan 100 cèntims, que és 1 euro.",
+    "pregunta": "Relaciona cada grup de diners amb el que val.",
+    "parelles": [
+      {
+        "a": "Dues monedes d'1 euro",
+        "b": "2 euros"
+      },
+      {
+        "a": "Dos bitllets de 5 euros",
+        "b": "10 euros"
+      },
+      {
+        "a": "Dos bitllets de 10 euros",
+        "b": "20 euros"
+      },
+      {
+        "a": "Dues monedes de 50 cèntims",
+        "b": "1 euro"
+      }
+    ]
+  },
+  {
+    "id": "1r_mat-7_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Formes i posicions",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Una roda és rodona: té forma de cercle.",
+    "pregunta": "Quina forma té una roda?",
+    "opcions": [
+      "Un cercle",
+      "Un quadrat",
+      "Un triangle",
+      "Un rectangle"
+    ],
+    "resposta_correcta": "Un cercle"
+  },
+  {
+    "id": "1r_mat-7_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Formes i posicions",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Un triangle té 3 costats i 3 puntes.",
+    "pregunta": "Quants costats té un triangle?",
+    "opcions": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "resposta_correcta": "3"
+  },
+  {
+    "id": "1r_mat-7_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Formes i posicions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "El quadrat té 4 costats i tots fan el mateix.",
+    "pregunta": "Un quadrat té els 4 costats iguals.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_mat-7_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Formes i posicions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Damunt vol dir a dalt: el llum és a dalt de la taula.",
+    "pregunta": "El llum penja del sostre, damunt de la taula. On és el llum?",
+    "opcions": [
+      "A dalt de la taula",
+      "A sota de la taula",
+      "Darrere de la taula",
+      "Dins de la taula"
+    ],
+    "resposta_correcta": "A dalt de la taula"
+  },
+  {
+    "id": "1r_mat-7_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Formes i posicions",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Sota vol dir a baix: el gat és a baix i la cadira, a dalt.",
+    "pregunta": "Si el gat és sota la cadira, el gat és a baix i la cadira és a dalt.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_mat-7_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Formes i posicions",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "La moneda és un cercle, la porta un rectangle, el senyal de perill un triangle i la casella d'escacs un quadrat.",
+    "pregunta": "Relaciona cada objecte amb la seva forma.",
+    "parelles": [
+      {
+        "a": "Una moneda",
+        "b": "Cercle"
+      },
+      {
+        "a": "Una porta",
+        "b": "Rectangle"
+      },
+      {
+        "a": "Un senyal de perill",
+        "b": "Triangle"
+      },
+      {
+        "a": "Una casella d'escacs",
+        "b": "Quadrat"
+      }
+    ]
+  },
+  {
+    "id": "1r_mat-8_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Sèries i comparar",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Els colors es repeteixen: vermell, blau, vermell, blau… Després del vermell ve el blau.",
+    "pregunta": "Continua la sèrie: vermell, blau, vermell, blau, vermell, __?",
+    "opcions": [
+      "Blau",
+      "Vermell",
+      "Verd",
+      "Groc"
+    ],
+    "resposta_correcta": "Blau"
+  },
+  {
+    "id": "1r_mat-8_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Sèries i comparar",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Sumem 5 cada vegada: 15 + 5 = 20.",
+    "pregunta": "Compta de 5 en 5: 5, 10, 15, __?",
+    "opcions": [
+      "20",
+      "16",
+      "25",
+      "30"
+    ],
+    "resposta_correcta": "20"
+  },
+  {
+    "id": "1r_mat-8_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Sèries i comparar",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "6 + 2 = 8 i 4 + 4 = 8. Les dues sumes fan 8.",
+    "pregunta": "6 + 2 fa el mateix que 4 + 4.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_mat-8_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Sèries i comparar",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El 8 és més gran que el 5, i s'escriu 8 > 5.",
+    "pregunta": "Quin signe posem entre el 8 i el 5 per dir que el 8 és més gran?",
+    "opcions": [
+      ">",
+      "<",
+      "=",
+      "+"
+    ],
+    "resposta_correcta": ">"
+  },
+  {
+    "id": "1r_mat-8_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Sèries i comparar",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "El 30 té 3 desenes i el 13 només en té 1. El 30 és més gran.",
+    "pregunta": "El 30 és més petit que el 13.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_mat-8_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "mat",
+    "tema": "Sèries i comparar",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "De més gran a més petit: 90, 45, 19 i 8.",
+    "pregunta": "Ordena els números de més gran a més petit.",
+    "elements_ordre_correcte": [
+      "90",
+      "45",
+      "19",
+      "8"
+    ]
+  },
+  {
     "id": "1r_cat-1_q1",
     "curs": "1r",
     "cicle": "inicial",
@@ -948,6 +1405,344 @@ const QUESTIONS = [
       "Ocell"
     ],
     "resposta_correcta": "Sabata"
+  },
+  {
+    "id": "1r_cat-5_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "La frase",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El, gat, dorm: són 3 paraules.",
+    "pregunta": "Quantes paraules té la frase «El gat dorm»?",
+    "opcions": [
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    "resposta_correcta": "3"
+  },
+  {
+    "id": "1r_cat-5_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "La frase",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "La frase és: La nena menja pa.",
+    "pregunta": "Ordena les paraules per fer una frase.",
+    "elements_ordre_correcte": [
+      "La",
+      "nena",
+      "menja",
+      "pa"
+    ]
+  },
+  {
+    "id": "1r_cat-5_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "La frase",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Les preguntes acaben amb un interrogant.",
+    "pregunta": "Què posem al final d'una pregunta?",
+    "opcions": [
+      "Un interrogant",
+      "Un punt",
+      "Una coma",
+      "Un guió"
+    ],
+    "resposta_correcta": "Un interrogant"
+  },
+  {
+    "id": "1r_cat-5_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "La frase",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Té paraules ben ordenades i s'entén: és una frase.",
+    "pregunta": "«Avui plou molt» és una frase.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_cat-5_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "La frase",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Les paraules estan desordenades. Ben ordenada seria: El gos corre.",
+    "pregunta": "«Gos el corre» és una frase ben ordenada.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_cat-5_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "La frase",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "La frase ben ordenada és: El sol escalfa.",
+    "pregunta": "Quina frase està ben ordenada?",
+    "opcions": [
+      "El sol escalfa.",
+      "Escalfa el sol el.",
+      "Sol el escalfa.",
+      "El escalfa sol."
+    ],
+    "resposta_correcta": "El sol escalfa."
+  },
+  {
+    "id": "1r_cat-6_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "Sons i lletres: ll, ny, r i rr",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Muntanya» s'escriu amb ny: mun-ta-nya.",
+    "pregunta": "Quina paraula s'escriu amb «ny»?",
+    "opcions": [
+      "Muntanya",
+      "Cavall",
+      "Carro",
+      "Pera"
+    ],
+    "resposta_correcta": "Muntanya"
+  },
+  {
+    "id": "1r_cat-6_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "Sons i lletres: ll, ny, r i rr",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Cavall» acaba amb ll: ca-vall.",
+    "pregunta": "Quina paraula s'escriu amb «ll»?",
+    "opcions": [
+      "Cavall",
+      "Canya",
+      "Gerro",
+      "Taula"
+    ],
+    "resposta_correcta": "Cavall"
+  },
+  {
+    "id": "1r_cat-6_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "Sons i lletres: ll, ny, r i rr",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "A «pera» la r sona suau i s'escriu amb una sola r.",
+    "pregunta": "«Pera» s'escriu amb una sola r.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_cat-6_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "Sons i lletres: ll, ny, r i rr",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Entre dues vocals, la erra forta s'escriu amb rr: ge-rro.",
+    "pregunta": "Quina paraula està ben escrita?",
+    "opcions": [
+      "Gerro",
+      "Gero",
+      "Jerro",
+      "Gerrro"
+    ],
+    "resposta_correcta": "Gerro"
+  },
+  {
+    "id": "1r_cat-6_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "Sons i lletres: ll, ny, r i rr",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "«Canya» s'escriu amb ny: ca-nya.",
+    "pregunta": "«Canya» s'escriu amb «ll».",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_cat-6_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "Sons i lletres: ll, ny, r i rr",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "«Lluna» té ll, «pinya» té ny, «torre» té rr i «cara» té una sola r.",
+    "pregunta": "Relaciona cada paraula amb el so que té.",
+    "parelles": [
+      {
+        "a": "Lluna",
+        "b": "ll"
+      },
+      {
+        "a": "Pinya",
+        "b": "ny"
+      },
+      {
+        "a": "Torre",
+        "b": "rr"
+      },
+      {
+        "a": "Cara",
+        "b": "r"
+      }
+    ]
+  },
+  {
+    "id": "1r_cat-7_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "Ordenar un conte",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El conte comença quan la Laia planta una llavor al jardí.",
+    "pregunta": "Què fa primer la Laia?",
+    "text": "La Laia planta una llavor al jardí. Cada dia la rega amb aigua. Al cap d'unes setmanes, surt una flor vermella.",
+    "opcions": [
+      "Planta una llavor",
+      "Rega la planta",
+      "Cull una flor",
+      "Compra una flor"
+    ],
+    "resposta_correcta": "Planta una llavor"
+  },
+  {
+    "id": "1r_cat-7_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "Ordenar un conte",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El text diu que cada dia la rega amb aigua.",
+    "pregunta": "Què fa la Laia cada dia?",
+    "text": "La Laia planta una llavor al jardí. Cada dia la rega amb aigua. Al cap d'unes setmanes, surt una flor vermella.",
+    "opcions": [
+      "La rega amb aigua",
+      "La pinta",
+      "La trepitja",
+      "No hi fa res"
+    ],
+    "resposta_correcta": "La rega amb aigua"
+  },
+  {
+    "id": "1r_cat-7_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "Ordenar un conte",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "La flor surt al cap d'unes setmanes, no el primer dia.",
+    "pregunta": "La flor surt el primer dia.",
+    "text": "La Laia planta una llavor al jardí. Cada dia la rega amb aigua. Al cap d'unes setmanes, surt una flor vermella.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_cat-7_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "Ordenar un conte",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El text diu que surt una flor vermella.",
+    "pregunta": "De quin color és la flor?",
+    "text": "La Laia planta una llavor al jardí. Cada dia la rega amb aigua. Al cap d'unes setmanes, surt una flor vermella.",
+    "opcions": [
+      "Vermella",
+      "Groga",
+      "Blava",
+      "Blanca"
+    ],
+    "resposta_correcta": "Vermella"
+  },
+  {
+    "id": "1r_cat-7_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "Ordenar un conte",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "Primer planta la llavor, després la rega cada dia i, al final, surt una flor.",
+    "pregunta": "Ordena el que passa al conte.",
+    "text": "La Laia planta una llavor al jardí. Cada dia la rega amb aigua. Al cap d'unes setmanes, surt una flor vermella.",
+    "elements_ordre_correcte": [
+      "Planta una llavor",
+      "Rega cada dia",
+      "Surt una flor"
+    ]
+  },
+  {
+    "id": "1r_cat-7_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cat",
+    "tema": "Ordenar un conte",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "El conte acaba quan surt una flor vermella.",
+    "pregunta": "Al final del conte surt una flor.",
+    "text": "La Laia planta una llavor al jardí. Cada dia la rega amb aigua. Al cap d'unes setmanes, surt una flor vermella.",
+    "resposta_correcta": true
   },
   {
     "id": "1r_cas-1_q1",
@@ -1415,6 +2210,344 @@ const QUESTIONS = [
     "resposta_correcta": "Silla"
   },
   {
+    "id": "1r_cas-5_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "La frase",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El, perro, ladra: son 3 palabras.",
+    "pregunta": "¿Cuántas palabras tiene la frase «El perro ladra»?",
+    "opcions": [
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    "resposta_correcta": "3"
+  },
+  {
+    "id": "1r_cas-5_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "La frase",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "La frase es: El niño come fruta.",
+    "pregunta": "Ordena las palabras para formar una frase.",
+    "elements_ordre_correcte": [
+      "El",
+      "niño",
+      "come",
+      "fruta"
+    ]
+  },
+  {
+    "id": "1r_cas-5_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "La frase",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Las preguntas llevan signos de interrogación: uno al principio y otro al final.",
+    "pregunta": "¿Qué ponemos en una pregunta?",
+    "opcions": [
+      "Signos de interrogación",
+      "Un guion",
+      "Una coma",
+      "Nada"
+    ],
+    "resposta_correcta": "Signos de interrogación"
+  },
+  {
+    "id": "1r_cas-5_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "La frase",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Tiene palabras bien ordenadas y se entiende: es una frase.",
+    "pregunta": "«Hoy hace sol» es una frase.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_cas-5_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "La frase",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Las palabras están desordenadas. Bien ordenada sería: La casa es grande.",
+    "pregunta": "«Casa la grande es» es una frase bien ordenada.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_cas-5_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "La frase",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "La frase bien ordenada es: La luna brilla.",
+    "pregunta": "¿Qué frase está bien ordenada?",
+    "opcions": [
+      "La luna brilla.",
+      "Brilla luna la.",
+      "Luna la brilla.",
+      "La brilla luna."
+    ],
+    "resposta_correcta": "La luna brilla."
+  },
+  {
+    "id": "1r_cas-6_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "Ca, que, qui y ga, gue, gui",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El sonido «que» se escribe con qu: que-so.",
+    "pregunta": "¿Qué palabra está bien escrita?",
+    "opcions": [
+      "Queso",
+      "Keso",
+      "Cueso",
+      "Qeso"
+    ],
+    "resposta_correcta": "Queso"
+  },
+  {
+    "id": "1r_cas-6_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "Ca, que, qui y ga, gue, gui",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Para que suene «gui» escribimos gu: gui-ta-rra.",
+    "pregunta": "¿Qué palabra está bien escrita?",
+    "opcions": [
+      "Guitarra",
+      "Gitarra",
+      "Guitara",
+      "Jitarra"
+    ],
+    "resposta_correcta": "Guitarra"
+  },
+  {
+    "id": "1r_cas-6_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "Ca, que, qui y ga, gue, gui",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Delante de la e y de la i, el sonido de la c fuerte se escribe qu: quie-ro.",
+    "pregunta": "«Quiero» se escribe con «qu».",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_cas-6_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "Ca, que, qui y ga, gue, gui",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Casa» empieza por ca: ca-sa.",
+    "pregunta": "¿Qué palabra empieza por «ca»?",
+    "opcions": [
+      "Casa",
+      "Queso",
+      "Gato",
+      "Kilo"
+    ],
+    "resposta_correcta": "Casa"
+  },
+  {
+    "id": "1r_cas-6_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "Ca, que, qui y ga, gue, gui",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Se escribe «guerra». Sin la u, «ge» suena como en «gente».",
+    "pregunta": "«Gerra» es la forma correcta de escribir «guerra».",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_cas-6_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "Ca, que, qui y ga, gue, gui",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Casa empieza por ca, queso por que, gato por ga y guisante por gui.",
+    "pregunta": "Une cada palabra con su primera sílaba.",
+    "parelles": [
+      {
+        "a": "Casa",
+        "b": "ca"
+      },
+      {
+        "a": "Queso",
+        "b": "que"
+      },
+      {
+        "a": "Gato",
+        "b": "ga"
+      },
+      {
+        "a": "Guisante",
+        "b": "gui"
+      }
+    ]
+  },
+  {
+    "id": "1r_cas-7_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "Ordenar un cuento",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El cuento empieza cuando Pablo se despierta.",
+    "pregunta": "¿Qué hace Pablo primero?",
+    "text": "Pablo se despierta muy temprano. Desayuna leche con galletas. Después coge la mochila y va al colegio.",
+    "opcions": [
+      "Se despierta",
+      "Desayuna",
+      "Va al colegio",
+      "Coge la mochila"
+    ],
+    "resposta_correcta": "Se despierta"
+  },
+  {
+    "id": "1r_cas-7_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "Ordenar un cuento",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El texto dice que desayuna leche con galletas.",
+    "pregunta": "¿Qué desayuna Pablo?",
+    "text": "Pablo se despierta muy temprano. Desayuna leche con galletas. Después coge la mochila y va al colegio.",
+    "opcions": [
+      "Leche con galletas",
+      "Zumo con pan",
+      "Fruta",
+      "Nada"
+    ],
+    "resposta_correcta": "Leche con galletas"
+  },
+  {
+    "id": "1r_cas-7_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "Ordenar un cuento",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Primero desayuna y después coge la mochila.",
+    "pregunta": "Pablo coge la mochila antes de desayunar.",
+    "text": "Pablo se despierta muy temprano. Desayuna leche con galletas. Después coge la mochila y va al colegio.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_cas-7_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "Ordenar un cuento",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Al final coge la mochila y va al colegio.",
+    "pregunta": "¿Adónde va Pablo al final?",
+    "text": "Pablo se despierta muy temprano. Desayuna leche con galletas. Después coge la mochila y va al colegio.",
+    "opcions": [
+      "Al colegio",
+      "Al parque",
+      "A la playa",
+      "A casa de su abuela"
+    ],
+    "resposta_correcta": "Al colegio"
+  },
+  {
+    "id": "1r_cas-7_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "Ordenar un cuento",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "Primero se despierta, después desayuna y al final va al colegio.",
+    "pregunta": "Ordena lo que pasa en el cuento.",
+    "text": "Pablo se despierta muy temprano. Desayuna leche con galletas. Después coge la mochila y va al colegio.",
+    "elements_ordre_correcte": [
+      "Se despierta",
+      "Desayuna",
+      "Va al colegio"
+    ]
+  },
+  {
+    "id": "1r_cas-7_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "cas",
+    "tema": "Ordenar un cuento",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "El texto dice que se despierta muy temprano.",
+    "pregunta": "Pablo se despierta temprano.",
+    "text": "Pablo se despierta muy temprano. Desayuna leche con galletas. Después coge la mochila y va al colegio.",
+    "resposta_correcta": true
+  },
+  {
     "id": "1r_eng-1_q1",
     "curs": "1r",
     "cicle": "inicial",
@@ -1876,6 +3009,356 @@ const QUESTIONS = [
     ]
   },
   {
+    "id": "1r_eng-5_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "Colours",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Vermell» in English is «red».",
+    "pregunta": "How do you say «vermell» in English?",
+    "opcions": [
+      "Red",
+      "Blue",
+      "Green",
+      "Yellow"
+    ],
+    "resposta_correcta": "Red"
+  },
+  {
+    "id": "1r_eng-5_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "Colours",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Groc» in English is «yellow».",
+    "pregunta": "How do you say «groc» in English?",
+    "opcions": [
+      "Yellow",
+      "Red",
+      "Black",
+      "White"
+    ],
+    "resposta_correcta": "Yellow"
+  },
+  {
+    "id": "1r_eng-5_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "Colours",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Yes, grass is green.",
+    "pregunta": "Grass is green.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_eng-5_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "Colours",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "On a sunny day the sky is blue.",
+    "pregunta": "What colour is the sky on a sunny day? ☀️",
+    "opcions": [
+      "Blue",
+      "Red",
+      "Brown",
+      "Pink"
+    ],
+    "resposta_correcta": "Blue"
+  },
+  {
+    "id": "1r_eng-5_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "Colours",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "A banana is yellow, not blue.",
+    "pregunta": "A banana is blue. 🍌",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_eng-5_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "Colours",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Blanc is white, negre is black, verd is green and blau is blue.",
+    "pregunta": "Match each colour.",
+    "parelles": [
+      {
+        "a": "Blanc",
+        "b": "White"
+      },
+      {
+        "a": "Negre",
+        "b": "Black"
+      },
+      {
+        "a": "Verd",
+        "b": "Green"
+      },
+      {
+        "a": "Blau",
+        "b": "Blue"
+      }
+    ]
+  },
+  {
+    "id": "1r_eng-6_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "School things & toys",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Llapis» in English is «pencil».",
+    "pregunta": "How do you say «llapis» in English? ✏️",
+    "opcions": [
+      "Pencil",
+      "Book",
+      "Ball",
+      "Bag"
+    ],
+    "resposta_correcta": "Pencil"
+  },
+  {
+    "id": "1r_eng-6_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "School things & toys",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Llibre» in English is «book».",
+    "pregunta": "How do you say «llibre» in English? 📖",
+    "opcions": [
+      "Book",
+      "Pencil",
+      "Doll",
+      "Chair"
+    ],
+    "resposta_correcta": "Book"
+  },
+  {
+    "id": "1r_eng-6_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "School things & toys",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Yes, «bag» means «motxilla».",
+    "pregunta": "«Bag» means «motxilla». 🎒",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_eng-6_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "School things & toys",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Pilota» in English is «ball».",
+    "pregunta": "How do you say «pilota» in English? ⚽",
+    "opcions": [
+      "Ball",
+      "Car",
+      "Book",
+      "Kite"
+    ],
+    "resposta_correcta": "Ball"
+  },
+  {
+    "id": "1r_eng-6_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "School things & toys",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Cotxe is car, tren is train, nina is doll and estel is kite.",
+    "pregunta": "Match each toy.",
+    "parelles": [
+      {
+        "a": "Cotxe",
+        "b": "Car"
+      },
+      {
+        "a": "Tren",
+        "b": "Train"
+      },
+      {
+        "a": "Nina",
+        "b": "Doll"
+      },
+      {
+        "a": "Estel",
+        "b": "Kite"
+      }
+    ]
+  },
+  {
+    "id": "1r_eng-6_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "School things & toys",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "The sentence is: I have a red ball.",
+    "pregunta": "Order the words to make a sentence.",
+    "elements_ordre_correcte": [
+      "I",
+      "have",
+      "a",
+      "red",
+      "ball"
+    ]
+  },
+  {
+    "id": "1r_eng-7_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "Greetings & feelings",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "In the morning we say «Good morning».",
+    "pregunta": "What do you say in the morning?",
+    "opcions": [
+      "Good morning",
+      "Good night",
+      "Goodbye",
+      "Sorry"
+    ],
+    "resposta_correcta": "Good morning"
+  },
+  {
+    "id": "1r_eng-7_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "Greetings & feelings",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "When we get a present, we say «Thank you».",
+    "pregunta": "What do you say when someone gives you a present? 🎁",
+    "opcions": [
+      "Thank you",
+      "Goodbye",
+      "Sorry",
+      "Good night"
+    ],
+    "resposta_correcta": "Thank you"
+  },
+  {
+    "id": "1r_eng-7_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "Greetings & feelings",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Yes, «sad» means «trist».",
+    "pregunta": "«Sad» means «trist». 😢",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_eng-7_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "Greetings & feelings",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "«Content» in English is «happy».",
+    "pregunta": "How do you say «content» in English? 😀",
+    "opcions": [
+      "Happy",
+      "Sad",
+      "Angry",
+      "Tired"
+    ],
+    "resposta_correcta": "Happy"
+  },
+  {
+    "id": "1r_eng-7_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "Greetings & feelings",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "We say «Hello» when we arrive and «Goodbye» when we leave.",
+    "pregunta": "We say «Goodbye» when we arrive.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_eng-7_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "eng",
+    "tema": "Greetings & feelings",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "The question is: How are you?",
+    "pregunta": "Order the words to make a question.",
+    "elements_ordre_correcte": [
+      "How",
+      "are",
+      "you"
+    ]
+  },
+  {
     "id": "1r_soc-1_q1",
     "curs": "1r",
     "cicle": "inicial",
@@ -2330,6 +3813,351 @@ const QUESTIONS = [
       "El jardiner"
     ],
     "resposta_correcta": "El cuiner o la cuinera"
+  },
+  {
+    "id": "1r_soc-5_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "Els transports i el carrer",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Les persones que van a peu caminen per la vorera.",
+    "pregunta": "Per on hem de caminar pel carrer?",
+    "opcions": [
+      "Per la vorera",
+      "Pel mig de la carretera",
+      "Per la via del tren",
+      "Per on vulguem"
+    ],
+    "resposta_correcta": "Per la vorera"
+  },
+  {
+    "id": "1r_soc-5_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "Els transports i el carrer",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Travessem pel pas de vianants, que és el lloc segur per creuar.",
+    "pregunta": "Per on hem de travessar el carrer?",
+    "opcions": [
+      "Pel pas de vianants",
+      "Per qualsevol lloc",
+      "Entre dos cotxes aparcats",
+      "Corrent pel mig"
+    ],
+    "resposta_correcta": "Pel pas de vianants"
+  },
+  {
+    "id": "1r_soc-5_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "Els transports i el carrer",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "El cinturó ens protegeix si el cotxe frena de cop.",
+    "pregunta": "Al cotxe ens hem de posar el cinturó de seguretat.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_soc-5_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "Els transports i el carrer",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El vaixell navega per l'aigua.",
+    "pregunta": "Quin d'aquests transports va per l'aigua?",
+    "opcions": [
+      "El vaixell",
+      "L'autobús",
+      "El tren",
+      "L'avió"
+    ],
+    "resposta_correcta": "El vaixell"
+  },
+  {
+    "id": "1r_soc-5_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "Els transports i el carrer",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Amb el vermell ens esperem. Travessem amb el verd i mirant a banda i banda.",
+    "pregunta": "Podem travessar quan el semàfor dels vianants és vermell.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_soc-5_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "Els transports i el carrer",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "L'avió va per l'aire, el vaixell per l'aigua, el tren per la via i el cotxe per la carretera.",
+    "pregunta": "Relaciona cada transport amb per on va.",
+    "parelles": [
+      {
+        "a": "Avió",
+        "b": "Per l'aire"
+      },
+      {
+        "a": "Vaixell",
+        "b": "Per l'aigua"
+      },
+      {
+        "a": "Tren",
+        "b": "Per la via"
+      },
+      {
+        "a": "Cotxe",
+        "b": "Per la carretera"
+      }
+    ]
+  },
+  {
+    "id": "1r_soc-6_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "El pas del temps",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Una setmana té 7 dies: de dilluns a diumenge.",
+    "pregunta": "Quants dies té una setmana?",
+    "opcions": [
+      "7",
+      "5",
+      "10",
+      "12"
+    ],
+    "resposta_correcta": "7"
+  },
+  {
+    "id": "1r_soc-6_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "El pas del temps",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Després de dilluns ve dimarts.",
+    "pregunta": "Quin dia ve després de dilluns?",
+    "opcions": [
+      "Dimarts",
+      "Diumenge",
+      "Dijous",
+      "Divendres"
+    ],
+    "resposta_correcta": "Dimarts"
+  },
+  {
+    "id": "1r_soc-6_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "El pas del temps",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Ahir és el dia que ja ha passat, just abans d'avui. Demà és el dia de després.",
+    "pregunta": "Ahir és el dia d'abans d'avui.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_soc-6_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "El pas del temps",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "L'any comença el gener i acaba el desembre.",
+    "pregunta": "Quin és el primer mes de l'any?",
+    "opcions": [
+      "Gener",
+      "Desembre",
+      "Març",
+      "Setembre"
+    ],
+    "resposta_correcta": "Gener"
+  },
+  {
+    "id": "1r_soc-6_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "El pas del temps",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Quan els avis eren petits no hi havia mòbils ni tauletes. Jugaven amb pilotes, baldufes i nines.",
+    "pregunta": "Quan els avis eren petits, ja tenien mòbils i tauletes.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_soc-6_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "El pas del temps",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "El dia comença al matí, després ve el migdia, la tarda i, al final, la nit.",
+    "pregunta": "Ordena les parts del dia.",
+    "elements_ordre_correcte": [
+      "El matí",
+      "El migdia",
+      "La tarda",
+      "La nit"
+    ]
+  },
+  {
+    "id": "1r_soc-7_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "Festes i tradicions",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Per Sant Jordi, el 23 d'abril, es regalen llibres i roses.",
+    "pregunta": "Quin dia es regalen llibres i roses?",
+    "opcions": [
+      "Sant Jordi",
+      "Nadal",
+      "Carnestoltes",
+      "La Castanyada"
+    ],
+    "resposta_correcta": "Sant Jordi"
+  },
+  {
+    "id": "1r_soc-7_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "Festes i tradicions",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Per la Castanyada mengem castanyes i panellets.",
+    "pregunta": "Què mengem per la Castanyada?",
+    "opcions": [
+      "Castanyes i panellets",
+      "Torrons",
+      "La mona",
+      "La coca de Sant Joan"
+    ],
+    "resposta_correcta": "Castanyes i panellets"
+  },
+  {
+    "id": "1r_soc-7_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "Festes i tradicions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "La nit de Sant Joan, a l'estiu, es fan fogueres i revetlles.",
+    "pregunta": "La nit de Sant Joan es fan fogueres.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_soc-7_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "Festes i tradicions",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Per Carnestoltes ens disfressem.",
+    "pregunta": "En quina festa ens disfressem?",
+    "opcions": [
+      "Carnestoltes",
+      "Sant Jordi",
+      "La Castanyada",
+      "Sant Joan"
+    ],
+    "resposta_correcta": "Carnestoltes"
+  },
+  {
+    "id": "1r_soc-7_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "Festes i tradicions",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "El tió es fa cagar per Nadal, a l'hivern.",
+    "pregunta": "El tió es fa cagar a l'estiu.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_soc-7_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "soc",
+    "tema": "Festes i tradicions",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Per Nadal fem cagar el tió, per Pasqua mengem la mona, per Sant Joan mengem coca i per Sant Jordi regalem roses.",
+    "pregunta": "Relaciona cada festa amb una tradició.",
+    "parelles": [
+      {
+        "a": "Nadal",
+        "b": "Fer cagar el tió"
+      },
+      {
+        "a": "Pasqua",
+        "b": "Menjar la mona"
+      },
+      {
+        "a": "Sant Joan",
+        "b": "Menjar coca"
+      },
+      {
+        "a": "Sant Jordi",
+        "b": "Regalar una rosa"
+      }
+    ]
   },
   {
     "id": "1r_nat-1_q1",
@@ -2791,6 +4619,351 @@ const QUESTIONS = [
       "Mai"
     ],
     "resposta_correcta": "A l'hivern"
+  },
+  {
+    "id": "1r_nat-5_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "El cos i els cinc sentits",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Veiem amb els ulls: és el sentit de la vista.",
+    "pregunta": "Amb quina part del cos veiem?",
+    "opcions": [
+      "Amb els ulls",
+      "Amb les orelles",
+      "Amb el nas",
+      "Amb les mans"
+    ],
+    "resposta_correcta": "Amb els ulls"
+  },
+  {
+    "id": "1r_nat-5_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "El cos i els cinc sentits",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Tenim cinc sentits: vista, oïda, olfacte, gust i tacte.",
+    "pregunta": "Quants sentits tenim?",
+    "opcions": [
+      "5",
+      "3",
+      "10",
+      "2"
+    ],
+    "resposta_correcta": "5"
+  },
+  {
+    "id": "1r_nat-5_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "El cos i els cinc sentits",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "El nas és la part del cos de l'olfacte: amb ell sentim les olors.",
+    "pregunta": "Amb el nas sentim les olors.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_nat-5_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "El cos i els cinc sentits",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "El gust ens diu si una cosa és dolça, salada o àcida. Ho notem amb la llengua.",
+    "pregunta": "Amb quin sentit notem si una sopa és salada?",
+    "opcions": [
+      "El gust",
+      "La vista",
+      "L'oïda",
+      "El tacte"
+    ],
+    "resposta_correcta": "El gust"
+  },
+  {
+    "id": "1r_nat-5_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "El cos i els cinc sentits",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "La música la sentim amb l'oïda, amb les orelles.",
+    "pregunta": "Sentim la música amb el tacte.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_nat-5_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "El cos i els cinc sentits",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "Veiem amb els ulls, sentim els sons amb les orelles, les olors amb el nas i tot el que toquem amb la pell.",
+    "pregunta": "Relaciona cada sentit amb la part del cos.",
+    "parelles": [
+      {
+        "a": "Vista",
+        "b": "Ulls"
+      },
+      {
+        "a": "Oïda",
+        "b": "Orelles"
+      },
+      {
+        "a": "Olfacte",
+        "b": "Nas"
+      },
+      {
+        "a": "Tacte",
+        "b": "Pell"
+      }
+    ]
+  },
+  {
+    "id": "1r_nat-6_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "Les plantes",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Les arrels són sota terra.",
+    "pregunta": "Quina part de la planta és sota terra?",
+    "opcions": [
+      "L'arrel",
+      "La flor",
+      "La fulla",
+      "El fruit"
+    ],
+    "resposta_correcta": "L'arrel"
+  },
+  {
+    "id": "1r_nat-6_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "Les plantes",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Les arrels aguanten la planta i agafen l'aigua de la terra.",
+    "pregunta": "Què fan les arrels?",
+    "opcions": [
+      "Agafen l'aigua de la terra",
+      "Fan flors",
+      "Fan olor",
+      "Volen"
+    ],
+    "resposta_correcta": "Agafen l'aigua de la terra"
+  },
+  {
+    "id": "1r_nat-6_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "Les plantes",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Les plantes neixen, creixen, s'alimenten i fan llavors: són éssers vius.",
+    "pregunta": "Les plantes són éssers vius.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_nat-6_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "Les plantes",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "La poma és el fruit de la pomera.",
+    "pregunta": "Quina d'aquestes coses és un fruit?",
+    "opcions": [
+      "La poma",
+      "L'arrel",
+      "La tija",
+      "La fulla"
+    ],
+    "resposta_correcta": "La poma"
+  },
+  {
+    "id": "1r_nat-6_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "Les plantes",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Les plantes necessiten llum per viure i créixer.",
+    "pregunta": "Una planta pot viure sempre a les fosques, sense llum.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_nat-6_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "Les plantes",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "emparellar",
+    "origen": "curriculum_base",
+    "explicacio": "L'arrel agafa l'aigua, la tija aguanta la planta, les fulles agafen la llum i les flors fan les llavors.",
+    "pregunta": "Relaciona cada part de la planta amb el que fa.",
+    "parelles": [
+      {
+        "a": "Arrel",
+        "b": "Agafa l'aigua de la terra"
+      },
+      {
+        "a": "Tija",
+        "b": "Aguanta les fulles i les flors"
+      },
+      {
+        "a": "Fulla",
+        "b": "Agafa la llum del sol"
+      },
+      {
+        "a": "Flor",
+        "b": "Fa les llavors"
+      }
+    ]
+  },
+  {
+    "id": "1r_nat-7_q1",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "Hàbits saludables",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Ens rentem les mans abans de menjar i després d'anar al lavabo.",
+    "pregunta": "Quan ens hem de rentar les mans?",
+    "opcions": [
+      "Abans de menjar",
+      "Només a l'estiu",
+      "Mai",
+      "Un cop l'any"
+    ],
+    "resposta_correcta": "Abans de menjar"
+  },
+  {
+    "id": "1r_nat-7_q2",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "Hàbits saludables",
+    "dificultat": 1,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "La fruita i el pa ens donen energia sana. Les llaminadures i els refrescos tenen massa sucre.",
+    "pregunta": "Quin d'aquests esmorzars és més saludable?",
+    "opcions": [
+      "Fruita i pa amb tomàquet",
+      "Llaminadures",
+      "Patates de bossa",
+      "Un refresc"
+    ],
+    "resposta_correcta": "Fruita i pa amb tomàquet"
+  },
+  {
+    "id": "1r_nat-7_q3",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "Hàbits saludables",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Quan dormim, el cos descansa i l'endemà tenim forces.",
+    "pregunta": "Dormir bé ens ajuda a estar bé l'endemà.",
+    "resposta_correcta": true
+  },
+  {
+    "id": "1r_nat-7_q4",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "Hàbits saludables",
+    "dificultat": 2,
+    "nivell": "normal",
+    "tipus": "test",
+    "origen": "curriculum_base",
+    "explicacio": "Ens rentem les dents després de cada àpat perquè no es facin malbé.",
+    "pregunta": "Quan ens hem de rentar les dents?",
+    "opcions": [
+      "Després de cada àpat",
+      "Un cop a la setmana",
+      "Mai",
+      "Només quan anem al dentista"
+    ],
+    "resposta_correcta": "Després de cada àpat"
+  },
+  {
+    "id": "1r_nat-7_q5",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "Hàbits saludables",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "veritat_fals",
+    "origen": "curriculum_base",
+    "explicacio": "Córrer, saltar i jugar fa que el cos estigui fort i sa.",
+    "pregunta": "Per estar sans és millor no moure's gaire.",
+    "resposta_correcta": false
+  },
+  {
+    "id": "1r_nat-7_q6",
+    "curs": "1r",
+    "cicle": "inicial",
+    "materia": "nat",
+    "tema": "Hàbits saludables",
+    "dificultat": 3,
+    "nivell": "normal",
+    "tipus": "ordenar",
+    "origen": "curriculum_base",
+    "explicacio": "Primer ens mullem les mans, després hi posem sabó, ens esbandim i, al final, ens eixuguem.",
+    "pregunta": "Ordena els passos per rentar-nos les mans.",
+    "elements_ordre_correcte": [
+      "Mullar-nos les mans",
+      "Posar-nos sabó",
+      "Esbandir-nos",
+      "Eixugar-nos"
+    ]
   },
   {
     "id": "4t_mat-1_q1",
