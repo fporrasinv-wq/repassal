@@ -6,9 +6,801 @@
      botó «Explicació». Cada pas té títol, text i, si cal, un exemple
      (els salts de línia \n es respecten; amb mono: true es mostra en lletra
      d'amplada fixa, per alinear comptes en columna).
+   A 1r la veu les llegeix soles (frasesTargeta() de veu.js); els àudios
+   es generen amb tools/generar-veu.js.
    Com les targetes, NO són preguntes: les ha de revisar un mestre. */
 
 const EXPLICACIONS = {
+  "1r|mat|Nombres fins a 20": {
+    "resum": "Avui comptem fins al 20 i mirem quin número és més gran.",
+    "passos": [
+      {
+        "titol": "Comptar",
+        "text": "Quan comptem, cada número és un més que el d'abans.",
+        "exemple": "1, 2, 3, 4, 5… fins al 20"
+      },
+      {
+        "titol": "Abans i després",
+        "text": "El número d'abans és un menys. El número de després és un més.",
+        "exemple": "Abans del 15 hi ha el 14.\nDesprés del 15 hi ha el 16."
+      },
+      {
+        "titol": "Més gran o més petit",
+        "text": "El número que arriba més tard quan comptem és més gran.",
+        "exemple": "El 17 és més gran que el 12.\nS'escriu així: 17 > 12"
+      }
+    ]
+  },
+  "1r|mat|Sumes i restes fins a 20": {
+    "resum": "Sumar és ajuntar i restar és treure. Avui fem sumes i restes fins al 20.",
+    "passos": [
+      {
+        "titol": "Sumar",
+        "text": "Quan sumem, ajuntem coses i en tenim més.",
+        "exemple": "3 + 2 = 5"
+      },
+      {
+        "titol": "Restar",
+        "text": "Quan restem, en traiem i en queden menys.",
+        "exemple": "7 - 3 = 4"
+      },
+      {
+        "titol": "Un truc: passar pel 10",
+        "text": "Per sumar 8 + 5, primer arribem al 10 i després afegim el que falta.",
+        "exemple": "8 + 2 = 10\n10 + 3 = 13\nPer tant, 8 + 5 = 13"
+      }
+    ]
+  },
+  "1r|mat|El doble i la meitat": {
+    "resum": "El doble és sumar el mateix número dues vegades. La meitat és partir en dues parts iguals.",
+    "passos": [
+      {
+        "titol": "El doble",
+        "text": "Per fer el doble d'un número, el sumem amb ell mateix.",
+        "exemple": "El doble de 4: 4 + 4 = 8"
+      },
+      {
+        "titol": "La meitat",
+        "text": "Per fer la meitat, ho repartim en dues parts iguals.",
+        "exemple": "La meitat de 10 és 5,\nperquè 5 + 5 = 10."
+      },
+      {
+        "titol": "Doble i meitat van junts",
+        "text": "Si el doble de 3 és 6, la meitat de 6 és 3.",
+        "exemple": "3 + 3 = 6"
+      }
+    ]
+  },
+  "1r|mat|Problemes i mesures": {
+    "resum": "Avui resolem problemes petits i parlem de l'hora i dels mesos de l'any.",
+    "passos": [
+      {
+        "titol": "Llegir el problema",
+        "text": "Primer pensem: ens en donen més, o en perdem? Si ens en donen, sumem. Si en perdem, restem.",
+        "exemple": "Tinc 8 caramels i me'n donen 5: 8 + 5 = 13"
+      },
+      {
+        "titol": "El rellotge",
+        "text": "L'agulla petita marca l'hora. Quan l'agulla gran apunta al 12, és l'hora en punt.",
+        "exemple": "Agulla petita al 3 i gran al 12:\nsón les 3 en punt."
+      },
+      {
+        "titol": "L'any",
+        "text": "Un any té 12 mesos. Comença el gener i acaba el desembre."
+      }
+    ]
+  },
+  "1r|mat|Nombres fins al 99": {
+    "resum": "Els números grans es fan amb desenes i unitats. Una desena són 10 unitats.",
+    "passos": [
+      {
+        "titol": "La desena",
+        "text": "Quan tenim 10 coses, fem un grup: és una desena.",
+        "exemple": "10 unitats = 1 desena"
+      },
+      {
+        "titol": "Desenes i unitats",
+        "text": "La primera xifra diu les desenes i la segona, les unitats.",
+        "exemple": "47 = 4 desenes i 7 unitats"
+      },
+      {
+        "titol": "Comparar",
+        "text": "Per saber quin número és més gran, mirem primer les desenes.",
+        "exemple": "El 52 és més gran que el 25,\nperquè 5 desenes són més que 2."
+      }
+    ]
+  },
+  "1r|mat|Monedes i bitllets d'euro": {
+    "resum": "Amb els euros paguem les coses. Hi ha monedes i bitllets.",
+    "passos": [
+      {
+        "titol": "Les monedes",
+        "text": "Hi ha monedes de cèntims i monedes d'1 i de 2 euros. Un euro són 100 cèntims.",
+        "exemple": "1 euro = 100 cèntims"
+      },
+      {
+        "titol": "Els bitllets",
+        "text": "Els bitllets valen més: n'hi ha de 5, de 10, de 20 i de 50 euros.",
+        "exemple": "Un bitllet de 5 euros = 5 monedes d'1 euro"
+      },
+      {
+        "titol": "El canvi",
+        "text": "Si paguem amb més diners del que costa una cosa, ens tornen la diferència.",
+        "exemple": "Costa 3 euros i pago 5:\n5 - 3 = 2. Em tornen 2 euros."
+      }
+    ]
+  },
+  "1r|mat|Formes i posicions": {
+    "resum": "Avui mirem les formes de les coses i on són: a dalt, a baix, davant o darrere.",
+    "passos": [
+      {
+        "titol": "Les formes",
+        "text": "El cercle és rodó. El triangle té 3 costats. El quadrat té 4 costats iguals. El rectangle té 4 costats, dos de llargs i dos de curts."
+      },
+      {
+        "titol": "A dalt i a baix",
+        "text": "Damunt vol dir a dalt. Sota vol dir a baix.",
+        "exemple": "El llum és a dalt de la taula.\nEl gat és sota la cadira."
+      },
+      {
+        "titol": "Davant i darrere",
+        "text": "Davant és la part que veus. Darrere és la part amagada.",
+        "exemple": "La motxilla és darrere de la porta."
+      }
+    ]
+  },
+  "1r|mat|Sèries i comparar": {
+    "resum": "Una sèrie és una cosa que es repeteix seguint una regla. Avui també comparem números.",
+    "passos": [
+      {
+        "titol": "Les sèries",
+        "text": "Mirem què es repeteix i continuem igual.",
+        "exemple": "vermell, blau, vermell, blau…\nDesprés ve el vermell."
+      },
+      {
+        "titol": "Comptar de 2 en 2 i de 5 en 5",
+        "text": "Sumem sempre el mateix número.",
+        "exemple": "2, 4, 6, 8…\n5, 10, 15, 20…"
+      },
+      {
+        "titol": "Comparar",
+        "text": "El signe > vol dir més gran que. El signe < vol dir més petit que. El signe = vol dir igual.",
+        "exemple": "8 > 5\n3 < 7\n4 + 4 = 8"
+      }
+    ]
+  },
+  "1r|cat|Síl·labes i lletres": {
+    "resum": "Les paraules es parteixen en trossos que es diuen síl·labes. Les lletres poden ser vocals o consonants.",
+    "passos": [
+      {
+        "titol": "Les vocals",
+        "text": "Les vocals són cinc: a, e, i, o, u. Les altres lletres són consonants."
+      },
+      {
+        "titol": "Les síl·labes",
+        "text": "Picant de mans mentre diem una paraula, cada cop és una síl·laba.",
+        "exemple": "pi-lo-ta: 3 síl·labes"
+      },
+      {
+        "titol": "Comptar síl·labes",
+        "text": "Hi ha paraules curtes i paraules llargues.",
+        "exemple": "sol: 1\ncot-xe: 2\npa-pa-llo-na: 4"
+      }
+    ]
+  },
+  "1r|cat|Plurals i paraules": {
+    "resum": "Avui passem paraules d'una a moltes, de nen a nena, i busquem contraris.",
+    "passos": [
+      {
+        "titol": "El plural",
+        "text": "Quan n'hi ha més d'un, normalment afegim una s.",
+        "exemple": "un gat, dos gats\nuna flor, moltes flors"
+      },
+      {
+        "titol": "Paraules que acaben en a",
+        "text": "Si la paraula acaba en a, la a es converteix en es.",
+        "exemple": "casa, cases"
+      },
+      {
+        "titol": "Nen i nena, gran i petit",
+        "text": "Moltes paraules tenen femení. I moltes tenen un contrari.",
+        "exemple": "nen, nena\ngran, petit"
+      }
+    ]
+  },
+  "1r|cat|Comprensió lectora": {
+    "resum": "Avui llegim un text curt i responem preguntes. La resposta sempre és al text.",
+    "passos": [
+      {
+        "titol": "Llegir a poc a poc",
+        "text": "Primer llegim tot el text, sense córrer. Si cal, el tornem a llegir."
+      },
+      {
+        "titol": "Buscar la resposta",
+        "text": "Mirem què ens pregunten: qui, què, on o com. Després busquem aquella paraula al text."
+      },
+      {
+        "titol": "No inventar",
+        "text": "Responem el que diu el text, no el que ens imaginem."
+      }
+    ]
+  },
+  "1r|cat|Rimes i categories": {
+    "resum": "Dues paraules rimen quan acaben igual. També agrupem paraules: fruites, animals, mobles…",
+    "passos": [
+      {
+        "titol": "Les rimes",
+        "text": "Escoltem com acaben les paraules.",
+        "exemple": "pastís, anís\ntassa, massa"
+      },
+      {
+        "titol": "Les categories",
+        "text": "Les paraules que s'assemblen van juntes en un grup.",
+        "exemple": "Fruites: poma, pera, plàtan\nAnimals: gat, peix, ocell"
+      },
+      {
+        "titol": "La que no hi va",
+        "text": "Si una paraula no és del grup, és la que sobra.",
+        "exemple": "poma, pera, cadira: sobra cadira"
+      }
+    ]
+  },
+  "1r|cat|La frase": {
+    "resum": "Una frase són paraules ben ordenades que diuen una cosa que s'entén.",
+    "passos": [
+      {
+        "titol": "Les paraules",
+        "text": "Una frase té paraules separades per espais. Les podem comptar.",
+        "exemple": "El gat dorm: 3 paraules"
+      },
+      {
+        "titol": "L'ordre",
+        "text": "Si canviem l'ordre de les paraules, la frase no s'entén.",
+        "exemple": "El gos corre: ben ordenada\nGos el corre: desordenada"
+      },
+      {
+        "titol": "Preguntes",
+        "text": "Quan preguntem alguna cosa, al final posem un interrogant.",
+        "exemple": "Com et dius?"
+      }
+    ]
+  },
+  "1r|cat|Sons i lletres: ll, ny, r i rr": {
+    "resum": "Hi ha sons que s'escriuen amb dues lletres: ll, ny i rr.",
+    "passos": [
+      {
+        "titol": "La ll i la ny",
+        "text": "La ll i la ny són dues lletres que fan un sol so.",
+        "exemple": "lluna, cavall\nmuntanya, pinya"
+      },
+      {
+        "titol": "La r suau",
+        "text": "Entre dues vocals, una sola r sona suau.",
+        "exemple": "pera, cara"
+      },
+      {
+        "titol": "La rr forta",
+        "text": "Entre dues vocals, si sona forta, l'escrivim doble: rr.",
+        "exemple": "gerro, torre, carro"
+      }
+    ]
+  },
+  "1r|cat|Ordenar un conte": {
+    "resum": "Els contes tenen un ordre: un principi, un mig i un final.",
+    "passos": [
+      {
+        "titol": "El principi",
+        "text": "Al principi coneixem qui hi ha i què fa primer."
+      },
+      {
+        "titol": "El mig",
+        "text": "Després passen coses. Paraules com «després» o «cada dia» ens ajuden a ordenar-les."
+      },
+      {
+        "titol": "El final",
+        "text": "Al final acaba la història.",
+        "exemple": "Primer planta una llavor.\nDesprés la rega.\nAl final surt una flor."
+      }
+    ]
+  },
+  "1r|cas|Sílabas y letras": {
+    "resum": "Las palabras se dividen en trozos que se llaman sílabas. Las letras pueden ser vocales o consonantes.",
+    "passos": [
+      {
+        "titol": "Las vocales",
+        "text": "Las vocales son cinco: a, e, i, o, u. Las demás letras son consonantes."
+      },
+      {
+        "titol": "Las sílabas",
+        "text": "Si damos una palmada en cada trozo de la palabra, contamos las sílabas.",
+        "exemple": "pe-lo-ta: 3 sílabas"
+      },
+      {
+        "titol": "Contar sílabas",
+        "text": "Hay palabras cortas y palabras largas.",
+        "exemple": "sol: 1\nco-che: 2\nma-ri-po-sa: 4"
+      }
+    ]
+  },
+  "1r|cas|Plurales y palabras": {
+    "resum": "Hoy pasamos palabras de una a muchas, de niño a niña, y buscamos contrarios.",
+    "passos": [
+      {
+        "titol": "El plural",
+        "text": "Cuando hay más de uno, añadimos una s.",
+        "exemple": "un gato, dos gatos"
+      },
+      {
+        "titol": "Palabras que acaban en consonante",
+        "text": "Si la palabra acaba en consonante, añadimos -es.",
+        "exemple": "una flor, muchas flores"
+      },
+      {
+        "titol": "Niño y niña, grande y pequeño",
+        "text": "Muchas palabras tienen femenino. Y muchas tienen un contrario.",
+        "exemple": "niño, niña\ngrande, pequeño"
+      }
+    ]
+  },
+  "1r|cas|Comprensión lectora": {
+    "resum": "Hoy leemos un texto corto y contestamos preguntas. La respuesta siempre está en el texto.",
+    "passos": [
+      {
+        "titol": "Leer despacio",
+        "text": "Primero leemos todo el texto, sin correr. Si hace falta, lo leemos otra vez."
+      },
+      {
+        "titol": "Buscar la respuesta",
+        "text": "Miramos qué nos preguntan: quién, qué, dónde o cuándo. Después buscamos esa palabra en el texto."
+      },
+      {
+        "titol": "No inventar",
+        "text": "Contestamos lo que dice el texto, no lo que imaginamos."
+      }
+    ]
+  },
+  "1r|cas|Rimas y categorías": {
+    "resum": "Dos palabras riman cuando terminan igual. También agrupamos palabras: frutas, animales, muebles…",
+    "passos": [
+      {
+        "titol": "Las rimas",
+        "text": "Escuchamos cómo terminan las palabras.",
+        "exemple": "ratón, camión\npan, flan"
+      },
+      {
+        "titol": "Las categorías",
+        "text": "Las palabras que se parecen van juntas en un grupo.",
+        "exemple": "Frutas: manzana, pera, plátano\nAnimales: gato, pez, pájaro"
+      },
+      {
+        "titol": "La que sobra",
+        "text": "Si una palabra no es del grupo, es la que sobra.",
+        "exemple": "manzana, pera, silla: sobra silla"
+      }
+    ]
+  },
+  "1r|cas|La frase": {
+    "resum": "Una frase son palabras bien ordenadas que dicen algo que se entiende.",
+    "passos": [
+      {
+        "titol": "Las palabras",
+        "text": "Una frase tiene palabras separadas por espacios. Las podemos contar.",
+        "exemple": "El perro ladra: 3 palabras"
+      },
+      {
+        "titol": "El orden",
+        "text": "Si cambiamos el orden de las palabras, la frase no se entiende.",
+        "exemple": "La casa es grande: bien ordenada\nCasa la grande es: desordenada"
+      },
+      {
+        "titol": "Las preguntas",
+        "text": "Las preguntas llevan signos de interrogación: uno al principio y otro al final.",
+        "exemple": "¿Cómo te llamas?"
+      }
+    ]
+  },
+  "1r|cas|Ca, que, qui y ga, gue, gui": {
+    "resum": "Algunos sonidos se escriben de una forma u otra según la vocal que va detrás.",
+    "passos": [
+      {
+        "titol": "Ca, que, qui",
+        "text": "Con a y con o escribimos c. Con e y con i escribimos qu.",
+        "exemple": "casa, queso, quiero"
+      },
+      {
+        "titol": "Ga, gue, gui",
+        "text": "Con a y con o escribimos g. Con e y con i escribimos gu.",
+        "exemple": "gato, guerra, guitarra"
+      },
+      {
+        "titol": "La u no suena",
+        "text": "En que, qui, gue y gui la u se escribe, pero no se pronuncia."
+      }
+    ]
+  },
+  "1r|cas|Ordenar un cuento": {
+    "resum": "Los cuentos tienen un orden: un principio, un medio y un final.",
+    "passos": [
+      {
+        "titol": "El principio",
+        "text": "Al principio conocemos quién hay y qué hace primero."
+      },
+      {
+        "titol": "El medio",
+        "text": "Después pasan cosas. Palabras como «después» nos ayudan a ordenarlas."
+      },
+      {
+        "titol": "El final",
+        "text": "Al final termina la historia.",
+        "exemple": "Primero se despierta.\nDespués desayuna.\nAl final va al colegio."
+      }
+    ]
+  },
+  "1r|eng|Numbers 1-10": {
+    "resum": "Avui aprenem a comptar de l'1 al 10 en anglès.",
+    "passos": [
+      {
+        "titol": "De l'1 al 5",
+        "text": "one, two, three, four, five"
+      },
+      {
+        "titol": "Del 6 al 10",
+        "text": "six, seven, eight, nine, ten"
+      },
+      {
+        "titol": "Practica",
+        "text": "Compta els dits de les mans en anglès: one, two, three… fins a ten!"
+      }
+    ]
+  },
+  "1r|eng|Family & body": {
+    "resum": "Avui aprenem com es diu la família i algunes parts del cos en anglès.",
+    "passos": [
+      {
+        "titol": "La família",
+        "text": "mother és la mare, father és el pare, brother és el germà i sister és la germana."
+      },
+      {
+        "titol": "El cos",
+        "text": "hand és la mà, foot és el peu, head és el cap i eye és l'ull."
+      },
+      {
+        "titol": "Practica",
+        "text": "Toca't el cap i digues head. Toca't la mà i digues hand."
+      }
+    ]
+  },
+  "1r|eng|Food & animals": {
+    "resum": "Avui aprenem menjars i animals en anglès.",
+    "passos": [
+      {
+        "titol": "El menjar",
+        "text": "apple és la poma, bread és el pa, milk és la llet i water és l'aigua."
+      },
+      {
+        "titol": "Els animals",
+        "text": "horse és el cavall, cow és la vaca, pig és el porc i sheep és l'ovella."
+      },
+      {
+        "titol": "Una frase",
+        "text": "Per dir que t'agrada una cosa, diem I like.",
+        "exemple": "I like apples."
+      }
+    ]
+  },
+  "1r|eng|Simple sentences": {
+    "resum": "Avui fem frases curtes en anglès amb is, are i am.",
+    "passos": [
+      {
+        "titol": "I am",
+        "text": "Quan parlem de nosaltres mateixos, diem I am.",
+        "exemple": "I am six years old."
+      },
+      {
+        "titol": "It is, this is",
+        "text": "Per a una sola cosa, fem servir is.",
+        "exemple": "This is a dog.\nShe is happy."
+      },
+      {
+        "titol": "They are, these are",
+        "text": "Per a moltes coses, fem servir are.",
+        "exemple": "These are cats."
+      }
+    ]
+  },
+  "1r|eng|Colours": {
+    "resum": "Avui aprenem els colors en anglès.",
+    "passos": [
+      {
+        "titol": "Els primers colors",
+        "text": "red és vermell, blue és blau, yellow és groc i green és verd."
+      },
+      {
+        "titol": "Més colors",
+        "text": "white és blanc, black és negre, brown és marró i pink és rosa."
+      },
+      {
+        "titol": "Practica",
+        "text": "Mira al teu voltant i digues el color de les coses en anglès.",
+        "exemple": "The sky is blue.\nGrass is green."
+      }
+    ]
+  },
+  "1r|eng|School things & toys": {
+    "resum": "Avui aprenem com es diuen les coses de l'escola i les joguines en anglès.",
+    "passos": [
+      {
+        "titol": "L'escola",
+        "text": "pencil és el llapis, book és el llibre i bag és la motxilla."
+      },
+      {
+        "titol": "Les joguines",
+        "text": "ball és la pilota, doll és la nina, car és el cotxe, train és el tren i kite és l'estel."
+      },
+      {
+        "titol": "Una frase",
+        "text": "Per dir que tens una cosa, diem I have.",
+        "exemple": "I have a red ball."
+      }
+    ]
+  },
+  "1r|eng|Greetings & feelings": {
+    "resum": "Avui aprenem a saludar i a dir com estem en anglès.",
+    "passos": [
+      {
+        "titol": "Saludar",
+        "text": "Hello vol dir hola. Goodbye vol dir adéu. Good morning es diu al matí i good night, a la nit."
+      },
+      {
+        "titol": "Ser amable",
+        "text": "Thank you vol dir gràcies. Sorry vol dir perdó."
+      },
+      {
+        "titol": "Com estàs?",
+        "text": "How are you? vol dir com estàs? Podem estar happy, que és content, o sad, que és trist."
+      }
+    ]
+  },
+  "1r|soc|La família": {
+    "resum": "La família són les persones que ens estimen i amb qui vivim o que són parents nostres.",
+    "passos": [
+      {
+        "titol": "Pares i germans",
+        "text": "Els pares són el pare i la mare. Els germans són els altres fills dels teus pares."
+      },
+      {
+        "titol": "Avis i nets",
+        "text": "Els avis són els pares dels teus pares. Tu ets el seu net o la seva neta."
+      },
+      {
+        "titol": "Tiets, cosins i nebots",
+        "text": "Els germans dels teus pares són els teus tiets. Els fills dels teus tiets són els teus cosins."
+      }
+    ]
+  },
+  "1r|soc|L'escola i les normes": {
+    "resum": "A l'escola hi ha normes que ens ajuden a aprendre i a estar bé tots junts.",
+    "passos": [
+      {
+        "titol": "Escoltar",
+        "text": "Quan algú parla, l'escoltem en silenci i esperem el nostre torn."
+      },
+      {
+        "titol": "Ser amables",
+        "text": "Demanem les coses si us plau i diem gràcies."
+      },
+      {
+        "titol": "Demanar ajuda",
+        "text": "Si ens fem mal o tenim un problema, ho diem al mestre o a la mestra."
+      }
+    ]
+  },
+  "1r|soc|El poble o la ciutat": {
+    "resum": "Al poble o a la ciutat hi ha llocs i persones que ens ajuden cada dia.",
+    "passos": [
+      {
+        "titol": "Els llocs",
+        "text": "A la biblioteca agafem llibres, al mercat comprem menjar i a l'hospital ens curen."
+      },
+      {
+        "titol": "Les persones",
+        "text": "Els bombers apaguen els incendis i el carter o la cartera ens porta les cartes."
+      },
+      {
+        "titol": "El semàfor",
+        "text": "Amb el vermell, ens esperem. Amb el verd, podem passar."
+      }
+    ]
+  },
+  "1r|soc|Feines i oficis": {
+    "resum": "Cada persona fa una feina diferent i totes són importants.",
+    "passos": [
+      {
+        "titol": "Per menjar",
+        "text": "El forner fa el pa i el cuiner cuina els plats al restaurant."
+      },
+      {
+        "titol": "Per cuidar-nos",
+        "text": "El metge ens cura i el dentista ens cuida les dents."
+      },
+      {
+        "titol": "Per moure'ns i tenir-ho bonic",
+        "text": "El conductor condueix l'autobús i el jardiner cuida les plantes."
+      }
+    ]
+  },
+  "1r|soc|Els transports i el carrer": {
+    "resum": "Avui aprenem els transports i com hem d'anar pel carrer sense perill.",
+    "passos": [
+      {
+        "titol": "Els transports",
+        "text": "Hi ha transports que van per terra, per l'aigua i per l'aire.",
+        "exemple": "El cotxe, per la carretera.\nEl vaixell, per l'aigua.\nL'avió, per l'aire."
+      },
+      {
+        "titol": "A peu",
+        "text": "Caminem per la vorera i travessem pel pas de vianants."
+      },
+      {
+        "titol": "Seguretat",
+        "text": "Esperem el verd del semàfor, mirem a banda i banda i, al cotxe, ens posem el cinturó."
+      }
+    ]
+  },
+  "1r|soc|El pas del temps": {
+    "resum": "El temps passa: els dies fan setmanes, les setmanes fan mesos i els mesos fan anys.",
+    "passos": [
+      {
+        "titol": "Els dies de la setmana",
+        "text": "Una setmana té 7 dies.",
+        "exemple": "dilluns, dimarts, dimecres, dijous, divendres, dissabte, diumenge"
+      },
+      {
+        "titol": "Ahir, avui i demà",
+        "text": "Ahir ja ha passat. Avui és ara. Demà encara ha d'arribar."
+      },
+      {
+        "titol": "Abans i ara",
+        "text": "Quan els avis eren petits, no hi havia mòbils ni tauletes. Les coses canvien amb el temps."
+      }
+    ]
+  },
+  "1r|soc|Festes i tradicions": {
+    "resum": "Al llarg de l'any celebrem festes amb costums que fem des de fa molt de temps.",
+    "passos": [
+      {
+        "titol": "A la tardor i a l'hivern",
+        "text": "Per la Castanyada mengem castanyes i panellets. Per Nadal fem cagar el tió."
+      },
+      {
+        "titol": "A la primavera",
+        "text": "Per Carnestoltes ens disfressem. Per Pasqua mengem la mona. Per Sant Jordi regalem llibres i roses."
+      },
+      {
+        "titol": "A l'estiu",
+        "text": "La nit de Sant Joan es fan fogueres i mengem coca."
+      }
+    ]
+  },
+  "1r|nat|Animals i les seves cries": {
+    "resum": "Els animals petits que neixen dels grans es diuen cries, i moltes tenen un nom especial.",
+    "passos": [
+      {
+        "titol": "Les cries",
+        "text": "La cria del gos és el cadell i la del gat és el gatet."
+      },
+      {
+        "titol": "A la granja",
+        "text": "La cria del cavall és el poltre, la de l'ovella és el xai i la de la vaca és el vedell."
+      },
+      {
+        "titol": "Créixer",
+        "text": "Les cries creixen i, quan són grans, s'assemblen als seus pares."
+      }
+    ]
+  },
+  "1r|nat|On viuen els animals": {
+    "resum": "Cada animal viu en un lloc on pot trobar menjar i estar bé.",
+    "passos": [
+      {
+        "titol": "A l'aigua",
+        "text": "Els peixos viuen a l'aigua. Al mar, l'aigua és salada. Als rius, és dolça."
+      },
+      {
+        "titol": "A terra",
+        "text": "El conill viu en un cau sota terra. El camell viu al desert, on fa molta calor."
+      },
+      {
+        "titol": "Al fred",
+        "text": "L'os polar viu als llocs molt freds, on hi ha gel i neu."
+      }
+    ]
+  },
+  "1r|nat|El cicle de vida": {
+    "resum": "Els éssers vius neixen, creixen, es reprodueixen i moren. Això és el cicle de vida.",
+    "passos": [
+      {
+        "titol": "Néixer",
+        "text": "Alguns animals surten d'un ou, com el pollet. Les plantes surten d'una llavor."
+      },
+      {
+        "titol": "Créixer",
+        "text": "La llavor, amb aigua, llum i terra, es fa una planta. Després li surten flors."
+      },
+      {
+        "titol": "Canviar",
+        "text": "L'eruga es tanca en un capoll i, quan en surt, és una papallona."
+      }
+    ]
+  },
+  "1r|nat|El temps i les estacions": {
+    "resum": "L'any té quatre estacions i a cada una fa un temps diferent.",
+    "passos": [
+      {
+        "titol": "Les estacions",
+        "text": "primavera, estiu, tardor i hivern"
+      },
+      {
+        "titol": "Què passa a cada una",
+        "text": "A l'estiu fa calor. A la tardor cauen les fulles. A l'hivern fa fred i pot nevar. A la primavera surten les flors."
+      },
+      {
+        "titol": "La temperatura",
+        "text": "El termòmetre ens diu si fa fred o calor."
+      }
+    ]
+  },
+  "1r|nat|El cos i els cinc sentits": {
+    "resum": "Tenim cinc sentits per conèixer el que ens envolta.",
+    "passos": [
+      {
+        "titol": "Veure i sentir",
+        "text": "Veiem amb els ulls: és la vista. Sentim els sons amb les orelles: és l'oïda."
+      },
+      {
+        "titol": "Olorar i tastar",
+        "text": "Sentim les olors amb el nas: és l'olfacte. Notem els gustos amb la llengua: és el gust."
+      },
+      {
+        "titol": "Tocar",
+        "text": "Notem si una cosa és suau, aspra, freda o calenta amb la pell: és el tacte."
+      }
+    ]
+  },
+  "1r|nat|Les plantes": {
+    "resum": "Les plantes són éssers vius. Tenen arrel, tija, fulles i, moltes, flors i fruits.",
+    "passos": [
+      {
+        "titol": "Les parts",
+        "text": "L'arrel és sota terra. La tija aguanta la planta. Les fulles agafen la llum."
+      },
+      {
+        "titol": "Flors i fruits",
+        "text": "Les flors fan les llavors. Moltes plantes tenen fruits, com la poma."
+      },
+      {
+        "titol": "Què necessiten",
+        "text": "Les plantes necessiten aigua, llum i aire per viure."
+      }
+    ]
+  },
+  "1r|nat|Hàbits saludables": {
+    "resum": "Els hàbits saludables són coses que fem cada dia per estar bé.",
+    "passos": [
+      {
+        "titol": "La higiene",
+        "text": "Ens rentem les mans abans de menjar i les dents després de cada àpat."
+      },
+      {
+        "titol": "Menjar bé",
+        "text": "Mengem fruita i verdura. Les llaminadures i els refrescos, només de tant en tant."
+      },
+      {
+        "titol": "Moure's i descansar",
+        "text": "Jugar i córrer fa el cos fort. Dormir bé ens dona forces per a l'endemà."
+      }
+    ]
+  },
   "5è|mat|Nombres decimals": {
     "resum": "Un nombre decimal té una part entera i una part decimal, separades per una coma. Avui repassem com es diuen les xifres de després de la coma i com es comparen dos decimals.",
     "passos": [

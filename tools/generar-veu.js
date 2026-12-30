@@ -9,7 +9,8 @@
 
    Què llegeix: per a cada pregunta, l'enunciat, les opcions, la resposta
    correcta, l'explicació i el text de lectura; i les frases fixes de
-   l'app («Molt bé!», «La resposta correcta és:»). El text passa per
+   l'app («Molt bé!», «La resposta correcta és:»); i les targetes del
+   Professor Skhole de cada lliçó (data/explicacions.js). El text passa per
    textPerLlegir() de veu.js, el mateix que fa l'app, perquè la clau
    coincideixi exactament.
 
@@ -90,12 +91,12 @@ const RETALLA =
   "silenceremove=start_periods=1:start_threshold=-45dB,areverse," +
   "silenceremove=start_periods=1:start_threshold=-45dB,areverse,adelay=100,apad=pad_dur=0.15";
 
-function genera(frase, lang, desti) {
+function genera(frase, lang, desti, estilExtra) {
   let dita = lang === "ca-ES" && frase.length === 1 && NOMS_LLETRES[frase.toUpperCase()] ? NOMS_LLETRES[frase.toUpperCase()] : frase;
   // Amb dos punts al final el model s'inventa una continuació: hi posem punt.
   dita = dita.replace(/:\s*$/, ".");
   const cos = {
-    contents: [{ role: "user", parts: [{ text: `${ESTILS[lang]}"${dita}"` }] }],
+    contents: [{ role: "user", parts: [{ text: `${estilExtra || ""}${ESTILS[lang]}"${dita}"` }] }],
     generationConfig: {
       responseModalities: ["AUDIO"],
       speechConfig: { languageCode: lang, voiceConfig: { prebuiltVoiceConfig: { voiceName: VEU } } }
@@ -125,10 +126,12 @@ function main() {
     process.exit(1);
   }
 
-  const ctx = carrega(["data/questions.js", "veu.js"]);
+  const ctx = carrega(["data/questions.js", "data/explicacions.js", "veu.js"]);
   const preguntes = vm.runInContext("QUESTIONS", ctx);
   const textPerLlegir = vm.runInContext("textPerLlegir", ctx);
   const veuLlenguaDe = vm.runInContext("veuLlenguaDe", ctx);
+  const frasesTargeta = vm.runInContext("frasesTargeta", ctx);
+  const explicacions = vm.runInContext("typeof EXPLICACIONS === 'undefined' ? {} : EXPLICACIONS", ctx);
   const triades = preguntes.filter((q) => filtres.some((f) => q.id === f || q.id.startsWith(f + "_") || q.curs === f));
   if (!triades.length) {
     console.error("Cap pregunta coincideix amb:", filtres.join(" "));
@@ -137,7 +140,7 @@ function main() {
 
   // Frases a llegir, amb la mateixa llengua i el mateix text que farà servir l'app.
   const frases = new Map();
-  const afegeix = (text, materia) => {
+  const afegeix = (text, materia, estilExtra) => {
     if (!text) return;
     const lang = veuLlenguaDe(materia);
     if (!LLENGUES_GENERADES.has(lang)) return;
@@ -145,7 +148,7 @@ function main() {
     // A l'anglès, el model rep el text amb les «» per saber què és català
     // («How do you say «6»…» → «sis», no «six», que regalaria la resposta).
     const perModel = lang === "en-GB" && /«[^»]+»/.test(text) ? String(text).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, "").replace(/\s*_{2,}\s*/g, " ... ").trim() : frase;
-    if (frase) frases.set(clauDe(lang, frase), perModel);
+    if (frase && !frases.has(clauDe(lang, frase))) frases.set(clauDe(lang, frase), { dita: perModel, estilExtra });
   };
   FRASES_APP.forEach((t) => afegeix(t, "cat"));
   for (const q of triades) {
@@ -159,17 +162,29 @@ function main() {
     if (q.tipus === "emparellar") afegeix("Repassa totes les parelles correctes.", q.materia);
   }
 
+  // Targetes del Professor Skhole de les lliçons triades (resum i passos).
+  const temes = new Set(triades.map((q) => `${q.curs}|${q.materia}|${q.tema}`));
+  const ANGLES = "Some words in this Catalan text are English words (for example one, two, apple, hello): say those English words with English pronunciation and the rest in Catalan. ";
+  for (const [clauT, e] of Object.entries(explicacions)) {
+    if (!temes.has(clauT) || !e || !Array.isArray(e.passos)) continue;
+    const materia = clauT.split("|")[1];
+    const parts = [e.resum];
+    e.passos.forEach((p) => parts.push(p.titol, p.text, p.exemple));
+    // Amb frases curtes (títols), la instrucció llarga fa que el model s'inventi text: no la hi posem.
+    frasesTargeta(parts, materia).forEach((f) => afegeix(f.text, f.materia, materia === "eng" && f.text.length > 25 ? ANGLES : ""));
+  }
+
   const index = llegeixIndex();
   fs.mkdirSync(DIR_AUDIO, { recursive: true });
   let nous = 0, segons = 0, errors = 0;
-  for (const [clau, frase] of frases) {
+  for (const [clau, { dita: frase, estilExtra }] of frases) {
     const fitxer = nomFitxer(clau);
     const desti = path.join(DIR_AUDIO, fitxer);
     index[clau] = `audio/veu/${fitxer}`;
     if (fs.existsSync(desti)) continue;
     if (sec) { console.log("generaria:", frase); nous++; continue; }
     try {
-      segons += genera(frase, clau.split("|")[0], desti);
+      segons += genera(frase, clau.split("|")[0], desti, estilExtra);
       nous++;
       console.log(`✓ ${fitxer}  ${frase}`);
     } catch (e) {
