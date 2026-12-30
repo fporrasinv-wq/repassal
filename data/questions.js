@@ -919,8 +919,8 @@ const QUESTIONS = [
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
-    "pregunta": "Quina paraula rima amb «Casa»?",
+    "explicacio": "«Tassa» i «Massa» rimen perquè acaben igual: -assa.",
+    "pregunta": "Quina paraula rima amb «Tassa»?",
     "opcions": [
       "Massa",
       "Cotxe",
@@ -1843,14 +1843,17 @@ const QUESTIONS = [
     "tema": "Simple sentences",
     "dificultat": 3,
     "nivell": "normal",
-    "tipus": "resposta_escrita",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "",
+    "explicacio": "With «she» we use «is»: She is happy.",
     "pregunta": "Complete: «She ___ happy.»",
-    "resposta_correcta": "is",
-    "respostes_acceptades": [
-      "is"
-    ]
+    "opcions": [
+      "is",
+      "are",
+      "am",
+      "be"
+    ],
+    "resposta_correcta": "is"
   },
   {
     "id": "1r_eng-4_q6",

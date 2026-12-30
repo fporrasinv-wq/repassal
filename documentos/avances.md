@@ -307,3 +307,8 @@
   - Revisió: durada i silencis de cada àudio. La primera versió de l'anglès (amb «slowly», «short pauses») repetia les paraules soltes 3-4 vegades («Six… six… six»): estil canviat i tot l'anglès regenerat. Retallats silencis finals llargs (p. ex. «Net», 3 s → 0,9 s). Regenerat «Apple», que sortia dues vegades.
   - Provat: `node tools/validar.js` 0 errors (90 avisos). Playwright amb àudio simulat: mates, anglès i castellà sonen amb MP3; si un àudio falla, veu del mòbil; cap error.
   - No provat: escoltar-los un per un (no hi ha reconeixement de veu aquí); que l'anglès digui de veritat «sis» en català (ho ha de comprovar Tico a eng-1 i eng-2).
+- Sesión 69, Fase 1: 2 preguntes de 1r corregides amb el vistiplau de Tico (30 de desembre, branca `fase1`), a partir del solucionador cec.
+  - 1r_cat-4_q5: «Quina paraula rima amb «Casa»?» → «…amb «Tassa»?» (resposta «Massa»). «Casa» té essa sonora i «massa» sorda: no feien rima consonant. Afegida l'explicació.
+  - 1r_eng-4_q5: «She ___ happy» passa de resposta escrita a test (is/are/am/be), perquè escrita admetia «was», «isn't»… Afegida l'explicació. Nou avís «massa-test» a la lliçó (91 avisos), acceptat.
+  - Ids i ordre sense canvis (comprovat amb un script: 1088 preguntes, mateix ordre). `node tools/validar.js`: 0 errors. Àudios nous generats i esborrat el de «Casa».
+  - Pendent de Tico: «nét» (soc-1_q6), «ós polar» (nat-2_q4) i l'explicació de cat-4_q3 («Ós») amb la norma de 2017 (net, os).
