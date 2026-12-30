@@ -208,9 +208,11 @@ function cursInfo(cursId) {
    6è) n'hi ha prou de posar-lo a true. Fase 0 (Nadal 2026): només 5è;
    1r queda tancat perquè encara no hi ha lectura en veu alta.
    Un perfil que ja tenia un curs tancat el conserva, amb el progrés, i hi
-   pot continuar jugant; només no s'hi pot canviar de nou. */
+   pot continuar jugant; només no s'hi pot canviar de nou.
+   Branca fase1: 1r obert per provar la lectura en veu alta (veu.js).
+   No es pot portar a main sense decisió de Tico. */
 const CURSOS_OBERTS = {
-  "1r": false,
+  "1r": true,
   "2n": false,
   "3r": false,
   "4t": false,
@@ -365,6 +367,35 @@ function applyCursVisual(curs) {
   const info = cursInfo(curs);
   document.body.classList.toggle("visual-uppercase", !!(info.visual && info.visual.uppercase));
   document.body.classList.toggle("visual-gran", !!(info.visual && info.visual.mida === "gran"));
+}
+
+/* Lectura en veu alta (veu.js): només per als cursos amb "veu": true a
+   CURSOS[].visual (de moment, 1r). */
+function veuActiva() {
+  if (typeof veuDisponible !== "function" || !veuDisponible() || !profile) return false;
+  const info = cursInfo(profile.curs);
+  return !!(info.visual && info.visual.veu);
+}
+
+/* Llegeix sola l'enunciat quan surt una pregunta nova i, en respondre,
+   si és correcte o la resposta bona, i l'explicació. Només un cop per
+   pregunta i estat (no torna a llegir en cada render). */
+function llegeixPreguntaSiCal(q) {
+  if (!veuActiva()) return;
+  const clau = `${session.isRepas ? "r" : "l"}|${session.idx}|${session.answered ? 1 : 0}`;
+  if (session.veuClau === clau) return;
+  session.veuClau = clau;
+  if (!session.answered) {
+    parla(q.pregunta, q.materia);
+  } else {
+    // Les frases de l'app són en català; la resposta i l'explicació, en la
+    // llengua de la matèria.
+    const frases = session.wasCorrect
+      ? [{ text: "Molt bé!", materia: "cat" }]
+      : [{ text: "La resposta correcta és:", materia: "cat" }, { text: correctAnswerText(q), materia: q.materia }];
+    frases.push({ text: q.explicacio, materia: q.materia });
+    parla(frases);
+  }
 }
 
 function switchProfile() {
@@ -1197,6 +1228,7 @@ function registraTemps(acabada) {
 
 function surtDeLaLliço() {
   if (!session) return;
+  if (typeof callaVeu === "function") callaVeu();
   const sid = session.subjectId;
   registraTemps(false);
   session = null;
@@ -1281,6 +1313,7 @@ function render() {
   vistaAnterior = nav.view;
   camiMateria = nav.subjectId;
   root.innerHTML = "";
+  if (nav.view !== "lesson" && typeof callaVeu === "function") callaVeu();
   if (nav.view === "profile-select") root.appendChild(renderProfileSelect());
   else if (nav.view === "profile-new") root.appendChild(renderNouPerfil());
   else if (nav.view === "profile-edit") root.appendChild(renderEditaPerfil());
@@ -2047,8 +2080,19 @@ function renderLesson() {
         ])
       : kicker
   );
-  if (q.text) qArea.appendChild(el("div", { class: "text-card" }, q.text));
-  qArea.appendChild(el("div", { class: "q-text pop" }, q.pregunta));
+  const ambVeu = veuActiva();
+  if (q.text) {
+    qArea.appendChild(
+      ambVeu
+        ? el("div", { class: "text-card amb-veu" }, [botoVeu(q.text, q.materia, "veu-btn-text"), document.createTextNode(q.text)])
+        : el("div", { class: "text-card" }, q.text)
+    );
+  }
+  qArea.appendChild(
+    ambVeu
+      ? el("div", { class: "q-text pop amb-veu" }, [botoVeu(q.pregunta, q.materia, "veu-btn-pregunta"), el("span", {}, q.pregunta)])
+      : el("div", { class: "q-text pop" }, q.pregunta)
+  );
 
   if (q.tipus === "test") {
     const opts = el("div", { class: "options" });
@@ -2062,13 +2106,12 @@ function renderLesson() {
         if (i === session.selected) cls += " selected";
         if (isHintDisabled) cls += " hint-disabled";
       }
-      opts.appendChild(
-        el(
-          "button",
-          { class: cls, disabled: session.answered || isHintDisabled ? "true" : undefined, onclick: () => selectOption(i) },
-          [el("span", { class: "option-letter" }, "ABCD"[i] || "•"), document.createTextNode(opt.text)]
-        )
+      const boto = el(
+        "button",
+        { class: cls, disabled: session.answered || isHintDisabled ? "true" : undefined, onclick: () => selectOption(i) },
+        [el("span", { class: "option-letter" }, "ABCD"[i] || "•"), document.createTextNode(opt.text)]
       );
+      opts.appendChild(ambVeu ? el("div", { class: "option-row" }, [boto, botoVeu(opt.text, q.materia, "veu-btn-opcio")]) : boto);
     });
     qArea.appendChild(opts);
   } else if (q.tipus === "veritat_fals") {
@@ -2160,6 +2203,7 @@ function renderLesson() {
 
   wrap.appendChild(qArea);
   wrap.appendChild(renderBottomBar());
+  llegeixPreguntaSiCal(q);
   return wrap;
 }
 
