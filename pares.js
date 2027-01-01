@@ -449,10 +449,16 @@ function renderPares() {
           el("div", { class: "pares-materia-top" }, [
             el("span", { class: "pares-materia-icona" }, m.icona),
             el("span", { class: "pares-materia-nom" }, m.nom),
-            el("span", { class: "pares-materia-pct" }, m.pct === null ? "—" : `${m.pct} %`)
+            el("span", { class: "pares-materia-pct" }, m.pct === null ? "—" : `${m.pct} % d'encerts`)
           ]),
-          el("div", { class: "pares-barra" }, [el("div", { class: "pares-barra-ple", style: `width:${m.pct || 0}%;background:${m.color}` })]),
-          el("div", { class: "pares-materia-info" }, `${m.fetes} de ${m.total} lliçons · ${m.estrelles} ⭐ · ${formatTemps(m.temps)}`)
+          // La barra és l'avanç (lliçons acabades); el percentatge de dalt són
+          // els encerts de les respostes, que és una altra cosa.
+          el("div", { class: "pares-barra" }, [el("div", { class: "pares-barra-ple", style: `width:${m.total ? Math.round((m.fetes / m.total) * 100) : 0}%;background:${m.color}` })]),
+          el(
+            "div",
+            { class: "pares-materia-info" },
+            `${m.fetes} de ${m.total} lliçons · ${m.respostes} ${m.respostes === 1 ? "resposta" : "respostes"} · ${m.estrelles} ⭐ · ${formatTemps(m.temps)}`
+          )
         ])
       )
     )
