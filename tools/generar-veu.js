@@ -6,6 +6,7 @@
      node tools/generar-veu.js 1r_mat-1 1r_cat-1   (lliçons concretes)
      node tools/generar-veu.js 1r                  (tot un curs)
      node tools/generar-veu.js --sec 1r_mat-1      (només diu què faria)
+     node tools/generar-veu.js --neteja 1r         (i treu els àudios que sobren)
 
    Què llegeix: per a cada pregunta, l'enunciat, les opcions, la resposta
    correcta, l'explicació i el text de lectura; i les frases fixes de
@@ -54,6 +55,21 @@ const NOMS_LLETRES = {
   L: "ela", M: "ema", N: "ena", O: "o", P: "pe", Q: "cu", R: "erra", S: "essa", T: "te", U: "u",
   V: "ve", W: "ve doble", X: "ics", Y: "i grega", Z: "zeta"
 };
+const UNITATS_CAT = ["zero", "un", "dos", "tres", "quatre", "cinc", "sis", "set", "vuit", "nou", "deu",
+  "onze", "dotze", "tretze", "catorze", "quinze", "setze", "disset", "divuit", "dinou"];
+const DESENES_CAT = ["", "", "vint", "trenta", "quaranta", "cinquanta", "seixanta", "setanta", "vuitanta", "noranta"];
+function numCat(n) {
+  if (n === 100) return "cent";
+  if (n < 20) return UNITATS_CAT[n];
+  const d = Math.floor(n / 10), u = n % 10;
+  if (!u) return DESENES_CAT[d];
+  return DESENES_CAT[d] + (d === 2 ? "-i-" : "-") + UNITATS_CAT[u];
+}
+const NOMS_LLETRES_ES = {
+  A: "a", B: "be", C: "ce", D: "de", E: "e", F: "efe", G: "ge", H: "hache", I: "i", J: "jota", K: "ka",
+  L: "ele", M: "eme", N: "ene", O: "o", P: "pe", Q: "cu", R: "erre", S: "ese", T: "te", U: "u",
+  V: "uve", W: "uve doble", X: "equis", Y: "i griega", Z: "zeta"
+};
 const LLENGUES_GENERADES = new Set(Object.keys(ESTILS));
 const FRASES_APP = ["Molt bé!", "La resposta correcta és:"];
 
@@ -93,6 +109,35 @@ const RETALLA =
 
 function genera(frase, lang, desti, estilExtra) {
   let dita = lang === "ca-ES" && frase.length === 1 && NOMS_LLETRES[frase.toUpperCase()] ? NOMS_LLETRES[frase.toUpperCase()] : frase;
+  if (lang === "es-ES" && frase.length === 1 && NOMS_LLETRES_ES[frase.toUpperCase()]) dita = NOMS_LLETRES_ES[frase.toUpperCase()];
+  if (lang === "ca-ES") {
+    // Les lletres i els dígrafs solts es diuen pel nom («amb ll» → «amb ela doble»).
+    dita = dita
+      .replace(/(^|[^\p{L}·])ll(?=[^\p{L}·]|$)/gu, "$1ela doble")
+      .replace(/(^|[^\p{L}·])ny(?=[^\p{L}·]|$)/gu, "$1ena i grega")
+      .replace(/(^|[^\p{L}·])rr(?=[^\p{L}·]|$)/gu, "$1erra doble")
+      .replace(/(\b(?:una sola|una|la|amb) )r(?=[^\p{L}·]|$)/gu, "$1erra")
+      .replace(/(\b(?:una sola|una|la|amb) )s(?=[^\p{L}·]|$)/gu, "$1essa");
+  }
+  if (lang === "ca-ES") {
+    // «El signe >» es llegia «el signe més»: diem el nom del signe.
+    dita = dita.replace(/signe >/g, "signe «més gran que»").replace(/signe </g, "signe «més petit que»").replace(/signe =/g, "signe «igual»");
+  }
+  if (lang === "es-ES") {
+    // Lletres i dígrafs solts en castellà, pel nom («escribimos qu» → «escribimos cu, u»).
+    dita = dita
+      .replace(/(^|[^\p{L}])qu(?=[^\p{L}]|$)/gu, "$1cu, u")
+      .replace(/(^|[^\p{L}])gu(?=[^\p{L}]|$)/gu, "$1ge, u")
+      .replace(/(^|[^\p{L}])c(?=[^\p{L}]|$)/gu, "$1ce")
+      .replace(/(^|[^\p{L}])g(?=[^\p{L}]|$)/gu, "$1ge");
+  }
+  if (lang === "ca-ES" && /\d/.test(dita) && !/^\d+$/.test(dita)) {
+    // Dins d'una frase, els números en lletres: el model deia «ses» per 6 o «17» per 16.
+    // L'1 i el 2 es queden en xifra perquè el model triï «un/una» i «dos/dues».
+    dita = dita.replace(/\b(\d{1,2}|100)\b(?!,\d)/g, (m) => (m === "1" || m === "2" ? m : numCat(Number(m))));
+  }
+  // Una llista de números separats per espais («90 45 19 8»): amb comes, perquè no els llegeixi xifra a xifra.
+  if (/^\d+( \d+)+$/.test(dita)) dita = dita.replace(/ /g, ", ");
   // Amb dos punts al final el model s'inventa una continuació: hi posem punt.
   dita = dita.replace(/:\s*$/, ".");
   const cos = {
@@ -156,25 +201,39 @@ function main() {
     afegeix(q.text, q.materia);
     afegeix(q.explicacio, q.materia);
     (q.opcions || []).forEach((o) => afegeix(typeof o === "object" ? o.text : o, q.materia));
-    if (q.tipus === "veritat_fals") ["Cert", "Fals"].forEach((t) => afegeix(t, q.materia));
+    if (q.tipus === "veritat_fals") ["Cert", "Fals"].forEach((t) => afegeix(t, "cat"));
     if (q.tipus === "resposta_escrita") afegeix(q.resposta_correcta, q.materia);
     if (q.tipus === "ordenar") afegeix((q.elements_ordre_correcte || []).join(" "), q.materia);
-    if (q.tipus === "emparellar") afegeix("Repassa totes les parelles correctes.", q.materia);
+    if (q.tipus === "emparellar") afegeix("Repassa totes les parelles correctes.", "cat");
   }
 
-  // Targetes del Professor Skhole de les lliçons triades (resum i passos).
+  // Targetes del Professor Skhole de les lliçons triades (resum i passos),
+  // amb les mateixes funcions de veu.js que fa servir l'app.
+  const partsDelPas = vm.runInContext("partsDelPas", ctx);
   const temes = new Set(triades.map((q) => `${q.curs}|${q.materia}|${q.tema}`));
-  const ANGLES = "Some words in this Catalan text are English words (for example one, two, apple, hello): say those English words with English pronunciation and the rest in Catalan. ";
   for (const [clauT, e] of Object.entries(explicacions)) {
     if (!temes.has(clauT) || !e || !Array.isArray(e.passos)) continue;
     const materia = clauT.split("|")[1];
     const parts = [e.resum];
-    e.passos.forEach((p) => parts.push(p.titol, p.text, p.exemple));
-    // Amb frases curtes (títols), la instrucció llarga fa que el model s'inventi text: no la hi posem.
-    frasesTargeta(parts, materia).forEach((f) => afegeix(f.text, f.materia, materia === "eng" && f.text.length > 25 ? ANGLES : ""));
+    e.passos.forEach((p) => parts.push(...partsDelPas(p, materia)));
+    frasesTargeta(parts, materia).forEach((f) => afegeix(f.text, f.materia));
   }
 
   const index = llegeixIndex();
+  // --neteja: treu de l'índex (i esborra) els àudios que ja no fa servir cap
+  // frase. Només té sentit amb tots els cursos que tenen veu (ara, 1r).
+  if (args.includes("--neteja")) {
+    let trets = 0;
+    for (const clau of Object.keys(index)) {
+      if (frases.has(clau)) continue;
+      const fitxer = path.join(ARREL, index[clau]);
+      delete index[clau];
+      trets++;
+      if (!sec && !Object.values(index).includes(path.relative(ARREL, fitxer)) && fs.existsSync(fitxer)) fs.unlinkSync(fitxer);
+      console.log(`${sec ? "trauria" : "tret"}: ${clau}`);
+    }
+    console.log(`${trets} àudios que ja no es fan servir.`);
+  }
   fs.mkdirSync(DIR_AUDIO, { recursive: true });
   let nous = 0, segons = 0, errors = 0;
   for (const [clau, { dita: frase, estilExtra }] of frases) {

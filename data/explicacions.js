@@ -437,19 +437,22 @@ const EXPLICACIONS = {
     ]
   },
   "1r|eng|Numbers 1-10": {
-    "resum": "Avui aprenem a comptar de l'1 al 10 en anglès.",
+    "resum": "Avui aprenem a comptar de l'u al deu en anglès.",
     "passos": [
       {
-        "titol": "De l'1 al 5",
-        "text": "one, two, three, four, five"
+        "titol": "De l'u al cinc",
+        "text": "Així comptem en anglès de l'u al cinc:",
+        "exemple": "one, two, three, four, five"
       },
       {
-        "titol": "Del 6 al 10",
-        "text": "six, seven, eight, nine, ten"
+        "titol": "Del sis al deu",
+        "text": "I així continuem fins al deu:",
+        "exemple": "six, seven, eight, nine, ten"
       },
       {
         "titol": "Practica",
-        "text": "Compta els dits de les mans en anglès: one, two, three… fins a ten!"
+        "text": "Compta els dits de les mans en anglès, de l'u al deu.",
+        "exemple": "one, two, three, four, five, six, seven, eight, nine, ten"
       }
     ]
   },
@@ -458,15 +461,17 @@ const EXPLICACIONS = {
     "passos": [
       {
         "titol": "La família",
-        "text": "mother és la mare, father és el pare, brother és el germà i sister és la germana."
+        "text": "Així es diu la família en anglès: la mare, el pare, el germà i la germana.",
+        "exemple": "mother 👩\nfather 👨\nbrother 👦\nsister 👧"
       },
       {
         "titol": "El cos",
-        "text": "hand és la mà, foot és el peu, head és el cap i eye és l'ull."
+        "text": "I així es diuen la mà, el peu, el cap i l'ull.",
+        "exemple": "hand ✋\nfoot 🦶\nhead 🙂\neye 👁️"
       },
       {
         "titol": "Practica",
-        "text": "Toca't el cap i digues head. Toca't la mà i digues hand."
+        "text": "Toca't cada part del cos mentre en dius el nom en anglès."
       }
     ]
   },
@@ -475,35 +480,37 @@ const EXPLICACIONS = {
     "passos": [
       {
         "titol": "El menjar",
-        "text": "apple és la poma, bread és el pa, milk és la llet i water és l'aigua."
+        "text": "Així es diuen la poma, el pa, la llet i l'aigua.",
+        "exemple": "apple 🍎\nbread 🍞\nmilk 🥛\nwater 💧"
       },
       {
         "titol": "Els animals",
-        "text": "horse és el cavall, cow és la vaca, pig és el porc i sheep és l'ovella."
+        "text": "I així es diuen el cavall, la vaca, el porc i l'ovella.",
+        "exemple": "horse 🐴\ncow 🐄\npig 🐷\nsheep 🐑"
       },
       {
         "titol": "Una frase",
-        "text": "Per dir que t'agrada una cosa, diem I like.",
+        "text": "Per dir que t'agrada una cosa, diem aquesta frase:",
         "exemple": "I like apples."
       }
     ]
   },
   "1r|eng|Simple sentences": {
-    "resum": "Avui fem frases curtes en anglès amb is, are i am.",
+    "resum": "Avui fem frases curtes en anglès.",
     "passos": [
       {
-        "titol": "I am",
-        "text": "Quan parlem de nosaltres mateixos, diem I am.",
+        "titol": "Parlar de tu",
+        "text": "Quan parlem de nosaltres mateixos, comencem així:",
         "exemple": "I am six years old."
       },
       {
-        "titol": "It is, this is",
-        "text": "Per a una sola cosa, fem servir is.",
+        "titol": "Una sola cosa",
+        "text": "Quan parlem d'una sola cosa o persona, diem:",
         "exemple": "This is a dog.\nShe is happy."
       },
       {
-        "titol": "They are, these are",
-        "text": "Per a moltes coses, fem servir are.",
+        "titol": "Moltes coses",
+        "text": "Quan parlem de moltes coses, diem:",
         "exemple": "These are cats."
       }
     ]
@@ -513,15 +520,17 @@ const EXPLICACIONS = {
     "passos": [
       {
         "titol": "Els primers colors",
-        "text": "red és vermell, blue és blau, yellow és groc i green és verd."
+        "text": "Així es diuen el vermell, el blau, el groc i el verd.",
+        "exemple": "red 🔴\nblue 🔵\nyellow 🟡\ngreen 🟢"
       },
       {
         "titol": "Més colors",
-        "text": "white és blanc, black és negre, brown és marró i pink és rosa."
+        "text": "I així es diuen el blanc, el negre, el marró i el rosa.",
+        "exemple": "white ⚪\nblack ⚫\nbrown 🟤\npink 🩷"
       },
       {
         "titol": "Practica",
-        "text": "Mira al teu voltant i digues el color de les coses en anglès.",
+        "text": "Mira al teu voltant i digues de quin color són les coses.",
         "exemple": "The sky is blue.\nGrass is green."
       }
     ]
@@ -531,15 +540,17 @@ const EXPLICACIONS = {
     "passos": [
       {
         "titol": "L'escola",
-        "text": "pencil és el llapis, book és el llibre i bag és la motxilla."
+        "text": "Així es diuen el llapis, el llibre i la motxilla.",
+        "exemple": "pencil ✏️\nbook 📖\nbag 🎒"
       },
       {
         "titol": "Les joguines",
-        "text": "ball és la pilota, doll és la nina, car és el cotxe, train és el tren i kite és l'estel."
+        "text": "I així es diuen la pilota, la nina, el cotxe, el tren i l'estel.",
+        "exemple": "ball ⚽\ndoll 🪆\ncar 🚗\ntrain 🚂\nkite 🪁"
       },
       {
         "titol": "Una frase",
-        "text": "Per dir que tens una cosa, diem I have.",
+        "text": "Per dir que tens una cosa, diem:",
         "exemple": "I have a red ball."
       }
     ]
@@ -549,15 +560,18 @@ const EXPLICACIONS = {
     "passos": [
       {
         "titol": "Saludar",
-        "text": "Hello vol dir hola. Goodbye vol dir adéu. Good morning es diu al matí i good night, a la nit."
+        "text": "Així diem hola, adéu, bon dia i bona nit:",
+        "exemple": "Hello!\nGoodbye!\nGood morning!\nGood night!"
       },
       {
         "titol": "Ser amable",
-        "text": "Thank you vol dir gràcies. Sorry vol dir perdó."
+        "text": "Així donem les gràcies i demanem perdó:",
+        "exemple": "Thank you!\nSorry!"
       },
       {
         "titol": "Com estàs?",
-        "text": "How are you? vol dir com estàs? Podem estar happy, que és content, o sad, que és trist."
+        "text": "Així preguntem com està algú, i responem si estem contents o tristos:",
+        "exemple": "How are you?\nI am happy. 😀\nI am sad. 😢"
       }
     ]
   },

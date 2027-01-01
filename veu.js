@@ -108,11 +108,17 @@ function textPerLlegir(text, lang) {
 function frasesTargeta(parts, materia) {
   const llengua = materia === "cas" ? "cas" : "cat";
   return (parts || [])
-    .filter(Boolean)
+    .filter((t) => t && (typeof t !== "object" || t.text))
     .map((t) => ({
-      text: String(t).replace(/([.,:;!?…])\s*\n+\s*/g, "$1 ").replace(/\s*\n+\s*/g, ". "),
-      materia: llengua
+      text: String(typeof t === "object" ? t.text : t).replace(/[ \t]*(\p{Extended_Pictographic}|\uFE0F|\u200D)+[ \t]*/gu, " ").replace(/[ \t]+\n/g, "\n").replace(/([.,:;!?…])\s*\n+\s*/g, "$1 ").replace(/\s*\n+\s*/g, ". "),
+      materia: typeof t === "object" && t.materia ? t.materia : llengua
     }));
+}
+
+/* Parts que es llegeixen d'un pas de l'explicació. A anglès, l'exemple
+   (frases i paraules en anglès) el llegeix la veu anglesa. */
+function partsDelPas(pas, materia) {
+  return [pas.titol, pas.text, pas.exemple ? { text: pas.exemple, materia: materia === "eng" ? "eng" : materia === "cas" ? "cas" : "cat" } : null];
 }
 
 /* Motor «mp3»: si una frase té àudio pregravat (índex VEU_AUDIOS de

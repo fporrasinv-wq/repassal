@@ -392,7 +392,11 @@ function llegeixPreguntaSiCal(q) {
     // llengua de la matèria.
     const frases = session.wasCorrect
       ? [{ text: "Molt bé!", materia: "cat" }]
-      : [{ text: "La resposta correcta és:", materia: "cat" }, { text: correctAnswerText(q), materia: q.materia }];
+      : [
+          { text: "La resposta correcta és:", materia: "cat" },
+          // «Cert», «Fals» i «Repassa totes les parelles…» són frases de l'app (en català).
+          { text: correctAnswerText(q), materia: q.tipus === "veritat_fals" || q.tipus === "emparellar" ? "cat" : q.materia }
+        ];
     frases.push({ text: q.explicacio, materia: q.materia });
     parla(frases);
   }
@@ -807,7 +811,7 @@ function renderExplicacio() {
   const pas = e.passos[i];
   const ultim = i === n - 1;
   const desDeIntro = session.expl.desDe === "intro";
-  llegeixTargetaSiCal(`pas|${session.introKey}|${i}`, [pas.titol, pas.text, pas.exemple]);
+  llegeixTargetaSiCal(`pas|${session.introKey}|${i}`, partsDelPas(pas, session.subjectId));
 
   const wrap = el("div", { class: "expl-screen" });
   wrap.appendChild(
