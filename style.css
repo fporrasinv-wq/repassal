@@ -867,7 +867,7 @@ body.visual-gran .mascot-box .mascot-img { width: 64px; height: 64px; }
 .pares-materia { background: var(--card); border: 2px solid var(--border); border-radius: 14px; padding: 10px 12px; }
 .pares-materia-top { display: flex; align-items: center; gap: 8px; font-weight: 800; }
 .pares-materia-nom { flex: 1; }
-.pares-materia-pct { color: var(--night); }
+.pares-materia-pct { color: var(--night); font-size: 0.85rem; white-space: nowrap; }
 .pares-barra { height: 10px; background: #eceef5; border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
 .pares-barra-ple { height: 100%; border-radius: 999px; }
 .pares-materia-info { font-size: 0.8rem; color: var(--ink-light); }
