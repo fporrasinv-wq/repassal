@@ -200,9 +200,10 @@ function main() {
     afegeix(q.pregunta, q.materia);
     afegeix(q.text, q.materia);
     afegeix(q.explicacio, q.materia);
-    (q.opcions || []).forEach((o) => afegeix(typeof o === "object" ? o.text : o, q.materia));
+    // Les opcions de «ben escrita» no tenen 🔊 a l'app (esPreguntaOrtografia).
+    if (!/ben escrit|bien escrit/i.test(q.pregunta || "")) (q.opcions || []).forEach((o) => afegeix(typeof o === "object" ? o.text : o, q.materia));
     if (q.tipus === "veritat_fals") ["Cert", "Fals"].forEach((t) => afegeix(t, "cat"));
-    if (q.tipus === "resposta_escrita") afegeix(q.resposta_correcta, q.materia);
+    if (q.tipus === "resposta_escrita" || q.tipus === "test") afegeix(q.resposta_correcta, q.materia);
     if (q.tipus === "ordenar") afegeix((q.elements_ordre_correcte || []).join(" "), q.materia);
     if (q.tipus === "emparellar") afegeix("Repassa totes les parelles correctes.", "cat");
   }

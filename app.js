@@ -371,6 +371,12 @@ function applyCursVisual(curs) {
 
 /* Lectura en veu alta (veu.js): només per als cursos amb "veu": true a
    CURSOS[].visual (de moment, 1r). */
+// A «Quina paraula està ben escrita?» les opcions sonen igual («Gerro» i «Jerro»):
+// escoltar-les no ajuda i pot confondre, així que no hi posem 🔊.
+function esPreguntaOrtografia(q) {
+  return /ben escrit|bien escrit/i.test(q.pregunta || "");
+}
+
 function veuActiva() {
   if (typeof veuDisponible !== "function" || !veuDisponible() || !profile) return false;
   const info = cursInfo(profile.curs);
@@ -2125,7 +2131,7 @@ function renderLesson() {
         { class: cls, disabled: session.answered || isHintDisabled ? "true" : undefined, onclick: () => selectOption(i) },
         [el("span", { class: "option-letter" }, "ABCD"[i] || "•"), document.createTextNode(opt.text)]
       );
-      opts.appendChild(ambVeu ? el("div", { class: "option-row" }, [boto, botoVeu(opt.text, q.materia, "veu-btn-opcio")]) : boto);
+      opts.appendChild(ambVeu && !esPreguntaOrtografia(q) ? el("div", { class: "option-row" }, [boto, botoVeu(opt.text, q.materia, "veu-btn-opcio")]) : boto);
     });
     qArea.appendChild(opts);
   } else if (q.tipus === "veritat_fals") {
