@@ -446,7 +446,7 @@ const EXPLICACIONS = {
       },
       {
         "titol": "Del sis al deu",
-        "text": "I així continuem fins al deu:",
+        "text": "Així continuem fins al deu:",
         "exemple": "six, seven, eight, nine, ten"
       },
       {
@@ -466,7 +466,7 @@ const EXPLICACIONS = {
       },
       {
         "titol": "El cos",
-        "text": "I així es diuen la mà, el peu, el cap i l'ull.",
+        "text": "Així es diuen la mà, el peu, el cap i l'ull.",
         "exemple": "hand ✋\nfoot 🦶\nhead 🙂\neye 👁️"
       },
       {
@@ -485,7 +485,7 @@ const EXPLICACIONS = {
       },
       {
         "titol": "Els animals",
-        "text": "I així es diuen el cavall, la vaca, el porc i l'ovella.",
+        "text": "Així es diuen el cavall, la vaca, el porc i l'ovella.",
         "exemple": "horse 🐴\ncow 🐄\npig 🐷\nsheep 🐑"
       },
       {
@@ -525,7 +525,7 @@ const EXPLICACIONS = {
       },
       {
         "titol": "Més colors",
-        "text": "I així es diuen el blanc, el negre, el marró i el rosa.",
+        "text": "Així es diuen el blanc, el negre, el marró i el rosa.",
         "exemple": "white ⚪\nblack ⚫\nbrown 🟤\npink 🩷"
       },
       {
@@ -545,7 +545,7 @@ const EXPLICACIONS = {
       },
       {
         "titol": "Les joguines",
-        "text": "I així es diuen la pilota, la nina, el cotxe, el tren i l'estel.",
+        "text": "Així es diuen la pilota, la nina, el cotxe, el tren i l'estel.",
         "exemple": "ball ⚽\ndoll 🪆\ncar 🚗\ntrain 🚂\nkite 🪁"
       },
       {
