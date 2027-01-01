@@ -81,6 +81,8 @@ function textPerLlegir(text, lang) {
   t = t.replace(/(\d)\s*\+\s*(?=\d)/g, `$1 ${s.mes} `);
   t = t.replace(/(\d)\s*[-−]\s*(?=\d)/g, `$1 ${s.menys} `);
   t = t.replace(/(\d)\s*=\s*(?=\d)/g, `$1 ${s.igual} `);
+  t = t.replace(/(\d)\s*>\s*(?=\d)/g, `$1 ${s.gran} `);
+  t = t.replace(/(\d)\s*<\s*(?=\d)/g, `$1 ${s.petit} `);
   // Una paraula partida en síl·labes («pi-lo-ta») es llegeix síl·laba a
   // síl·laba; un verb amb pronom («rentar-nos») es deixa com està.
   t = t.replace(/(^|[^\p{L}·-])(\p{L}{1,4}(?:-\p{L}{1,4})+)(?![\p{L}·-])/gu, (m, pre, w) => {
@@ -97,6 +99,20 @@ function textPerLlegir(text, lang) {
   else if (sol === ">") t = s.gran;
   else if (sol === "<") t = s.petit;
   return t.replace(/\s+/g, " ").trim();
+}
+
+/* Frases de les targetes del Professor Skhole (resum i passos de
+   data/explicacions.js). Es llegeixen en català, menys les de castellà;
+   a les d'anglès, les paraules angleses van dins del text català. Els
+   salts de línia dels exemples es llegeixen com una pausa. */
+function frasesTargeta(parts, materia) {
+  const llengua = materia === "cas" ? "cas" : "cat";
+  return (parts || [])
+    .filter(Boolean)
+    .map((t) => ({
+      text: String(t).replace(/([.,:;!?…])\s*\n+\s*/g, "$1 ").replace(/\s*\n+\s*/g, ". "),
+      materia: llengua
+    }));
 }
 
 /* Motor «mp3»: si una frase té àudio pregravat (índex VEU_AUDIOS de

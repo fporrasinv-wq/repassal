@@ -398,6 +398,14 @@ function llegeixPreguntaSiCal(q) {
   }
 }
 
+/* Llegeix sola una targeta (resum o pas de l'explicació) un cop cada vegada que surt. */
+function llegeixTargetaSiCal(clau, parts) {
+  if (!veuActiva() || typeof frasesTargeta !== "function") return;
+  if (session.veuClau === clau) return;
+  session.veuClau = clau;
+  parla(frasesTargeta(parts, session.subjectId));
+}
+
 function switchProfile() {
   playClick();
   nav = { view: "profile-select" };
@@ -799,6 +807,7 @@ function renderExplicacio() {
   const pas = e.passos[i];
   const ultim = i === n - 1;
   const desDeIntro = session.expl.desDe === "intro";
+  llegeixTargetaSiCal(`pas|${session.introKey}|${i}`, [pas.titol, pas.text, pas.exemple]);
 
   const wrap = el("div", { class: "expl-screen" });
   wrap.appendChild(
@@ -864,6 +873,7 @@ function closeIntro() {
 
 function renderIntro() {
   const expl = explicacioDe(session.introKey);
+  llegeixTargetaSiCal(`intro|${session.introKey}`, [expl ? expl.resum : INTROS[session.introKey]]);
   const subject = getSubject(session.subjectId);
   const lesson = subject && subject.lessons.find((l) => l.key === session.lessonKey);
   const wrap = el("div", {});
