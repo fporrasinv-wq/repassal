@@ -81,6 +81,14 @@ function textPerLlegir(text, lang) {
   t = t.replace(/(\d)\s*\+\s*(?=\d)/g, `$1 ${s.mes} `);
   t = t.replace(/(\d)\s*[-−]\s*(?=\d)/g, `$1 ${s.menys} `);
   t = t.replace(/(\d)\s*=\s*(?=\d)/g, `$1 ${s.igual} `);
+  // Una paraula partida en síl·labes («pi-lo-ta») es llegeix síl·laba a
+  // síl·laba; un verb amb pronom («rentar-nos») es deixa com està.
+  t = t.replace(/(^|[^\p{L}·-])(\p{L}{1,4}(?:-\p{L}{1,4})+)(?![\p{L}·-])/gu, (m, pre, w) => {
+    const parts = w.split("-");
+    const clitic = /^(nos|vos|se|me|te|la|les|li|hi|ho|ne|en|los|lo)$/i;
+    if (parts.length === 2 && clitic.test(parts[1]) && parts[0].length >= 4) return m;
+    return pre + parts.join(", ");
+  });
   // Una opció que és només un signe.
   const sol = t.trim();
   if (sol === "+") t = s.mes;

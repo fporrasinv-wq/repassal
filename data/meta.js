@@ -96,6 +96,38 @@ const LESSON_META = [
   },
   {
     "curs": "1r",
+    "materia": "mat",
+    "tema": "Nombres fins al 99",
+    "icona": "💯",
+    "ordre": 4,
+    "lessonId": "mat-5"
+  },
+  {
+    "curs": "1r",
+    "materia": "mat",
+    "tema": "Monedes i bitllets d'euro",
+    "icona": "💶",
+    "ordre": 5,
+    "lessonId": "mat-6"
+  },
+  {
+    "curs": "1r",
+    "materia": "mat",
+    "tema": "Formes i posicions",
+    "icona": "🔺",
+    "ordre": 6,
+    "lessonId": "mat-7"
+  },
+  {
+    "curs": "1r",
+    "materia": "mat",
+    "tema": "Sèries i comparar",
+    "icona": "🧩",
+    "ordre": 7,
+    "lessonId": "mat-8"
+  },
+  {
+    "curs": "1r",
     "materia": "cat",
     "tema": "Síl·labes i lletres",
     "icona": "🔤",
@@ -125,6 +157,30 @@ const LESSON_META = [
     "icona": "🎵",
     "ordre": 3,
     "lessonId": "cat-4"
+  },
+  {
+    "curs": "1r",
+    "materia": "cat",
+    "tema": "La frase",
+    "icona": "💬",
+    "ordre": 4,
+    "lessonId": "cat-5"
+  },
+  {
+    "curs": "1r",
+    "materia": "cat",
+    "tema": "Sons i lletres: ll, ny, r i rr",
+    "icona": "🔤",
+    "ordre": 5,
+    "lessonId": "cat-6"
+  },
+  {
+    "curs": "1r",
+    "materia": "cat",
+    "tema": "Ordenar un conte",
+    "icona": "📖",
+    "ordre": 6,
+    "lessonId": "cat-7"
   },
   {
     "curs": "1r",
@@ -160,6 +216,30 @@ const LESSON_META = [
   },
   {
     "curs": "1r",
+    "materia": "cas",
+    "tema": "La frase",
+    "icona": "💬",
+    "ordre": 4,
+    "lessonId": "cas-5"
+  },
+  {
+    "curs": "1r",
+    "materia": "cas",
+    "tema": "Ca, que, qui y ga, gue, gui",
+    "icona": "🔤",
+    "ordre": 5,
+    "lessonId": "cas-6"
+  },
+  {
+    "curs": "1r",
+    "materia": "cas",
+    "tema": "Ordenar un cuento",
+    "icona": "📖",
+    "ordre": 6,
+    "lessonId": "cas-7"
+  },
+  {
+    "curs": "1r",
     "materia": "eng",
     "tema": "Numbers 1-10",
     "icona": "🔟",
@@ -189,6 +269,30 @@ const LESSON_META = [
     "icona": "🙋",
     "ordre": 3,
     "lessonId": "eng-4"
+  },
+  {
+    "curs": "1r",
+    "materia": "eng",
+    "tema": "Colours",
+    "icona": "🎨",
+    "ordre": 4,
+    "lessonId": "eng-5"
+  },
+  {
+    "curs": "1r",
+    "materia": "eng",
+    "tema": "School things & toys",
+    "icona": "🎒",
+    "ordre": 5,
+    "lessonId": "eng-6"
+  },
+  {
+    "curs": "1r",
+    "materia": "eng",
+    "tema": "Greetings & feelings",
+    "icona": "👋",
+    "ordre": 6,
+    "lessonId": "eng-7"
   },
   {
     "curs": "1r",
@@ -224,6 +328,30 @@ const LESSON_META = [
   },
   {
     "curs": "1r",
+    "materia": "soc",
+    "tema": "Els transports i el carrer",
+    "icona": "🚌",
+    "ordre": 4,
+    "lessonId": "soc-5"
+  },
+  {
+    "curs": "1r",
+    "materia": "soc",
+    "tema": "El pas del temps",
+    "icona": "📅",
+    "ordre": 5,
+    "lessonId": "soc-6"
+  },
+  {
+    "curs": "1r",
+    "materia": "soc",
+    "tema": "Festes i tradicions",
+    "icona": "🎉",
+    "ordre": 6,
+    "lessonId": "soc-7"
+  },
+  {
+    "curs": "1r",
     "materia": "nat",
     "tema": "Animals i les seves cries",
     "icona": "🐣",
@@ -253,6 +381,30 @@ const LESSON_META = [
     "icona": "🌡️",
     "ordre": 3,
     "lessonId": "nat-4"
+  },
+  {
+    "curs": "1r",
+    "materia": "nat",
+    "tema": "El cos i els cinc sentits",
+    "icona": "👀",
+    "ordre": 4,
+    "lessonId": "nat-5"
+  },
+  {
+    "curs": "1r",
+    "materia": "nat",
+    "tema": "Les plantes",
+    "icona": "🌱",
+    "ordre": 5,
+    "lessonId": "nat-6"
+  },
+  {
+    "curs": "1r",
+    "materia": "nat",
+    "tema": "Hàbits saludables",
+    "icona": "🍎",
+    "ordre": 6,
+    "lessonId": "nat-7"
   },
   {
     "curs": "4t",
