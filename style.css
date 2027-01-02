@@ -198,7 +198,7 @@ h1, h2, h3 { line-height: 1.25; }
 .progres i { flex: 0 1 18px; aspect-ratio: 1; border: 1.8px solid currentColor; border-radius: 3px; }
 .progres .feta { background: repeating-linear-gradient(135deg, currentColor 0 2.5px, transparent 2.5px 4.5px); }
 .progres .ara { background: #FFC93C; }
-.hearts { flex: none; display: flex; gap: 2px; padding: 5px 7px; background: #fff; border-radius: 6px; }
+.hearts { flex: none; display: flex; gap: 2px; }
 .hearts svg { width: 19px; height: 22px; }
 .q-kicker-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 14px; }
 .q-kicker { font-size: 16px; }
@@ -262,14 +262,16 @@ h1, h2, h3 { line-height: 1.25; }
 .la-bona b { font-family: var(--text); }
 
 /* Vides (mussols d'Atena) */
-.vida .orelles { stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; fill: none; }
+.vida .orelles { stroke: #B98A5A; stroke-width: 2.2; stroke-linecap: round; fill: none; }
 .vida .cos { fill: #B98A5A; stroke: var(--ink); stroke-width: 1.4; }
 .vida .panxa { fill: #F3E3C8; }
 .vida .ull { fill: #fff; stroke: var(--ink); stroke-width: 1; }
 .vida .nina { fill: var(--ink); }
 .vida .bec { fill: #E3A51F; }
-.vida .ulls-tancats { stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; fill: none; }
-.vida.lost .cos { fill: none; stroke-dasharray: 2.5 2; }
+.vida .ulls-tancats { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; fill: none; }
+.vida.lost { opacity: .75; }
+.vida.lost .cos { fill: none; stroke: currentColor; stroke-dasharray: 2.5 2; }
+.vida.lost .orelles { stroke: currentColor; stroke-width: 1.6; }
 .vida.lost .panxa, .vida.lost .bec { fill: none; }
 
 /* ---------- Resultat ---------- */
@@ -289,7 +291,6 @@ h1, h2, h3 { line-height: 1.25; }
 .taula > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 5px 12px; }
 .taula > div + div { border-top: 1.5px solid #DDD4BB; }
 .taula b { display: inline-flex; align-items: center; gap: 7px; font-size: 18px; }
-.taula .hearts { padding: 0; }
 .res-ratxa { margin-top: 14px; }
 .res-ratxa h2 { margin-bottom: 4px; font-size: 18px; }
 .errors { margin-top: 14px; background: #fff; border: 2px solid var(--border); border-radius: 8px; }
@@ -463,19 +464,122 @@ body.visual-gran { --g: 1.12; }
 @keyframes salta { 0%, 60%, 100% { transform: none; } 25% { transform: translateY(-16px); } 80% { transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
+/* ---------- Mòbil: tot més compacte, perquè càpiga a la pantalla ---------- */
+@media (max-width: 599px) {
+  body { font-size: calc(16px * var(--g)); }
+  body.visual-gran { --g: 1.05; }
+  .capcalera-int { min-height: 50px; padding: 3px 14px; }
+  .sanefa { margin-top: 2px; }
+  .logo-nom { font-size: 25px; }
+  .cos { padding-top: 8px; }
+  .btn { min-height: 46px; padding: 6px 16px; font-size: calc(16px * var(--g)); }
+  .marcador { font-size: 16px; }
+
+  /* Inici */
+  .quadern-inici { display: flex; flex-direction: column; gap: 10px; }
+  .quadern-inici .pagina-e { display: contents; }
+  .quadern-inici .btn-repas { order: 2; align-self: start; }
+  .nota { padding: 12px 88px 12px 14px; margin-top: 6px; border-radius: 2px 2px 18px 2px; }
+  .nota-frase { display: none; }
+  .nota small { margin: 0; font-size: 14px; line-height: 1.2; }
+  .nota h2 { margin: 0; font-size: calc(18px * var(--g)); }
+  .nota p { font-size: 14px; line-height: 1.3; }
+  .nota .btn { margin-top: 8px; }
+  .nota-skhole { width: 74px; }
+  .cinta { width: 66px; height: 16px; top: -7px; margin-left: -33px; }
+  .setmana > span { width: 38px; gap: 0; padding: 2px 0; font-size: 15px; }
+  .setmana b { font-size: 13px; }
+  .llibretes { gap: 10px 12px; margin-top: 0; }
+  .llibreta { min-height: calc(98px * var(--g)); padding: 9px 8px 9px 20px; gap: 6px; background: linear-gradient(90deg, var(--d) 11px, var(--c) 11px); }
+  .etiqueta { min-height: 38px; padding: 3px 7px; font-size: calc(14px * var(--g)); }
+  .llibreta-emblema { width: 50px; }
+  .avanc { width: 84px; }
+  .avanc b { font-size: 15px; line-height: 1.1; }
+  .avanc-barra { height: 8px; margin-top: 2px; }
+  .peu-inici { margin-top: 22px; }
+
+  /* Pregunta */
+  .pantalla:has(.barra) .cos { padding-bottom: calc(18px + var(--barra, 0px)); }
+  .hearts svg { width: 20px; height: 23px; }
+  .q-kicker-row { min-height: 44px; margin-bottom: 6px; }
+  .q-kicker { font-size: 15px; }
+  .expl-btn { min-height: 44px; padding: 4px 12px 4px 10px; }
+  .q-text { margin-bottom: 12px; font-size: calc(20px * var(--g)); }
+  .q-text.amb-veu { gap: 10px; }
+  .text-card { margin-bottom: 12px; padding: 10px 12px; font-size: calc(16.5px * var(--g)); line-height: 1.4; }
+  .options, .tf-options { gap: 8px; }
+  .option-btn { min-height: 50px; padding: 5px 10px; gap: 10px; font-size: calc(17px * var(--g)); }
+  .option-letter { width: 28px; height: 28px; font-size: 15px; }
+  .veu-btn { width: 44px; height: 44px; }
+  .veu-btn .ico { width: 21px; height: 21px; }
+  .fill-input { min-height: 52px; }
+  .match-item { min-height: 48px; padding: 6px; font-size: calc(16px * var(--g)); }
+  .match-grid, .match-col { gap: 8px; }
+  .barra { padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); }
+  .barra.resposta { padding-top: 10px; }
+  .barra-skhole { width: 60px; bottom: auto; top: 6px; }
+  .feedback-text { max-height: 32vh; max-height: 32dvh; margin-bottom: 8px; }
+  .feedback-text h2 { padding-right: 70px; font-size: calc(18px * var(--g)); }
+  .feedback-text .la-bona { padding-right: 70px; }
+  .feedback-text p { margin-top: 3px; font-size: calc(16px * var(--g)); line-height: 1.35; }
+
+  /* Resultat: la medalla, al costat del títol */
+  .quadern-resultat .pagina-e { display: grid; grid-template-columns: 124px 1fr; grid-template-rows: auto auto; column-gap: 12px; }
+  .premi { grid-row: 1 / 3; min-height: 112px; }
+  .premi-corona { width: 124px; }
+  .premi-medalla { width: 62px; }
+  .guanyada .premi-corona, .guanyada .premi-medalla { transform: none; }
+  .premi-skhole { display: none; }
+  .premi > .premi-skhole:only-child { display: block; width: 90px; justify-self: center; }
+  .res-titol { align-self: end; font-size: calc(21px * var(--g)); overflow-wrap: break-word; }
+  .res-llico { align-self: start; font-size: 15px; }
+  .estrelles.grans { display: flex; justify-content: center; margin: 4px 0 8px; }
+  .estrelles.grans svg { width: 34px; height: 34px; }
+  .taula { display: flex; }
+  .taula > div { flex: 1 1 auto; flex-direction: column; justify-content: center; gap: 2px; min-height: 0; padding: 6px 8px; font-size: 14px; line-height: 1.2; text-align: center; }
+  .taula > div + div { border-top: 0; border-left: 1.5px solid #DDD4BB; }
+  .taula b { font-size: 17px; min-height: 23px; }
+  .res-ratxa { margin-top: 8px; }
+  .res-ratxa h2 { margin-bottom: 0; font-size: 16px; }
+  .accions { gap: 8px; margin-top: 10px; }
+  .errors { margin-top: 10px; }
+  .errors summary { padding: 9px 12px; font-size: 16px; }
+
+  /* Perfils */
+  .qui-juga { margin-bottom: 8px; }
+  .qui-juga h1 { padding-bottom: 8px; font-size: 23px; }
+  .qui-juga-img { width: 64px; }
+  .profile-list { gap: 8px; }
+  .profile-card { padding: 3px 6px 3px 20px; background: linear-gradient(90deg, var(--d) 11px, #FFFDF6 11px); }
+  .profile-juga-btn { display: none; }
+  .profile-avatar { width: 38px; height: 38px; font-size: 18px; }
+  .profile-name { font-size: 17px; overflow-wrap: break-word; }
+  .profile-curs { font-size: 14px; }
+  .perfils-accions, .inici-botons { gap: 8px; margin-top: 14px; }
+  .camp-label { margin: 12px 0 6px; font-size: 17px; }
+  .profile-input { min-height: 50px; font-size: 19px; }
+  .curs-btn { min-height: 50px; padding: 5px 4px; }
+  .camp-boto { margin-top: 14px; }
+}
+
 /* ---------- Mòbils estrets ---------- */
 @media (max-width: 370px) {
-  .logo-nom { font-size: 25px; }
+  .logo-nom { font-size: 23px; }
   .pantalla-cami .capcalera .marcador .moneda, .pantalla-cami .capcalera .marcador b { display: none; }
-  .cap-titol { font-size: 19px; }
+  .cap-titol { font-size: 18px; }
   .profile-avatar { display: none; }
-  .visual-uppercase .llibretes { grid-template-columns: 1fr; }
   .visual-uppercase .properament-card .name { font-size: 12.5px; }
   .marcadors { gap: 8px; }
   .hearts svg { width: 16px; height: 19px; }
   .llibretes { gap: 10px; }
   .llibreta { padding-left: 20px; padding-right: 8px; }
-  .etiqueta { font-size: calc(14.5px * var(--g)); padding: 5px 7px; }
+  .etiqueta { padding: 3px 5px; font-size: 13.5px; }
+  .visual-uppercase .etiqueta { padding: 3px 4px; font-size: 11.5px; letter-spacing: 0; }
+  .quadern-resultat .pagina-e { grid-template-columns: 96px 1fr; }
+  .premi-corona { width: 96px; }
+  .premi-medalla { width: 48px; }
+  .res-titol { font-size: 18px; }
+  .taula > div { padding: 6px 4px; }
   .parada.dreta { padding-left: 60px; }
 }
 

@@ -1193,6 +1193,7 @@ function nextQuestion() {
   } else if (session.idx >= session.queue.length) {
     finishLesson();
   } else {
+    window.scrollTo(0, 0);
     render();
   }
 }
@@ -2187,6 +2188,12 @@ window.addEventListener("resize", () => {
 function ajustaBarra() {
   const barra = document.querySelector(".barra, .barra-etapa");
   root.style.setProperty("--barra", barra && getComputedStyle(barra).position === "fixed" ? `${barra.offsetHeight}px` : "0px");
+  // En respondre, la nota no ha de tapar les opcions: es puja la pàgina el just.
+  const opcions = session && session.answered && document.querySelector(".question-area");
+  if (opcions && barra && getComputedStyle(barra).position === "fixed") {
+    const tapat = opcions.getBoundingClientRect().bottom + 8 - barra.getBoundingClientRect().top;
+    if (tapat > 0) window.scrollBy(0, tapat);
+  }
 }
 
 /* ---------------- Pantalla: lliçó en curs ---------------- */
