@@ -1293,3 +1293,12 @@ const NIVELLS = [
   { "id": "normal", "label": "Normal" },
   { "id": "dificil", "label": "Difícil" }
 ];
+
+/* Regla per superar una lliçó (decisió de Tico, 2 de gener de 2027): cal
+   encertar el 60 % de les preguntes, arrodonit cap amunt (4 de 6, 5 de 8).
+   Les lliçons superades abans amb 3 de 6 conserven l'estrella. */
+const ENCERTS_MINIMS = 0.6;
+
+function encertsPerSuperar(total) {
+  return Math.ceil(total * ENCERTS_MINIMS - 1e-9);
+}

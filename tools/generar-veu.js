@@ -10,7 +10,8 @@
 
    Què llegeix: per a cada pregunta, l'enunciat, les opcions, la resposta
    correcta, l'explicació i el text de lectura; i les frases fixes de
-   l'app («Molt bé!», «La resposta correcta és:»); i les targetes del
+   l'app («Molt bé!», «La resposta correcta és:», el resultat de la lliçó
+   i l'avís dels cadenats); i les targetes del
    Professor Skhole de cada lliçó (data/explicacions.js). El text passa per
    textPerLlegir() de veu.js, el mateix que fa l'app, perquè la clau
    coincideixi exactament.
@@ -132,6 +133,8 @@ function genera(frase, lang, desti, estilExtra) {
       .replace(/(^|[^\p{L}])g(?=[^\p{L}]|$)/gu, "$1ge");
   }
   if (lang === "ca-ES" && /\d/.test(dita) && !/^\d+$/.test(dita)) {
+    // «2 preguntes» es deia «dos preguntes».
+    dita = dita.replace(/\b2 (?=preguntes\b)/g, "dues ");
     // Dins d'una frase, els números en lletres: el model deia «ses» per 6 o «17» per 16.
     // L'1 i el 2 es queden en xifra perquè el model triï «un/una» i «dos/dues».
     dita = dita.replace(/\b(\d{1,2}|100)\b(?!,\d)/g, (m) => (m === "1" || m === "2" ? m : numCat(Number(m))));
@@ -171,7 +174,7 @@ function main() {
     process.exit(1);
   }
 
-  const ctx = carrega(["data/questions.js", "data/explicacions.js", "veu.js"]);
+  const ctx = carrega(["data/questions.js", "data/meta.js", "data/explicacions.js", "veu.js"]);
   const preguntes = vm.runInContext("QUESTIONS", ctx);
   const textPerLlegir = vm.runInContext("textPerLlegir", ctx);
   const veuLlenguaDe = vm.runInContext("veuLlenguaDe", ctx);
@@ -196,6 +199,17 @@ function main() {
     if (frase && !frases.has(clauDe(lang, frase))) frases.set(clauDe(lang, frase), { dita: perModel, estilExtra });
   };
   FRASES_APP.forEach((t) => afegeix(t, "cat"));
+  // Resultat de la lliçó i cadenats del camí, per a cada mida de lliçó.
+  const midesLlico = {};
+  triades.forEach((q) => {
+    const k = `${q.curs}|${q.materia}|${q.tema}|${q.nivell}`;
+    midesLlico[k] = (midesLlico[k] || 0) + 1;
+  });
+  ctx.MIDES = [...new Set(Object.values(midesLlico))];
+  vm.runInContext(
+    "MIDES.flatMap((t) => [...Array(t + 1).keys()].map((e) => fraseEncerts(e, t)).concat(frasePerSuperar(encertsPerSuperar(t)))).concat(FRASE_TORNA_HI, FRASE_TANCADA)",
+    ctx
+  ).forEach((t) => afegeix(t, "cat"));
   for (const q of triades) {
     afegeix(q.pregunta, q.materia);
     afegeix(q.text, q.materia);

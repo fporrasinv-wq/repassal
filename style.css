@@ -409,6 +409,23 @@ button {
   white-space: nowrap;
 }
 
+.locked-bubble {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 156px;
+  background: #3c3c3c;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  z-index: 3;
+}
+
 .lesson-node .stars {
   position: absolute;
   bottom: -16px;
@@ -616,6 +633,9 @@ button {
 .results .big-emoji { font-size: 4rem; margin-bottom: 6px; }
 .results h2 { margin: 0 0 4px; }
 .results .stars-row { font-size: 2.6rem; margin: 14px 0; letter-spacing: 6px; }
+
+.results-encerts { font-size: 1.05rem; line-height: 1.45; margin: 0 0 6px; }
+.results-encerts.no-superada { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); padding: 14px 16px; }
 
 .results-stats { display: flex; justify-content: center; gap: 12px; margin: 20px 0; flex-wrap: wrap; }
 .results-stat { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); padding: 14px 18px; min-width: 90px; }

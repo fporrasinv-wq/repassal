@@ -121,6 +121,19 @@ function partsDelPas(pas, materia) {
   return [pas.titol, pas.text, pas.exemple ? { text: pas.exemple, materia: materia === "eng" ? "eng" : materia === "cas" ? "cas" : "cat" } : null];
 }
 
+/* Frases del resultat d'una lliçó i dels cadenats del camí. Són aquí
+   perquè tools/generar-veu.js en pregravi els àudios amb el mateix text. */
+function fraseEncerts(encerts, total) {
+  return `Has encertat ${encerts} ${encerts === 1 ? "pregunta" : "preguntes"} de ${total}.`;
+}
+
+function frasePerSuperar(minim) {
+  return `Per superar la lliçó n'has d'encertar ${minim}.`;
+}
+
+const FRASE_TANCADA = "Aquesta lliçó encara està tancada. Primer has de superar la lliçó d'abans.";
+const FRASE_TORNA_HI = "Torna-ho a provar!";
+
 /* Motor «mp3»: si una frase té àudio pregravat (índex VEU_AUDIOS de
    data/veu-audios.js, generat amb tools/generar-veu.js, veu Erinome de
    Google), es reprodueix aquell àudio; si no, es llegeix amb la veu del

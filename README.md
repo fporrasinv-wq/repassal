@@ -33,6 +33,11 @@ joc.
   "Aviat". Quan s'acaben totes les lliçons del nivell actual amb 2+
   estrelles i hi ha un nivell superior disponible, Inici suggereix
   pujar-hi (amb un clic explícit, mai automàtic).
+- **Superar una lliçó**: cal encertar el 60 % de les preguntes (4 de 6,
+  5 de 8; `ENCERTS_MINIMS` a `data/meta.js`). Això dona la primera
+  estrella i obre la lliçó següent; amb el 80 % en són dues i amb tot bé,
+  tres. Cada encert val 10 skoleos i la lliçó perfecta, 20 més; en
+  repetir-la només es guanya la diferència si es millora la marca.
 - **Mode Repàs**: quan un perfil ja ha completat 3 o més lliçons del
   nivell actual, Inici mostra una targeta "🔁 Repàs" per començar una
   sessió de 10 preguntes triades entre totes les lliçons completades
@@ -42,7 +47,8 @@ joc.
   primer. Un error que s'encerta dues vegades seguides deixa de tenir
   prioritat. Reutilitza el mateix motor de lliçó (vides, pistes, els 5
   tipus d'exercici) però no modifica estrelles ni comptador de la
-  lliçó — només suma XP i manté la ratxa, sense cap tope. També hi ha
+  lliçó: manté la ratxa i només el primer repàs de cada dia suma
+  skoleos. També hi ha
   un "Repàs d'aquesta matèria" a cada recorregut.
 - Cada matèria té un recorregut de lliçons que es va desbloquejant.
 - Mascota "Robi", un robot que dona ànims, reacciona a les respostes i

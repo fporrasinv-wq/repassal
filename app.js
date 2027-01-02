@@ -579,6 +579,27 @@ function lessonProgress(lessonKey) {
   return state.lessons[lessonKey] || { stars: 0, bestAccuracy: 0, timesCompleted: 0 };
 }
 
+function estrellesPer(encerts, total) {
+  if (!total || encerts < encertsPerSuperar(total)) return 0;
+  if (encerts === total) return 3;
+  return encerts / total >= 0.8 ? 2 : 1;
+}
+
+/* Skoleos que val una lliçó segons els encerts: 10 per encert i 20 més si és perfecta. */
+function skoleosPer(encerts, total) {
+  return encerts * 10 + (total && encerts === total ? 20 : 0);
+}
+
+/* Encerts de la millor partida d'una lliçó (es desa com a proporció). */
+function millorsEncerts(prog, total) {
+  return Math.round((prog.bestAccuracy || 0) * total);
+}
+
+/* La lliçó que toca fer ara: la primera oberta i encara no superada. */
+function lliçoQueToca(subject) {
+  return subject.lessons.find((l, i) => isLessonUnlocked(subject, i) && lessonProgress(l.key).stars === 0) || null;
+}
+
 function isLessonUnlocked(subject, idx) {
   if (state.obertes && state.obertes[subject.id]) return true;
   if (idx === 0) return true;
@@ -1265,15 +1286,20 @@ function finishLesson(opts) {
   let xpEarned = session.xp;
 
   if (session.isRepas) {
+    // Només el primer repàs de cada dia dona skoleos.
+    session.repasJaPagat = state.repasPagatISO === todayISO();
+    if (session.repasJaPagat) xpEarned = 0;
+    else if (xpEarned > 0) state.repasPagatISO = todayISO();
     state.xp += xpEarned;
     updateStreakOnFinish();
   } else {
-    if (accuracy === 1) stars = 3;
-    else if (accuracy >= 0.8) stars = 2;
-    else if (accuracy >= 0.5) stars = 1;
-    if (stars === 3) xpEarned += 20;
-
+    stars = estrellesPer(session.correctCount, total);
     const prev = lessonProgress(session.lessonKey);
+    // En repetir una lliçó només es paga el que millora la millor marca.
+    const millor = millorsEncerts(prev, total);
+    xpEarned = Math.max(0, skoleosPer(session.correctCount, total) - skoleosPer(millor, total));
+    session.millorAbans = prev.timesCompleted > 0 ? millor : null;
+    session.superada = Math.max(prev.stars, stars) > 0;
     state.ultimaMateria = session.subjectId;
     state.lessons[session.lessonKey] = {
       stars: Math.max(prev.stars, stars),
@@ -1311,6 +1337,19 @@ function finishLesson(opts) {
 
   nav = { view: "results" };
   render();
+  llegeixResultat();
+}
+
+/* A 1r, llegeix el resultat i què cal fer, després del so de final de lliçó. */
+function llegeixResultat() {
+  if (!veuActiva() || session.isRepas) return;
+  const total = session.queue.length;
+  const frases = [fraseEncerts(session.correctCount, total)];
+  if (!session.superada) frases.push(frasePerSuperar(encertsPerSuperar(total)), FRASE_TORNA_HI);
+  const s = session;
+  setTimeout(() => {
+    if (session === s && nav.view === "results") parla(frases, "cat");
+  }, 900);
 }
 
 function resetProgress() {
@@ -1977,8 +2016,8 @@ function renderPath() {
       {
         class: `lesson-node ${unlocked ? "" : "locked"} ${isNext ? "next" : ""}`,
         style: unlocked ? `background:${subject.color}` : "",
-        onclick: () => (unlocked ? startLesson(subject.id, lesson.key) : null),
-        disabled: unlocked ? undefined : "true"
+        onclick: (e) => (unlocked ? startLesson(subject.id, lesson.key) : avisaTancada(subject, e.currentTarget)),
+        "aria-label": unlocked ? undefined : `${lesson.title}, lliçó tancada`
       },
       [
         unlocked ? iconaLlico(lesson) : document.createTextNode("🔒"),
@@ -1987,7 +2026,7 @@ function renderPath() {
     );
 
     const rowWrap = el("div", { class: "lesson-wrap", style: `transform: translateX(${offset})` }, [
-      isNext ? el("div", { class: "start-bubble" }, "Vine!") : null,
+      isNext ? el("div", { class: "start-bubble" }, textBombolla(lesson, prog)) : null,
       isNext ? el("img", { class: `walker ${offset === "-70px" ? "walker-right" : "walker-left"}`, src: "img/skhole.png", alt: "Professor Skhole", draggable: "false" }) : null,
       node,
       el("div", { class: "lesson-label" }, lesson.title)
@@ -2010,6 +2049,29 @@ function renderPath() {
   }
 
   return wrap;
+}
+
+/* Bombolla de la lliçó que toca: «Vine!» si és nova; si ja s'ha provat i
+   no s'ha superat, la millor marca («2/6 · Torna-hi!»). */
+function textBombolla(lesson, prog) {
+  if (!prog.timesCompleted) return "Vine!";
+  const total = lesson.questions.length;
+  return `${millorsEncerts(prog, total)}/${total} · Torna-hi!`;
+}
+
+/* En tocar un cadenat, diu quina lliçó cal superar abans. L'avís és una
+   bombolla sobre el cadenat que desapareix sola. */
+let avisTancadaTimer = null;
+function avisaTancada(subject, node) {
+  const toca = lliçoQueToca(subject);
+  if (!toca) return;
+  playClick();
+  clearTimeout(avisTancadaTimer);
+  document.querySelectorAll(".locked-bubble").forEach((b) => b.remove());
+  const bombolla = el("div", { class: "locked-bubble", role: "status" }, `Primer has de superar «${toca.title}»`);
+  node.parentNode.appendChild(bombolla);
+  avisTancadaTimer = setTimeout(() => bombolla.remove(), 4000);
+  if (veuActiva()) parla(FRASE_TANCADA, "cat");
 }
 
 /* Camí empedrat que puja de lliçó en lliçó fins al temple. Es dibuixa
@@ -2272,6 +2334,26 @@ function renderBottomBar() {
 
 /* ---------------- Pantalla: resultats ---------------- */
 
+/* Què cal per superar la lliçó. Si en superar-la se n'obre una altra, en diu el nom. */
+function textPerSuperar(loc, total) {
+  const minim = encertsPerSuperar(total);
+  const idx = loc ? loc.subject.lessons.indexOf(loc.lesson) : -1;
+  const seguent = idx >= 0 ? loc.subject.lessons[idx + 1] : null;
+  return seguent && !isLessonUnlocked(loc.subject, idx + 1)
+    ? `Per obrir «${seguent.title}» n'has d'encertar ${minim}.`
+    : frasePerSuperar(minim);
+}
+
+/* En repetir una lliçó, per què els skoleos són menys (o cap). */
+function notaSkoleos(total) {
+  const abans = session.millorAbans;
+  if (!abans) return null;
+  if (abans === total) return "Ja tens tots els skoleos d'aquesta lliçó.";
+  return session.correctCount > abans
+    ? `Has millorat la teva marca (${abans} de ${total}): guanyes els skoleos de la diferència.`
+    : `La teva millor marca és ${abans} de ${total}. Si la superes, guanyaràs més skoleos.`;
+}
+
 function renderResults() {
   const isRepas = !!session.isRepas;
   const stars = session.finalStars;
@@ -2294,17 +2376,27 @@ function renderResults() {
   wrap.appendChild(el("div", { class: "big-emoji pop" }, [skholeImg("results-img", true), el("div", { class: "results-emoji" }, emoji)]));
   wrap.appendChild(el("h2", {}, title));
   wrap.appendChild(el("div", {}, isRepas ? "🔁 Sessió de repàs" : loc ? loc.lesson.title : ""));
+  const total = session.queue.length;
+  const noSuperada = !isRepas && !session.superada;
   if (outOfHearts) {
-    wrap.appendChild(
-      el("div", { class: "feedback-sub" }, `Has respost ${session.answeredCount} de ${session.queue.length} preguntes. Torna-ho a provar quan vulguis!`)
-    );
+    wrap.appendChild(el("div", { class: "feedback-sub" }, `Has respost ${session.answeredCount} de ${total} preguntes.`));
   }
   if (isRepas) {
     wrap.appendChild(
-      el("div", { class: "feedback-sub" }, "Un repàs no canvia les estrelles ni el progrés de cap lliçó, però sí suma skoleos i manté la ratxa.")
+      el("div", { class: "feedback-sub" }, session.repasJaPagat
+        ? "Avui ja has guanyat els skoleos del repàs. Demà en podràs guanyar més!"
+        : "Un repàs no canvia les estrelles ni el progrés de cap lliçó, però manté la ratxa. El primer repàs de cada dia suma skoleos.")
     );
   } else {
     wrap.appendChild(el("div", { class: "stars-row" }, "⭐".repeat(stars) + "☆".repeat(3 - stars)));
+    wrap.appendChild(
+      el("div", { class: `results-encerts${noSuperada ? " no-superada" : ""}` }, [
+        el("strong", {}, fraseEncerts(session.correctCount, total)),
+        noSuperada ? el("div", {}, textPerSuperar(loc, total)) : null
+      ])
+    );
+    const nota = notaSkoleos(total);
+    if (nota) wrap.appendChild(el("div", { class: "feedback-sub" }, nota));
   }
 
   wrap.appendChild(
@@ -2329,21 +2421,25 @@ function renderResults() {
     wrap.appendChild(box);
   }
 
-  const actions = el("div", { class: "actions-col" }, [
-    el(
-      "button",
-      {
-        class: "btn btn-primary btn-full",
-        onclick: () => {
-          const subjectId = isRepas ? session.subjectId : loc.subject.id;
-          session = null;
-          subjectId ? openSubject(subjectId) : goHome();
-        }
-      },
-      "Continua"
-    ),
-    el("button", { class: "btn btn-outline btn-full", onclick: retryLesson }, isRepas ? "Repàs un altre cop" : "Torna-ho a fer")
-  ]);
+  const surt = () => {
+    const subjectId = isRepas ? session.subjectId : loc.subject.id;
+    session = null;
+    subjectId ? openSubject(subjectId) : goHome();
+  };
+  // Si no s'ha superat, el botó principal és tornar-ho a provar.
+  const actions = el(
+    "div",
+    { class: "actions-col" },
+    noSuperada
+      ? [
+          el("button", { class: "btn btn-primary btn-full", onclick: retryLesson }, "Torna-ho a provar"),
+          el("button", { class: "btn btn-outline btn-full", onclick: surt }, "Torna al camí")
+        ]
+      : [
+          el("button", { class: "btn btn-primary btn-full", onclick: surt }, "Continua"),
+          el("button", { class: "btn btn-outline btn-full", onclick: retryLesson }, isRepas ? "Repàs un altre cop" : "Torna-ho a fer")
+        ]
+  );
   wrap.appendChild(actions);
 
   return wrap;
