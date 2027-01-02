@@ -1293,3 +1293,10 @@ const NIVELLS = [
   { "id": "normal", "label": "Normal" },
   { "id": "dificil", "label": "Difícil" }
 ];
+
+/* Part de preguntes bones que cal per superar una lliçó i obrir la següent
+   (4 de 6, 5 de 8). Decidit per Tico el 2 de gener de 2027. */
+const ENCERTS_MINIMS = 0.6;
+function encertsPerSuperar(total) {
+  return Math.ceil(total * ENCERTS_MINIMS - 1e-9);
+}

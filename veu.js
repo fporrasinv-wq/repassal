@@ -214,7 +214,8 @@ function botoVeu(text, materia, classe) {
   b.className = `veu-btn ${classe || ""}`.trim();
   b.setAttribute("aria-label", "Escolta");
   b.title = "Escolta";
-  b.textContent = "🔊";
+  if (typeof ICO !== "undefined") b.innerHTML = ICO.so;
+  else b.textContent = "🔊"; // veus.html no carrega disseny.js
   b.addEventListener("click", (e) => {
     e.stopPropagation();
     e.preventDefault();

@@ -1,7 +1,7 @@
 /* Repassa'l! — motor únic per a totes les apps de repàs a l'estil
    Duolingo (currículum de la Generalitat de Catalunya). Vanilla JS,
-   sense dependències. Mascota: Robi, el robot ajudant. Sons generats
-   amb Web Audio API. El contingut viu a data/questions.js i les
+   sense dependències. Mascota: el Professor Skhole. Sons generats
+   amb Web Audio API. Els dibuixos són a disseny.js i els estils, a style.css. El contingut viu a data/questions.js i les
    metadades de presentació a data/meta.js — aquest fitxer només en
    conté la lògica del joc, els perfils i el rendering. */
 
@@ -32,14 +32,7 @@ function frasesSkhole() {
   const frases = [];
   const salutacio = profile ? salutacioSkhole(profile.name, new Date().getHours()) : null;
   if (salutacio) frases.push(salutacio);
-  const avui = todayISO();
-  const ratxaViva = state.lastPlayISO === avui || state.lastPlayISO === addDaysISO(avui, -1);
-  if (ratxaViva && state.streak >= 2) frases.push(`Portes ${state.streak} dies seguits! Ets com un atleta d'Olímpia.`);
-  const materia = state.ultimaMateria && subjects.find((s) => s.id === state.ultimaMateria);
-  if (materia) {
-    const idx = materia.lessons.findIndex((l, i) => lessonProgress(l.key).stars === 0 && isLessonUnlocked(materia, i));
-    if (idx !== -1) frases.push(`Avui et toca ${materia.lessons[idx].title}. T'hi apuntes?`);
-  }
+  if (ratxaViva() >= 2) frases.push(`Portes ${state.streak} dies seguits! Ets com un atleta d'Olímpia.`);
   return { salutacio, totes: frases.concat(FRASES_FIXES) };
 }
 
@@ -126,8 +119,8 @@ const FEEDBACK_URL = "https://forms.gle/phFi1P81wyuumGdn8";
 
 function feedbackButton() {
   return FEEDBACK_URL
-    ? el("a", { class: "btn btn-outline btn-full feedback-btn", href: FEEDBACK_URL, target: "_blank", rel: "noopener" }, "💬 Suggeriments i errors")
-    : el("button", { class: "btn btn-outline btn-full feedback-btn", disabled: "true" }, "💬 Suggeriments (aviat)");
+    ? el("a", { class: "btn btn-outline btn-full feedback-btn", href: FEEDBACK_URL, target: "_blank", rel: "noopener" }, [dib(ICO.missatge), "Suggeriments i errors"])
+    : el("button", { class: "btn btn-outline btn-full feedback-btn", disabled: "true" }, [dib(ICO.missatge), "Suggeriments (aviat)"]);
 }
 
 const PROFILES_KEY = "repassal_profiles_v1";
@@ -261,6 +254,7 @@ function subjectsForCurs(curs, nivell) {
         title: l.tema,
         icon: l.icona,
         lessonId: l.lessonId,
+        materia: materiaId,
         curs,
         questions: QUESTIONS.filter((q) => q.curs === curs && q.materia === materiaId && q.tema === l.tema && q.nivell === lvl)
       }));
@@ -586,10 +580,20 @@ function isLessonUnlocked(subject, idx) {
   return lessonProgress(prev.key).stars > 0;
 }
 
-function subjectStats(subject) {
-  const total = subject.lessons.length;
-  const done = subject.lessons.filter((l) => lessonProgress(l.key).stars > 0).length;
-  return { total, done };
+/* Regles de superar, estrelles i skoleos (decidides el 2 de gener de 2027).
+   Una lliçó se supera amb el 60 % d'encerts (ENCERTS_MINIMS, data/meta.js):
+   4 de 6 o 5 de 8. El que ja s'havia superat abans es conserva. */
+function estrellesPer(encerts, total) {
+  if (!total || encerts < encertsPerSuperar(total)) return 0;
+  if (encerts === total) return 3;
+  return encerts / total >= 0.8 ? 2 : 1;
+}
+/* 10 skoleos per encert i 20 més si és perfecta. */
+function skoleosPer(encerts, total) {
+  return encerts * 10 + (total && encerts === total ? 20 : 0);
+}
+function millorsEncerts(prog, total) {
+  return Math.round((prog.bestAccuracy || 0) * total);
 }
 
 /* >>> correcció de resposta_escrita (funcions pures, sense DOM: tools/provar-resposta.js n'extreu aquest bloc per provar-lo sense navegador) */
@@ -695,6 +699,8 @@ function recordQuestionStat(id, wasCorrect) {
 
 function updateStreakOnFinish() {
   const today = todayISO();
+  const limit = addDaysISO(today, -30);
+  state.diesFets = (state.diesFets || []).filter((d) => d >= limit && d !== today).concat(today);
   if (state.lastPlayISO === today) return;
   const yesterday = addDaysISO(today, -1);
   if (state.lastPlayISO === yesterday) {
@@ -819,18 +825,11 @@ function renderExplicacio() {
   const desDeIntro = session.expl.desDe === "intro";
   llegeixTargetaSiCal(`pas|${session.introKey}|${i}`, partsDelPas(pas, session.subjectId));
 
-  const wrap = el("div", { class: "expl-screen" });
-  wrap.appendChild(
-    el("div", { class: "lesson-header" }, [
-      el("button", { class: "back-btn", title: "Tanca l'explicació", onclick: tancaExplicacio }, "✕"),
-      el("div", { class: "expl-header-title" }, "📖 Explicació"),
-      el("div", { class: "expl-count" }, `${i + 1} / ${n}`)
-    ])
-  );
+  const cap = [botoCap(ICO.creu, "Tanca l'explicació", tancaExplicacio), el("h1", { class: "cap-titol" }, "Explicació"), el("span", { class: "marcador" }, `${i + 1} de ${n}`)];
 
-  const card = el("div", { class: "expl-card pop" }, [
+  const card = el("div", { class: "expl-card" }, [
     el("div", { class: "expl-card-top" }, [
-      el("div", { class: "expl-avatar" }, skholeImg("intro-img")),
+      skholeImg("expl-skhole"),
       el("div", {}, [
         el("div", { class: "expl-kicker" }, lesson ? lesson.title : ""),
         el("div", { class: "expl-title" }, pas.titol)
@@ -856,19 +855,15 @@ function renderExplicacio() {
     e.passos.map((_, k) => el("span", { class: `expl-dot ${k === i ? "on" : ""} ${k < i ? "done" : ""}` }))
   );
 
-  wrap.appendChild(el("div", { class: "expl-area" }, [card, punts]));
-
-  wrap.appendChild(
-    el("div", { class: "bottom-bar" }, [
-      el("div", { class: "bottom-bar-inner" }, [
-        el("button", { class: "btn btn-outline expl-prev", disabled: i === 0 ? "true" : undefined, onclick: () => canviaPas(-1) }, "‹ Enrere"),
-        ultim
-          ? el("button", { class: "btn btn-primary btn-full", onclick: acabaExplicacio }, desDeIntro ? "Comencem!" : "Torna a la pregunta")
-          : el("button", { class: "btn btn-primary btn-full", onclick: () => canviaPas(1) }, "Següent ›")
-      ])
+  const barra = el("div", { class: "barra" }, [
+    el("div", { class: "barra-int" }, [
+      el("button", { class: "btn btn-outline", disabled: i === 0 ? "true" : undefined, onclick: () => canviaPas(-1) }, "Enrere"),
+      ultim
+        ? el("button", { class: "btn btn-primary btn-full", onclick: acabaExplicacio }, desDeIntro ? "Comencem!" : "Torna a la pregunta")
+        : el("button", { class: "btn btn-primary btn-full", onclick: () => canviaPas(1) }, "Següent")
     ])
-  );
-  return wrap;
+  ]);
+  return pantalla(cap, [el("div", { class: "expl-area" }, [card, punts]), barra], { classe: "full-unic", materia: session.subjectId });
 }
 
 function closeIntro() {
@@ -886,29 +881,19 @@ function renderIntro() {
   llegeixTargetaSiCal(`intro|${session.introKey}`, [expl ? expl.resum : INTROS[session.introKey]]);
   const subject = getSubject(session.subjectId);
   const lesson = subject && subject.lessons.find((l) => l.key === session.lessonKey);
-  const wrap = el("div", {});
-  wrap.appendChild(
-    el("div", { class: "lesson-header" }, [
-      el("button", { class: "back-btn", onclick: surtDeLaLliço }, "✕"),
-      el("div", { class: "bar-track" }, [el("div", { class: "bar-fill", style: "width:0%" })]),
-      videsIcones(session.hearts)
-    ])
-  );
-  wrap.appendChild(
+  return pantalla(
+    [botoCap(ICO.creu, "Surt de la lliçó", surtDeLaLliço), el("h1", { class: "cap-titol" }, lesson ? lesson.title : "")],
     el("div", { class: "intro-area" }, [
-      el("div", { class: "intro-kicker" }, lesson ? lesson.title : ""),
-      el("div", { class: "intro-card pop" }, [
-        el("div", { class: "intro-avatar" }, skholeImg("intro-img")),
-        el("div", { class: "intro-who" }, "Professor Skhole t'explica"),
-        el("div", { class: "intro-text" }, expl ? expl.resum : INTROS[session.introKey])
+      el("div", { class: "nota intro-card" }, [
+        el("span", { class: "cinta" }),
+        el("div", { class: "intro-text" }, expl ? expl.resum : INTROS[session.introKey]),
+        skholeImg("nota-skhole", true)
       ]),
-      expl
-        ? el("button", { class: "btn btn-outline btn-full expl-open", onclick: () => obreExplicacio("intro") }, `📖 Veure l'explicació (${expl.passos.length} passos)`)
-        : null,
-      el("button", { class: "btn btn-primary btn-full", onclick: closeIntro }, expl ? "Comencem!" : "Entesos, comencem!")
-    ])
+      el("button", { class: "btn btn-primary btn-full", onclick: closeIntro }, "Comencem!"),
+      expl ? el("button", { class: "btn btn-groc btn-full", onclick: () => obreExplicacio("intro") }, [dib(ICO.llibre), "Mira l'explicació"]) : null
+    ]),
+    { classe: "full-unic", materia: session.subjectId }
   );
-  return wrap;
 }
 
 /* Vides: mussols d'Atena (els perduts s'adormen i queden en gris). */
@@ -1208,6 +1193,7 @@ function nextQuestion() {
   } else if (session.idx >= session.queue.length) {
     finishLesson();
   } else {
+    window.scrollTo(0, 0);
     render();
   }
 }
@@ -1265,20 +1251,23 @@ function finishLesson(opts) {
   let xpEarned = session.xp;
 
   if (session.isRepas) {
+    // Només el primer repàs de cada dia dona skoleos.
+    if (!repasPaga()) xpEarned = 0;
+    else if (xpEarned > 0) state.repasPagatISO = todayISO();
     state.xp += xpEarned;
     updateStreakOnFinish();
   } else {
-    if (accuracy === 1) stars = 3;
-    else if (accuracy >= 0.8) stars = 2;
-    else if (accuracy >= 0.5) stars = 1;
-    if (stars === 3) xpEarned += 20;
-
     const prev = lessonProgress(session.lessonKey);
+    stars = estrellesPer(session.correctCount, total);
+    // En repetir una lliçó només es paga el que millora la millor marca.
+    xpEarned = Math.max(0, skoleosPer(session.correctCount, total) - skoleosPer(millorsEncerts(prev, total), total));
+    session.estrellesAbans = prev.stars;
     state.ultimaMateria = session.subjectId;
     state.lessons[session.lessonKey] = {
       stars: Math.max(prev.stars, stars),
       bestAccuracy: Math.max(prev.bestAccuracy, accuracy),
-      timesCompleted: prev.timesCompleted + 1
+      timesCompleted: prev.timesCompleted + 1,
+      medallaISO: stars > prev.stars ? todayISO() : prev.medallaISO
     };
     state.xp += xpEarned;
     updateStreakOnFinish();
@@ -1349,18 +1338,11 @@ function render() {
   if (nav.view === "path") {
     requestAnimationFrame(() => {
       dibuixaCami();
-      if (!entraAlCami) return;
-      // El camí puja de baix a dalt: en entrar, es mostra la lliçó que toca
-      // (on és Skhole), no el temple. Si ja estan totes fetes, el temple.
-      const seguent = document.querySelector(".lesson-node.next");
-      if (seguent) seguent.scrollIntoView({ block: "center" });
-      else if (!document.querySelector(".temple.reached")) {
-        const nodes = document.querySelectorAll(".lesson-node");
-        if (nodes.length) nodes[nodes.length - 1].scrollIntoView({ block: "center" });
-      } else window.scrollTo(0, 0);
+      if (entraAlCami) situaCami();
     });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(dibuixaCami);
   }
+  ajustaBarra();
   requestAnimationFrame(() => {
     const input = document.getElementById("fill-input") || document.getElementById("profile-name-input");
     if (input) input.focus();
@@ -1378,7 +1360,7 @@ function el(tag, attrs = {}, children = []) {
     else node.setAttribute(k, v);
   }
   (Array.isArray(children) ? children : [children]).forEach((c) => {
-    if (c === null || c === undefined) return;
+    if (c === null || c === undefined || c === false) return;
     node.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
   });
   return node;
@@ -1392,17 +1374,123 @@ function iconaEl(svg, emoji, classe = "") {
   if (svg) return el("span", { class: `icona-svg ${classe}`.trim(), "aria-hidden": "true", html: svg });
   return document.createTextNode(emoji || "");
 }
-function iconaMateria(subject, classe) {
-  const svg = typeof ICONES_MATERIA !== "undefined" ? ICONES_MATERIA[subject.id] : null;
-  return iconaEl(svg, subject.icon, classe);
-}
-function iconaLlico(lesson) {
-  const perCurs = typeof ICONES_LLICO !== "undefined" ? ICONES_LLICO[lesson.curs] : null;
-  return iconaEl(perCurs ? perCurs[lesson.lessonId] : null, lesson.icon);
-}
 function iconaPropera(f) {
   const svg = typeof ICONES_PROPERAMENT !== "undefined" ? ICONES_PROPERAMENT[f.id] : null;
   return iconaEl(svg, f.icona);
+}
+
+/* ---------------- Peces del quadern (dibuixos a disseny.js) ---------------- */
+
+/* Embolcall d'un SVG estàtic de disseny.js. */
+function dib(svg, classe = "") {
+  return el("span", { class: `dib ${classe}`.trim(), "aria-hidden": "true", html: svg });
+}
+
+/* Capçalera de color, sanefa grega i cos de la pantalla. «classe» tria el
+   suport a l'ordinador: un quadern obert o un full sol (full-unic). */
+function pantalla(cap, cos, { classe = "", materia = null } = {}) {
+  const col = materia ? colorMateria(materia) : { c: "#1F4E96", d: "#17356B" };
+  return el("div", { class: `pantalla ${classe}`.trim(), style: `--c:${col.c};--d:${col.d}` }, [
+    el("header", { class: `capcalera ${materia === "eng" ? "clara" : ""}`.trim() }, el("div", { class: "capcalera-int" }, cap)),
+    el("div", { class: "sanefa" }),
+    el("main", { class: "cos" }, cos)
+  ]);
+}
+
+/* Dues pàgines amb l'espiral al mig. Al mòbil van una sota l'altra. */
+function quadern(esquerra, dreta, classe = "") {
+  return el("div", { class: `quadern ${classe}`.trim() }, [
+    el("div", { class: "pagina pagina-e" }, esquerra),
+    el("div", { class: "espiral", "aria-hidden": "true" }),
+    el("div", { class: "pagina pagina-d" }, dreta)
+  ]);
+}
+
+function botoSo() {
+  return el("button", { class: "cap-btn", onclick: toggleSound, title: "So", "aria-label": soundOn ? "Treu el so" : "Posa el so" }, dib(soundOn ? ICO.so : ICO.mut));
+}
+function botoCap(ico, titol, onclick) {
+  return el("button", { class: "cap-btn", title: titol, "aria-label": titol, onclick }, dib(ico));
+}
+
+function estrelles(n, classe = "") {
+  return el("span", { class: `estrelles ${classe}`.trim(), role: "img", "aria-label": `${n} de 3 estrelles`, html: [1, 2, 3].map((i) => estrellaSvg(i <= n)).join("") });
+}
+
+/* Una casella per pregunta, amb les estrelles sota la que les dona. */
+function casellesEncerts(encerts, total, ambEstrelles) {
+  const cal = encertsPerSuperar(total);
+  return el(
+    "span",
+    { class: `caselles ${ambEstrelles ? "grans" : ""}`.trim(), role: "img", "aria-label": `${encerts} encerts de ${total}. En calen ${cal}.` },
+    Array.from({ length: total }, (_, i) => {
+      const n = i + 1;
+      const guanya = estrellesPer(n, total);
+      const nova = guanya > estrellesPer(n - 1, total);
+      return el("span", { class: `casella ${n <= encerts ? "plena" : ""} ${n === cal ? "meta" : ""}`.trim() }, [
+        el("i", { html: n <= encerts ? ICO.be : "" }),
+        ambEstrelles && nova ? el("small", { html: estrellaSvg(true).repeat(guanya) }) : null
+      ]);
+    })
+  );
+}
+
+/* Setmana de dilluns a diumenge amb una torxa encesa per cada dia jugat. */
+function setmana() {
+  const avui = todayISO();
+  const dia = (new Date(avui + "T12:00:00Z").getUTCDay() + 6) % 7;
+  const jugats = new Set(state.diesFets || []);
+  // Perfils d'abans del quadern: els dies surten de la ratxa desada.
+  for (let i = 0; state.lastPlayISO && i < Math.min(state.streak, 7); i++) jugats.add(addDaysISO(state.lastPlayISO, -i));
+  const noms = ["dl", "dt", "dc", "dj", "dv", "ds", "dg"];
+  let fets = 0;
+  const torxes = noms.map((nom, i) => {
+    const fet = jugats.has(addDaysISO(avui, i - dia));
+    if (fet) fets += 1;
+    return el("span", { class: i === dia ? "avui" : "" }, [dib(torxaSvg(fet)), el("b", {}, nom)]);
+  });
+  return el("div", { class: "setmana", role: "img", "aria-label": `Aquesta setmana has jugat ${fets} ${fets === 1 ? "dia" : "dies"}` }, torxes);
+}
+
+/* ---------------- Etapes del camí ----------------
+   Cada matèria es reparteix en etapes d'unes 8 lliçons i cada etapa acaba
+   en un temple. Amb 9 lliçons o menys n'hi ha una de sola. */
+const LLICONS_PER_ETAPA = 8;
+const TEMPLES = {
+  mat: ["Pitàgores", "Euclides", "Arquimedes", "Tales"],
+  cat: ["Safo", "Homer", "Píndar", "Hesíode"],
+  cas: ["Isop", "Sòfocles", "Eurípides", "Èsquil"],
+  eng: ["Píteas", "Demòstenes", "Estrabó", "Posidoni"],
+  nat: ["Hipòcrates", "Aristòtil", "Teofrast", "Galè"],
+  soc: ["Heròdot", "Soló", "Pèricles", "Tucídides"]
+};
+function deNom(nom) {
+  return /^[aeiouàèéíòóúh]/i.test(nom) ? `d'${nom}` : `de ${nom}`;
+}
+function etapesDe(subject) {
+  const n = subject.lessons.length;
+  const quantes = n <= LLICONS_PER_ETAPA + 1 ? 1 : Math.ceil(n / LLICONS_PER_ETAPA);
+  const noms = TEMPLES[subject.id] || [];
+  const etapes = [];
+  for (let e = 0, ini = 0; e < quantes; e++) {
+    const mida = Math.ceil((n - ini) / (quantes - e));
+    const llicons = subject.lessons.slice(ini, ini + mida);
+    const fetes = llicons.filter((l) => lessonProgress(l.key).stars > 0).length;
+    etapes.push({ num: e + 1, ini, llicons, fetes, acabada: mida > 0 && fetes === mida, temple: noms[e] ? `Temple ${deNom(noms[e])}` : `Temple ${e + 1}` });
+    ini += mida;
+  }
+  return etapes;
+}
+/* La primera lliçó oberta que encara no té medalla. */
+function llicoQueToca(subject) {
+  return subject.lessons.find((l, i) => isLessonUnlocked(subject, i) && lessonProgress(l.key).stars === 0) || null;
+}
+function etapaDeLlico(subject, lessonKey) {
+  return Math.max(0, etapesDe(subject).findIndex((e) => e.llicons.some((l) => l.key === lessonKey)));
+}
+function etapaActual(subject) {
+  const toca = llicoQueToca(subject);
+  return toca ? etapaDeLlico(subject, toca.key) : etapesDe(subject).length - 1;
 }
 
 /* ---------------- Logo (tauler «Logo B · Ulls al nom» del disseny) ---------------- */
@@ -1421,7 +1509,7 @@ function logoSkoleo() {
 function provaActivaAvis() {
   if (!(window.SkoleoMesura && window.SkoleoMesura.actiu())) return null;
   if (window.SkoleoMesura.acabada()) return provaAcabadaAvis();
-  return el("div", { class: "prova-activa" }, `🔬 Prova de Skoleo activa · codi de família ${window.SkoleoMesura.codi()}`);
+  return el("div", { class: "prova-activa" }, `Prova de Skoleo activa · codi de família ${window.SkoleoMesura.codi()}`);
 }
 
 /* Final de la prova (data a telemetria.js, FI_PROVA). Només ho veuen
@@ -1433,14 +1521,14 @@ const AVIS_FI_KEY = "skoleo_avis_fi_prova_tancat";
 function provaAcabadaAvis() {
   if (localStorage.getItem(AVIS_FI_KEY)) return null;
   return el("div", { class: "avis-fi-prova" }, [
-    el("div", { class: "avis-fi-titol" }, "🎉 La prova de Skoleo ha acabat"),
+    el("div", { class: "avis-fi-titol" }, "La prova de Skoleo ha acabat"),
     el(
       "div",
       { class: "avis-fi-text" },
       "Moltes gràcies per participar-hi! Podeu continuar jugant tant com vulgueu. Des d'ara l'app ja no recull cap dada d'ús."
     ),
     ENQUESTA_URL
-      ? el("a", { class: "btn btn-primary btn-full", href: ENQUESTA_URL, target: "_blank", rel: "noopener" }, "📝 Responeu l'enquesta final (5 minuts)")
+      ? el("a", { class: "btn btn-primary btn-full", href: ENQUESTA_URL, target: "_blank", rel: "noopener" }, "Responeu l'enquesta final (5 minuts)")
       : null,
     el(
       "button",
@@ -1499,7 +1587,7 @@ function demanaCodiProva() {
   };
   return el("div", { class: "codi-prova" }, [
     el("div", { class: "codi-prova-text" }, [
-      el("strong", {}, "🔬 Participeu a la prova de Skoleo?"),
+      el("strong", {}, "Participeu a la prova de Skoleo?"),
       document.createElement("br"),
       document.createTextNode("Escriviu aquí el codi de família del missatge (és al final de l'enllaç, després de «f=»).")
     ]),
@@ -1516,9 +1604,9 @@ function avisInstallarIOS() {
   if (!esIOSSenseInstallar() || localStorage.getItem(AVIS_IOS_KEY) === "1") return null;
   return el("div", { class: "avis-ios" }, [
     el("div", { class: "avis-ios-text" }, [
-      el("strong", {}, "📱 Instal·la Skoleo"),
+      el("strong", {}, "Instal·la Skoleo"),
       document.createElement("br"),
-      document.createTextNode("Toca el botó de compartir ⬆️ i després «Afegeix a la pantalla d'inici». Obre-la sempre des de la icona: així no es perdrà el progrés.")
+      document.createTextNode("Toca el botó de compartir i després «Afegeix a la pantalla d'inici». Obre-la sempre des de la icona: així no es perdrà el progrés.")
     ]),
     el("button", { class: "btn btn-outline avis-ios-btn", onclick: () => { localStorage.setItem(AVIS_IOS_KEY, "1"); render(); } }, "D'acord")
   ]);
@@ -1560,83 +1648,61 @@ function triaCursINivell(draft) {
 }
 
 function capcaleraAmbTornar(titol, onBack) {
-  return el("div", { class: "lesson-header pantalla-cap" }, [
-    onBack ? el("button", { class: "back-btn", title: "Torna", onclick: onBack }, "←") : null,
-    el("div", { class: "pantalla-titol" }, titol)
-  ]);
+  return [botoCap(ICO.enrere, "Torna", onBack), el("h1", { class: "cap-titol" }, titol)];
 }
 
 /* Pantalla 1: «Qui juga avui?». Només per triar qui juga. */
+function avisosInici() {
+  return [provaActivaAvis(), avisInstallarIOS(), demanaCodiProva()];
+}
+
 function renderProfileSelect() {
   const profiles = loadProfiles();
   if (!profiles.length) return renderNouPerfil();
-  const wrap = el("div", { class: "profile-screen" });
-
-  wrap.appendChild(
-    el("div", { class: "topbar" }, [
-      logoSkoleo(),
-      el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
-    ])
-  );
-  wrap.appendChild(el("div", { class: "hero" }, [el("h1", {}, "Qui juga avui?")]));
-  const avisIOS = avisInstallarIOS();
-  if (avisIOS) wrap.appendChild(avisIOS);
-  const codiProva = demanaCodiProva();
-  if (codiProva) wrap.appendChild(codiProva);
-
-  wrap.appendChild(
-    el("div", { class: "mascot-box" }, [skholeImg("mascot-img"), el("div", { class: "mascot-text" }, "Toca el teu perfil per començar a jugar.")])
-  );
-
-  const list = el("div", { class: "profile-list" });
-  profiles.forEach((p) => {
-    const info = cursInfo(p.curs);
-    const isCurrent = profile && profile.id === p.id;
-    list.appendChild(
-      el("div", { class: `profile-card ${isCurrent ? "current" : ""}` }, [
+  const list = el(
+    "div",
+    { class: "profile-list" },
+    profiles.map((p, i) => {
+      const info = cursInfo(p.curs);
+      const isCurrent = profile && profile.id === p.id;
+      const col = Object.values(COLORS_MATERIA)[i % 6];
+      return el("div", { class: `profile-card ${isCurrent ? "current" : ""}`, style: `--c:${col.c};--d:${col.d}` }, [
         el("button", { class: "profile-card-main", onclick: () => selectProfile(p.id) }, [
-          el("div", { class: "profile-avatar" }, "🧒"),
+          el("div", { class: "profile-avatar", "aria-hidden": "true" }, [...p.name.trim()][0].toUpperCase()),
           el("div", { class: "profile-info" }, [
             el("div", { class: "profile-name" }, p.name),
-            el("div", { class: "profile-curs" }, `${info.label} · ${nivellInfo(profileNivell(p)).label}`),
-            isCurrent ? el("div", { class: "profile-badge" }, "Jugant ara") : null
+            el("div", { class: "profile-curs" }, `${info.label} · ${nivellInfo(profileNivell(p)).label}`)
           ])
         ]),
-        el("button", { class: "profile-edit-btn", title: `Edita el perfil de ${p.name}`, "aria-label": `Edita el perfil de ${p.name}`, onclick: () => obreEditaPerfil(p.id) }, "✏️"),
-        el("button", { class: "profile-juga-btn", onclick: () => selectProfile(p.id) }, "▶ Juga")
-      ])
-    );
-  });
-  wrap.appendChild(list);
-
-  wrap.appendChild(
-    el("div", { class: "perfils-accions" }, [
-      el("button", { class: "btn btn-outline btn-full afegeix-perfil-btn", onclick: obreNouPerfil }, "➕ Afegeix un perfil"),
-      el("button", { class: "btn btn-outline btn-full", onclick: () => obrePinParesPantalla() }, `👪 ${NOM_PANELL}`)
-    ])
+        el("button", { class: "profile-edit-btn", title: `Edita el perfil de ${p.name}`, "aria-label": `Edita el perfil de ${p.name}`, onclick: () => obreEditaPerfil(p.id) }, dib(ICO.llapis)),
+        el("button", { class: "btn btn-primary profile-juga-btn", onclick: () => selectProfile(p.id) }, "Juga")
+      ]);
+    })
   );
-  wrap.appendChild(el("div", { class: "feedback-box" }, feedbackButton()));
-  return wrap;
+  return pantalla(
+    [logoSkoleo(), botoSo()],
+    [
+      el("div", { class: "qui-juga" }, [el("h1", {}, "Qui juga avui?"), skholeImg("qui-juga-img", true)]),
+      avisInstallarIOS(),
+      demanaCodiProva(),
+      list,
+      el("div", { class: "perfils-accions" }, [
+        el("button", { class: "btn btn-outline btn-full", onclick: obreNouPerfil }, [dib(ICO.mes), "Afegeix un perfil"]),
+        el("button", { class: "btn btn-outline btn-full", onclick: () => obrePinParesPantalla() }, [dib(ICO.adults), NOM_PANELL]),
+        feedbackButton()
+      ])
+    ],
+    { classe: "full-unic" }
+  );
 }
 
 /* Pantalla 2: «Nou perfil». El botó només s'activa amb un nom. */
 function renderNouPerfil() {
   const hiHaPerfils = loadProfiles().length > 0;
   const wrap = el("div", { class: "profile-screen" });
-  if (hiHaPerfils) {
-    wrap.appendChild(capcaleraAmbTornar("Nou perfil", tornaAPerfils));
-  } else {
-    wrap.appendChild(
-      el("div", { class: "topbar" }, [
-        logoSkoleo(),
-        el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
-      ])
-    );
-    wrap.appendChild(el("div", { class: "hero" }, [el("h1", {}, "Benvingut o benvinguda!"), el("p", {}, "Crea el teu perfil per començar.")]));
-    const avisIOS = avisInstallarIOS();
-    if (avisIOS) wrap.appendChild(avisIOS);
-    const codiProva = demanaCodiProva();
-    if (codiProva) wrap.appendChild(codiProva);
+  if (!hiHaPerfils) {
+    wrap.appendChild(el("div", { class: "qui-juga" }, [el("div", {}, [el("h1", {}, "Hola! Soc Skhole."), el("p", {}, "I tu, qui ets?")]), skholeImg("qui-juga-img", true)]));
+    [avisInstallarIOS(), demanaCodiProva()].forEach((a) => a && wrap.appendChild(a));
   }
   const boto = el(
     "button",
@@ -1667,8 +1733,8 @@ function renderNouPerfil() {
       el("div", { class: "camp-boto" }, [boto, nota])
     ])
   );
-  if (!hiHaPerfils) wrap.appendChild(el("div", { class: "feedback-box" }, feedbackButton()));
-  return wrap;
+  if (!hiHaPerfils) wrap.appendChild(el("div", { class: "perfils-accions" }, feedbackButton()));
+  return pantalla(hiHaPerfils ? capcaleraAmbTornar("Nou perfil", tornaAPerfils) : [logoSkoleo(), botoSo()], [wrap], { classe: "full-unic" });
 }
 
 /* Pantalla 3: «Perfil d'X» (✏️): nom, curs i nivell del mateix perfil + esborrar. */
@@ -1679,7 +1745,6 @@ function renderEditaPerfil() {
     return renderProfileSelect();
   }
   const wrap = el("div", { class: "profile-screen" });
-  wrap.appendChild(capcaleraAmbTornar(`Perfil d${/^[aeiouàèéíòóúh]/i.test(p.name) ? "'" : "e "}${p.name}`, tornaAPerfils));
   const desa = el("button", { class: "btn btn-primary btn-full", onclick: desaEditaPerfil, disabled: editDraft.name.trim() ? undefined : "true" }, "Desa els canvis");
   wrap.appendChild(
     el("div", { class: "new-profile-box" }, [
@@ -1703,14 +1768,14 @@ function renderEditaPerfil() {
   );
   wrap.appendChild(
     el("div", { class: "esborra-zona" }, [
-      el("button", { class: "esborra-perfil-btn", onclick: () => { playClick(); confirmaEsborrar = true; render(); } }, "🗑️ Esborra aquest perfil")
+      el("button", { class: "esborra-perfil-btn", onclick: () => { playClick(); confirmaEsborrar = true; render(); } }, [dib(ICO.paperera), "Esborra aquest perfil"])
     ])
   );
   if (confirmaEsborrar) {
     wrap.appendChild(
       el("div", { class: "modal-fons", onclick: (e) => { if (e.target === e.currentTarget) { confirmaEsborrar = false; render(); } } }, [
         el("div", { class: "modal-caixa", role: "dialog", "aria-modal": "true" }, [
-          el("div", { class: "modal-titol" }, `Esborrar el perfil d${/^[aeiouàèéíòóúh]/i.test(p.name) ? "'" : "e "}${p.name}?`),
+          el("div", { class: "modal-titol" }, `Esborrar el perfil ${deNom(p.name)}?`),
           el("div", { class: "modal-text" }, "Se n'esborrarà tot el progrés: lliçons, estrelles, skoleos i estadístiques. No es pot desfer."),
           el("button", { class: "btn btn-danger btn-full btn-vermell", onclick: () => esborraPerfil(p.id) }, "Sí, esborra'l"),
           el("button", { class: "btn btn-outline btn-full", onclick: () => { playClick(); confirmaEsborrar = false; render(); } }, "No, torna enrere")
@@ -1718,36 +1783,28 @@ function renderEditaPerfil() {
       ])
     );
   }
-  return wrap;
+  return pantalla(capcaleraAmbTornar(`Perfil ${deNom(p.name)}`, tornaAPerfils), [wrap], { classe: "full-unic" });
 }
 
 /* ---------------- Pantalla: inici ---------------- */
 
-/* Ratxa: una columna grega que guanya un bloc cada dia (7 dies = columna completa amb capitell). */
-function streakColumn(days) {
-  const n = Math.max(0, Math.min(7, days | 0));
-  const sand = "#E8D2A0", night = "#0E1442", empty = "#F3F1EA";
-  let svg = `<svg class="streak-col" viewBox="0 0 24 34" width="20" height="28" aria-hidden="true">`;
-  // base
-  svg += `<rect x="3" y="30" width="18" height="3" rx="1" fill="${n > 0 ? sand : empty}" stroke="${night}" stroke-width="1.2"/>`;
-  // 5 blocs de fust (dies 2-6)
-  for (let i = 0; i < 5; i++) {
-    const y = 25 - i * 4.4;
-    svg += `<rect x="6" y="${y}" width="12" height="4.4" fill="${n >= i + 2 ? sand : empty}" stroke="${night}" stroke-width="1"/>`;
-  }
-  // capitell (dia 7)
-  svg += `<rect x="3" y="1" width="18" height="3.5" rx="1" fill="${n >= 7 ? sand : empty}" stroke="${night}" stroke-width="1.2"/>`;
-  svg += `</svg>`;
-  return svg;
+/* La ratxa que es veu: 0 si ja fa més d'un dia que no es juga. */
+function ratxaViva() {
+  const avui = todayISO();
+  return state.lastPlayISO === avui || state.lastPlayISO === addDaysISO(avui, -1) ? state.streak : 0;
 }
 
 function renderTopStats() {
-  return el("div", { class: "stats-row" }, [
-    Object.keys(state.obertes || {}).length ? el("div", { class: "stat-pill parent-mode-badge", title: "S'han obert totes les lliçons d'alguna assignatura des del Panell d'adults", "aria-label": "Lliçons obertes des del Panell d'adults" }, "👪") : null,
-    el("div", { class: "stat-pill", title: "Ratxa de dies", html: `${streakColumn(state.streak)}<span>${state.streak}</span>` }),
-    el("div", { class: "stat-pill", title: "skoleos" }, [(typeof ICONA_MONEDA !== "undefined" ? iconaEl(ICONA_MONEDA, "", "icona-moneda") : el("span", { class: "skoleo-coin" }, "S")), ` ${state.xp}`]),
-    el("button", { class: "stat-pill sound-toggle", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
+  const dies = ratxaViva();
+  return el("div", { class: "marcadors" }, [
+    Object.keys(state.obertes || {}).length ? avisObertes("S'han obert totes les lliçons d'alguna assignatura des del Panell d'adults") : null,
+    el("span", { class: "marcador", title: "Ratxa de dies", role: "img", "aria-label": `${dies} ${dies === 1 ? "dia seguit" : "dies seguits"}` }, [dib(torxaSvg(dies > 0, "#fff")), el("b", {}, String(dies))]),
+    el("span", { class: "marcador", title: "skoleos", role: "img", "aria-label": `${state.xp} skoleos` }, [dib(MONEDA), el("b", {}, String(state.xp))]),
+    botoSo()
   ]);
+}
+function avisObertes(text) {
+  return el("span", { class: "marcador", title: text, role: "img", "aria-label": text }, dib(ICO.adults));
 }
 
 /* ---------------- Properament ----------------
@@ -1791,7 +1848,7 @@ function cursButton(c, actiu, selected, onPick) {
   if (!actiu) {
     return el("button", { class: `curs-btn disabled curs-properament ${selected ? "selected" : ""}`, disabled: "true" }, [
       el("div", { class: "curs-btn-label" }, c.label),
-      el("div", { class: "curs-btn-sub" }, "🔒 Properament")
+      el("div", { class: "curs-btn-sub" }, "Properament")
     ]);
   }
   return el("button", { class: `curs-btn ${selected ? "selected" : ""}`, onclick: onPick }, [
@@ -1824,15 +1881,15 @@ function volPropera(id) {
 
 function renderProperament() {
   const box = el("div", { class: "properament" }, [
-    el("div", { class: "properament-title" }, "Properament"),
+    el("h2", { class: "properament-title" }, "Properament"),
     el(
       "div",
-      { class: "subject-grid properament-grid" },
+      { class: "properament-grid" },
       PROPERAMENT.map((f) =>
-        el("button", { class: "subject-card properament-card", onclick: () => obrePropera(f.id) }, [
-          el("div", { class: "icon properament-icon" }, iconaPropera(f)),
+        el("button", { class: "properament-card", onclick: () => obrePropera(f.id) }, [
+          el("div", { class: "properament-icon" }, iconaPropera(f)),
           el("div", { class: "name" }, f.titol),
-          el("div", { class: "sub" }, localStorage.getItem(properamentVolKey(f.id)) === "1" ? "👍 Ho vols!" : "🔒 Aviat")
+          el("div", { class: "sub" }, localStorage.getItem(properamentVolKey(f.id)) === "1" ? "Apuntat!" : "Aviat")
         ])
       )
     )
@@ -1850,222 +1907,293 @@ function renderProperamentModal() {
       el("h2", {}, f.titol),
       el("p", {}, f.text),
       jaHoVol
-        ? el("div", { class: "properament-fet" }, "👍 Apuntat! Quan arribi, ho veuràs aquí.")
-        : el("button", { class: "btn btn-primary btn-full", onclick: () => volPropera(f.id) }, "👍 Ho vull!"),
+        ? el("div", { class: "properament-fet" }, "Apuntat! Quan arribi, ho veuràs aquí.")
+        : el("button", { class: "btn btn-primary btn-full", onclick: () => volPropera(f.id) }, "Ho vull!"),
       el("button", { class: "btn btn-outline btn-full", onclick: tancaPropera }, "Tanca")
     ])
   ]);
 }
 
+/* La nota groga: què toca avui, amb un botó que obre la fitxa directament. */
+function notaAvui() {
+  const preferida = state.ultimaMateria && getSubject(state.ultimaMateria);
+  const materia = [preferida, ...subjects].find((s) => s && llicoQueToca(s));
+  const frase = el("p", { class: "nota-frase" }, fraseSkhole || (triaFraseSkhole(), fraseSkhole));
+  const cos = materia
+    ? (() => {
+        const llico = llicoQueToca(materia);
+        return [
+          el("small", {}, "Avui toca"),
+          el("h2", {}, llico.title),
+          el("p", {}, `${materia.name}, ${llico.questions.length} preguntes`),
+          el("button", { class: "btn btn-primary", onclick: () => startLesson(materia.id, llico.key) }, "Obre la fitxa")
+        ];
+      })()
+    : [el("h2", {}, "Ho tens tot fet!"), completedLessons().length ? el("button", { class: "btn btn-primary", onclick: () => startRepas() }, textRepas("Repàs")) : null];
+  return el("section", { class: "nota" }, [el("span", { class: "cinta" }), frase, ...cos, skholeImg("nota-skhole", true)]);
+}
+
+/* El primer repàs del dia dona skoleos: llavors el botó porta la moneda. */
+function repasPaga() {
+  return state.repasPagatISO !== todayISO();
+}
+function textRepas(text) {
+  return [dib(ICO.repas), text, repasPaga() ? dib(MONEDA) : null];
+}
+
+/* Una llibreta per matèria. La barra compta només l'etapa on és l'infant. */
+function llibreta(subject) {
+  const col = colorMateria(subject.id);
+  const etapes = etapesDe(subject);
+  const e = etapes[etapaActual(subject)] || { fetes: 0, llicons: [], num: 1 };
+  const total = e.llicons.length;
+  const acabades = etapes.filter((x) => x.acabada).length;
+  return el(
+    "button",
+    {
+      class: `llibreta ${subject.id === "eng" ? "clara" : ""}`.trim(),
+      style: `--c:${col.c};--d:${col.d}`,
+      onclick: () => openSubject(subject.id),
+      "aria-label": `${subject.name}: ${e.fetes} de ${total} medalles${etapes.length > 1 ? ` de l'etapa ${e.num}` : ""}`
+    },
+    [
+      el("span", { class: "etiqueta" }, subject.name),
+      dib(emblemaSvg(subject.id, col.d, col.c), "llibreta-emblema"),
+      el("span", { class: "avanc" }, [
+        etapes.length > 1 ? el("span", { class: "temples-mini", html: etapes.map((x, i) => templeMini(i < acabades)).join("") }) : null,
+        el("b", {}, `${e.fetes} de ${total}`),
+        el("span", { class: "avanc-barra" }, el("i", { style: `width:${total ? Math.round((100 * e.fetes) / total) : 0}%` }))
+      ])
+    ]
+  );
+}
+
+/* Les últimes medalles guanyades (només es veu a l'ordinador). */
+function ultimesMedalles() {
+  const fetes = completedLessons()
+    .map(({ lesson }) => ({ lesson, p: lessonProgress(lesson.key) }))
+    .sort((a, b) => String(b.p.medallaISO || "").localeCompare(String(a.p.medallaISO || "")))
+    .slice(0, 4);
+  if (!fetes.length) return null;
+  return el("section", { class: "ultimes" }, [
+    el("h2", {}, "Últimes medalles"),
+    el("div", {}, fetes.map(({ lesson, p }) => el("span", { title: lesson.title, role: "img", "aria-label": lesson.title, html: medallaSvg(lesson, p.stars, true) })))
+  ]);
+}
+
 function renderHome() {
-  const wrap = el("div", {});
-  wrap.appendChild(
-    el("div", { class: "topbar" }, [
-      logoSkoleo(),
-      renderTopStats()
-    ])
-  );
-  wrap.appendChild(
-    el("div", { class: "hero" }, [
-      el("h1", {}, `Hola, ${profile.name}!`),
-      el("p", {}, `${cursInfo(profile.curs).label} · Currículum de Catalunya`)
-    ])
-  );
-  const avisProva = provaActivaAvis();
-  if (avisProva) wrap.appendChild(avisProva);
-  const avisIOS = avisInstallarIOS();
-  if (avisIOS) wrap.appendChild(avisIOS);
-  const codiProva = demanaCodiProva();
-  if (codiProva) wrap.appendChild(codiProva);
-
-  wrap.appendChild(
-    el("div", { class: "mascot-box" }, [
-      skholeImg("mascot-img"),
-      el("div", { class: "mascot-text" }, fraseSkhole || (triaFraseSkhole(), fraseSkhole))
-    ])
-  );
-
   const upNivell = nextAvailableNivell(profile.curs, profileNivell(profile));
-  if (upNivell && allLessonsCompletedAtLeast(2)) {
-    wrap.appendChild(
-      el("div", { class: "level-up-box" }, [
-        el("div", { class: "level-up-text" }, `Has acabat el nivell ${nivellInfo(profileNivell(profile)).label}! Vols passar a ${nivellInfo(upNivell).label}?`),
-        el("button", { class: "btn btn-primary", onclick: () => changeProfileNivell(profile.id, upNivell) }, `Passa a ${nivellInfo(upNivell).label}`)
-      ])
-    );
-  }
-
-  if (completedLessons().length >= 3) {
-    wrap.appendChild(
-      el("div", { class: "whatnext-box" }, [
-        el("div", { class: "whatnext-title" }, "Vols repassar el que ja has fet?"),
-        el("div", { class: "whatnext-actions" }, [
-          el("button", { class: "btn btn-primary", onclick: () => startRepas() }, "🔁 Repàs")
+  const pujaNivell =
+    upNivell && allLessonsCompletedAtLeast(2)
+      ? el("div", { class: "level-up-box" }, [
+          el("div", { class: "level-up-text" }, `Has acabat el nivell ${nivellInfo(profileNivell(profile)).label}!`),
+          el("button", { class: "btn btn-primary", onclick: () => changeProfileNivell(profile.id, upNivell) }, `Passa a ${nivellInfo(upNivell).label}`)
         ])
-      ])
-    );
-  }
+      : null;
+  const repas =
+    completedLessons().length >= 3 && subjects.some((s) => llicoQueToca(s))
+      ? el("button", { class: "btn btn-outline btn-repas", onclick: () => startRepas() }, textRepas("Repàs"))
+      : null;
 
-  const grid = el("div", { class: "subject-grid" });
-  subjects.forEach((subject) => {
-    const { total, done } = subjectStats(subject);
-    const pct = total ? Math.round((done / total) * 100) : 0;
-    const card = el(
-      "button",
-      { class: "subject-card pop", style: `--card-border:${subject.colorDark}`, onclick: () => openSubject(subject.id) },
-      [
-        el("div", { class: "icon" }, iconaMateria(subject)),
-        el("div", { class: "name" }, subject.name),
-        el("div", { class: "progress-track" }, [el("div", { class: "progress-fill", style: `width:${pct}%; background:${subject.color}` })]),
-        el("div", { class: "sub" }, `${done}/${total}`)
-      ]
-    );
-    grid.appendChild(card);
-  });
-  wrap.appendChild(grid);
-  wrap.appendChild(renderProperament());
-
-  wrap.appendChild(
+  const peu = el("div", { class: "peu-inici" }, [
+    renderProperament(),
     el("div", { class: "inici-botons" }, [
-      el("button", { class: "btn btn-outline", onclick: switchProfile }, "👤 Canvia de perfil"),
-      el("button", { class: "btn btn-outline", onclick: obrePanellDesDeInici }, `👪 ${NOM_PANELL}`)
-    ])
-  );
-  wrap.appendChild(el("div", { class: "feedback-box" }, feedbackButton()));
-  const modal = renderProperamentModal();
-  if (modal) wrap.appendChild(modal);
-  wrap.appendChild(
+      el("button", { class: "btn btn-outline", onclick: switchProfile }, [dib(ICO.perfil), "Canvia de perfil"]),
+      el("button", { class: "btn btn-outline", onclick: obrePanellDesDeInici }, [dib(ICO.adults), NOM_PANELL]),
+      feedbackButton()
+    ]),
     el("div", { class: "footer-note" }, [
-      document.createTextNode("Contingut basat en el currículum d'Educació Primària de la Generalitat de Catalunya."),
+      `${cursInfo(profile.curs).label}. Contingut basat en el currículum d'Educació Primària de la Generalitat de Catalunya.`,
       document.createElement("br"),
       el("button", { class: "reset-link", onclick: resetProgress }, "Esborra el progrés")
     ])
-  );
+  ]);
 
-  return wrap;
+  return pantalla(
+    [logoSkoleo(), renderTopStats(), el("button", { class: "cap-perfil", title: "Canvia de perfil", onclick: switchProfile }, `${profile.name}, ${profile.curs}`)],
+    [
+      quadern(
+        [...avisosInici(), notaAvui(), pujaNivell, el("h2", { class: "nomes-pc" }, "La teva setmana"), setmana(), ultimesMedalles(), repas],
+        [el("h2", { class: "nomes-pc" }, "Les teves llibretes"), el("div", { class: "llibretes" }, subjects.map(llibreta))],
+        "quadern-inici"
+      ),
+      peu,
+      renderProperamentModal()
+    ],
+    { classe: "amb-quadern" }
+  );
 }
 
 /* ---------------- Pantalla: recorregut de lliçons ---------------- */
 
-function renderPath() {
-  const subject = getSubject(nav.subjectId);
-  const wrap = el("div", {});
-
-  wrap.appendChild(
-    el("div", { class: "path-header" }, [
-      el("button", { class: "back-btn", onclick: goHome }, "←"),
-      el("div", { class: "path-title" }, [iconaMateria(subject, "icona-titol"), " ", subject.name]),
-      el("div", { style: "flex:1" }),
-      (state.obertes || {})[subject.id] ? el("div", { class: "stat-pill parent-mode-badge", title: "S'han obert totes les lliçons d'aquesta assignatura des del panell" }, "👪") : null,
-      el("button", { class: "back-btn", onclick: toggleSound, title: "So" }, soundOn ? "🔊" : "🔇")
-    ])
-  );
-
-  // Camí cap a la Acròpolis: la primera lliçó és a baix de tot i el temple és dalt de tot.
-  const path = el("div", { class: "path path-acropolis" });
-  const rows = [];
-  let nextFound = false;
-  subject.lessons.forEach((lesson, idx) => {
-    const unlocked = isLessonUnlocked(subject, idx);
-    const prog = lessonProgress(lesson.key);
-    const isNext = unlocked && prog.stars === 0 && !nextFound;
-    if (isNext) nextFound = true;
-    const offset = idx % 2 === 0 ? "0" : idx % 4 === 1 ? "70px" : "-70px";
-
-    const node = el(
+/* Una parada del camí: medalla guanyada, medalla que toca o número. */
+function paradaCami(subject, lesson, idx, tocaKey, dreta) {
+  const prog = lessonProgress(lesson.key);
+  const oberta = isLessonUnlocked(subject, idx);
+  const toca = lesson.key === tocaKey;
+  const total = lesson.questions.length;
+  const intentada = toca && prog.timesCompleted > 0;
+  const comenca = () => startLesson(subject.id, lesson.key);
+  const estat = prog.stars > 0 ? `medalla ${METALLS[prog.stars].nom}` : oberta ? "per guanyar" : "tancada";
+  return el("div", { class: `parada ${dreta ? "dreta " : ""}${prog.stars > 0 ? "feta" : toca ? "toca" : oberta ? "" : "tancada"}`.trim() }, [
+    el(
       "button",
-      {
-        class: `lesson-node ${unlocked ? "" : "locked"} ${isNext ? "next" : ""}`,
-        style: unlocked ? `background:${subject.color}` : "",
-        onclick: () => (unlocked ? startLesson(subject.id, lesson.key) : null),
-        disabled: unlocked ? undefined : "true"
-      },
-      [
-        unlocked ? iconaLlico(lesson) : document.createTextNode("🔒"),
-        prog.stars > 0 ? el("div", { class: "stars" }, "⭐".repeat(prog.stars)) : null
-      ]
-    );
-
-    const rowWrap = el("div", { class: "lesson-wrap", style: `transform: translateX(${offset})` }, [
-      isNext ? el("div", { class: "start-bubble" }, "Vine!") : null,
-      isNext ? el("img", { class: `walker ${offset === "-70px" ? "walker-right" : "walker-left"}`, src: "img/skhole.png", alt: "Professor Skhole", draggable: "false" }) : null,
-      node,
-      el("div", { class: "lesson-label" }, lesson.title)
-    ]);
-    rows.push(rowWrap);
-  });
-
-  const allDone = subject.lessons.length > 0 && subject.lessons.every((l) => lessonProgress(l.key).stars > 0);
-  path.appendChild(templeCard(subject, allDone));
-  rows.reverse().forEach((r) => path.appendChild(r));
-
-  wrap.appendChild(path);
-
-  if (completedLessons(subject.id).length >= 3) {
-    wrap.appendChild(
-      el("div", { class: "subject-repas-box" }, [
-        el("button", { class: "btn btn-outline btn-full", onclick: () => startRepas(subject.id) }, `🔁 Repàs de ${subject.name}`)
-      ])
-    );
-  }
-
-  return wrap;
+      { class: "parada-medalla", "aria-label": `${lesson.title}: ${estat}`, onclick: oberta ? comenca : () => saltaLaQueToca(subject) },
+      oberta ? dib(medallaSvg(lesson, prog.stars, false)) : el("span", { class: "parada-num" }, String(idx + 1))
+    ),
+    el("div", { class: "parada-text" }, [
+      el("b", {}, lesson.title),
+      prog.stars > 0 ? estrelles(prog.stars) : null,
+      intentada ? casellesEncerts(millorsEncerts(prog, total), total) : null,
+      toca ? el("button", { class: "btn btn-primary", onclick: comenca }, intentada ? "Torna-hi" : "Comença") : null
+    ])
+  ]);
 }
 
-/* Camí empedrat que puja de lliçó en lliçó fins al temple. Es dibuixa
-   després de pintar la pantalla perquè cal saber on ha quedat cada node.
-   El tram ja fet (entre dues lliçons acabades) és daurat. */
-function dibuixaCami() {
-  const path = document.querySelector(".path-acropolis");
-  if (!path) return;
-  const vell = path.querySelector(".cami-svg");
-  if (vell) vell.remove();
-  const pr = path.getBoundingClientRect();
-  const punts = [...path.querySelectorAll(".lesson-wrap")].map((w) => {
-    const n = w.querySelector(".lesson-node").getBoundingClientRect();
-    return { x: n.left + n.width / 2 - pr.left, y: n.top + n.height / 2 - pr.top, fet: w.querySelector(".stars") !== null };
+/* En tocar una lliçó tancada no surt cap text: salta la que toca fer. */
+function saltaLaQueToca(subject) {
+  playClick();
+  const etapa = etapaActual(subject);
+  if (nav.etapa !== etapa) {
+    nav.etapa = etapa;
+    render();
+  }
+  requestAnimationFrame(() => {
+    const m = document.querySelector(".parada.toca .parada-medalla");
+    if (!m) return;
+    m.scrollIntoView({ block: "center", behavior: "smooth" });
+    m.classList.remove("salta");
+    void m.offsetWidth;
+    m.classList.add("salta");
   });
-  const temple = path.querySelector(".temple-svg");
-  if (!temple || !punts.length) return;
-  const tr = temple.getBoundingClientRect();
-  punts.unshift({ x: tr.left + tr.width / 2 - pr.left, y: tr.bottom - pr.top - 6, fet: false });
-  // Una corba en S de cada node al de sobre (de baix a dalt).
-  const trams = [];
-  for (let i = punts.length - 1; i > 0; i--) {
-    const a = punts[i], b = punts[i - 1], m = (a.y - b.y) / 2;
-    trams.push({ d: `M${a.x} ${a.y}C${a.x} ${a.y - m} ${b.x} ${b.y + m} ${b.x} ${b.y}`, fet: a.fet && b.fet });
+}
+
+function canviaEtapa(i) {
+  playClick();
+  nav.etapa = i;
+  render();
+  situaCami();
+}
+
+function renderPath() {
+  const subject = getSubject(nav.subjectId);
+  const etapes = etapesDe(subject);
+  if (nav.etapa === undefined) nav.etapa = etapaActual(subject);
+  const e = etapes[nav.etapa];
+  const toca = llicoQueToca(subject);
+  const seguent = e.acabada && etapes[nav.etapa + 1];
+  const varies = etapes.length > 1;
+
+  const parades = e.llicons.map((l, i) => paradaCami(subject, l, e.ini + i, toca && toca.key, i % 2 === 1));
+  const meitat = Math.ceil(parades.length / 2);
+  const temple = el("div", { class: `cami-temple ${e.acabada ? "acabat" : ""}` }, [
+    dib(templeSvg(e.acabada ? 2 : 0)),
+    el("div", {}, [el("h2", {}, e.temple), el("p", { class: "nomes-pc" }, e.acabada ? "Ja és teu!" : `Es pinta amb les ${parades.length} medalles`)])
+  ]);
+
+  const tira = varies
+    ? el(
+        "nav",
+        { class: "tira", "aria-label": "Etapes" },
+        etapes.map((x, i) =>
+          el("button", { class: i === nav.etapa ? "on" : "", "aria-current": i === nav.etapa ? "true" : undefined, "aria-label": `Etapa ${x.num}, ${x.temple}`, onclick: () => canviaEtapa(i) }, [
+            dib(templeSvg(x.acabada ? 2 : x.fetes || i === etapaActual(subject) ? 1 : 0)),
+            el("b", {}, String(x.num))
+          ])
+        )
+      )
+    : null;
+
+  return pantalla(
+    [
+      botoCap(ICO.enrere, "Torna a l'inici", goHome),
+      el("h1", { class: "cap-titol" }, subject.name),
+      (state.obertes || {})[subject.id] ? avisObertes("S'han obert totes les lliçons d'aquesta assignatura des del panell") : null,
+      el("span", { class: "marcador" }, [dib(MONEDA), el("b", {}, String(state.xp))]),
+      botoSo()
+    ],
+    [
+      tira,
+      quadern(
+        [
+          el("div", { class: "cami-cap nomes-pc" }, [
+            dib(emblemaSvg(subject.id, colorMateria(subject.id).c, "#FDF8EA")),
+            el("div", {}, [el("h2", {}, varies ? `Etapa ${e.num}` : subject.name), el("p", {}, `${e.fetes} de ${parades.length} medalles`)])
+          ]),
+          el("div", { class: "parades" }, parades.slice(0, meitat))
+        ],
+        [temple, el("div", { class: "parades" }, parades.slice(meitat))],
+        "quadern-cami"
+      ),
+      seguent ? el("div", { class: "barra-etapa" }, el("button", { class: "btn btn-primary", onclick: () => canviaEtapa(nav.etapa + 1) }, `Etapa ${seguent.num}`)) : null,
+      completedLessons(subject.id).length >= 3
+        ? el("div", { class: "cami-repas" }, el("button", { class: "btn btn-outline", onclick: () => startRepas(subject.id) }, textRepas(`Repàs de ${subject.name}`)))
+        : null
+    ],
+    { classe: `amb-quadern pantalla-cami ${varies ? "amb-tira" : ""} ${seguent ? "amb-barra" : ""}`, materia: subject.id }
+  );
+}
+
+/* En entrar al camí es mostra la lliçó que toca; amb l'etapa acabada, el temple. */
+function situaCami() {
+  // A l'ordinador l'etapa sencera hi cap: es comença per dalt.
+  if (window.matchMedia("(min-width: 1000px)").matches) return window.scrollTo(0, 0);
+  const toca = document.querySelector(".parada.toca");
+  if (toca) toca.scrollIntoView({ block: "center" });
+  else if (document.querySelector(".cami-temple.acabat")) window.scrollTo(0, 0);
+  else {
+    const primera = document.querySelector(".parada");
+    if (primera) primera.scrollIntoView({ block: "center" });
+  }
+}
+
+/* Línia que uneix les parades i acaba al temple (al mòbil, de baix a dalt).
+   Es dibuixa després de pintar perquè cal saber on ha quedat cada medalla:
+   vermella on ja s'ha passat, de punts on falta. */
+function dibuixaCami() {
+  const q = document.querySelector(".quadern-cami");
+  if (!q) return;
+  const vell = q.querySelector(".cami-svg");
+  if (vell) vell.remove();
+  const temple = q.querySelector(".cami-temple .dib");
+  if (!temple || window.matchMedia("(min-width: 1000px)").matches) return;
+  const r0 = q.getBoundingClientRect();
+  const punts = [...q.querySelectorAll(".parada")].map((p) => {
+    const r = p.querySelector(".parada-medalla").getBoundingClientRect();
+    return { x: r.left + r.width / 2 - r0.left, y: r.top + r.height * (p.classList.contains("tancada") ? 0.5 : 0.64) - r0.top, fet: p.classList.contains("feta") };
+  });
+  if (!punts.length) return;
+  const t = temple.getBoundingClientRect();
+  punts.push({ x: t.left + t.width / 2 - r0.left, y: t.bottom - r0.top, fet: false });
+  let traços = "";
+  for (let i = 1; i < punts.length; i++) {
+    const a = punts[i - 1], b = punts[i], m = (a.y + b.y) / 2;
+    traços += `<path class="${a.fet ? "fet" : ""}" d="M${a.x} ${a.y}C${a.x} ${m} ${b.x} ${m} ${b.x} ${b.y}"/>`;
   }
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("class", "cami-svg");
-  svg.setAttribute("width", Math.round(pr.width));
-  svg.setAttribute("height", Math.round(path.scrollHeight));
+  svg.setAttribute("width", Math.round(r0.width));
+  svg.setAttribute("height", Math.round(r0.height));
   svg.setAttribute("aria-hidden", "true");
-  svg.innerHTML =
-    trams.map((t) => `<path class="carretera-vora" d="${t.d}"/>`).join("") +
-    trams.map((t) => `<path class="carretera${t.fet ? " feta" : ""}" d="${t.d}"/>`).join("") +
-    trams.map((t) => `<path class="carretera-junts" d="${t.d}"/>`).join("");
-  path.insertBefore(svg, path.firstChild);
+  svg.innerHTML = traços;
+  q.insertBefore(svg, q.firstChild);
 }
 
-window.addEventListener("resize", () => { if (nav && nav.view === "path") dibuixaCami(); });
+window.addEventListener("resize", () => {
+  if (nav && nav.view === "path") dibuixaCami();
+  ajustaBarra();
+});
 
-/* Temple del final del camí (només decoratiu: no es pot prémer). */
-function templeCard(subject, reached) {
-  const sand = "#E8D2A0", night = "#0E1442";
-  const cols = [14, 30, 46, 62, 78].map((x) => `<rect x="${x}" y="30" width="8" height="38" fill="${reached ? sand : "#F3F1EA"}" stroke="${night}" stroke-width="1.6"/>`).join("");
-  const svg =
-    `<svg viewBox="0 0 100 84" width="120" height="100" aria-hidden="true">` +
-    `<polygon points="50,4 96,28 4,28" fill="${reached ? "#FFD23F" : "#F3F1EA"}" stroke="${night}" stroke-width="2" stroke-linejoin="round"/>` +
-    cols +
-    `<rect x="6" y="68" width="88" height="8" fill="${reached ? sand : "#F3F1EA"}" stroke="${night}" stroke-width="1.6"/>` +
-    `<rect x="2" y="76" width="96" height="6" fill="${reached ? sand : "#F3F1EA"}" stroke="${night}" stroke-width="1.6"/>` +
-    `</svg>`;
-  const name = subject.id === "mat" ? "Temple de Pitàgores" : "Temple final";
-  return el("div", { class: `temple ${reached ? "reached" : ""}`, role: "img", "aria-label": name }, [
-    el("div", { class: "temple-svg", html: svg }),
-    el("div", { class: "temple-name" }, name),
-    el("div", { class: "temple-sub" }, reached ? "Has arribat al temple! 🎉" : "Puja fins dalt completant totes les lliçons")
-  ]);
+/* La barra fixa de baix canvia d'alçada amb l'explicació: el cos hi deixa lloc. */
+function ajustaBarra() {
+  const barra = document.querySelector(".barra, .barra-etapa");
+  root.style.setProperty("--barra", barra && getComputedStyle(barra).position === "fixed" ? `${barra.offsetHeight}px` : "0px");
+  // En respondre, la nota no ha de tapar les opcions: es puja la pàgina el just.
+  const opcions = session && session.answered && document.querySelector(".question-area");
+  if (opcions && barra && getComputedStyle(barra).position === "fixed") {
+    const tapat = opcions.getBoundingClientRect().bottom + 8 - barra.getBoundingClientRect().top;
+    if (tapat > 0) window.scrollBy(0, tapat);
+  }
 }
 
 /* ---------------- Pantalla: lliçó en curs ---------------- */
@@ -2075,30 +2203,27 @@ function renderLesson() {
   if (session.showIntro) return renderIntro();
   const q = currentQuestion();
   const total = session.queue.length;
-  const pct = Math.round((session.idx / total) * 100);
+  const loc = session.lessonKey ? findLessonLocation(session.lessonKey) : null;
+  const titol = loc ? loc.lesson.title : "Repàs";
+  const fetes = session.idx + (session.answered ? 1 : 0);
 
-  const wrap = el("div", {});
-
-  wrap.appendChild(
-    el("div", { class: "lesson-header" }, [
-      el("button", { class: "back-btn", onclick: surtDeLaLliço }, "✕"),
-      el("div", { class: "bar-track" }, [el("div", { class: "bar-fill", style: `width:${pct}%` })]),
-      session.introKey && !explicacioDe(session.introKey)
-        ? el("button", { class: "intro-btn", title: "Torna a veure l'explicació", onclick: () => { session.showIntro = true; render(); } }, "📜")
-        : null,
-      videsIcones(session.hearts)
-    ])
-  );
+  const cap = [
+    botoCap(ICO.creu, "Surt de la lliçó", surtDeLaLliço),
+    el("h1", { class: "cap-titol nomes-pc" }, titol),
+    el("span", { class: "progres", role: "img", "aria-label": `Pregunta ${session.idx + 1} de ${total}` }, Array.from({ length: total }, (_, i) => el("i", { class: i < fetes ? "feta" : i === session.idx ? "ara" : "" }))),
+    videsIcones(session.hearts)
+  ];
 
   const qArea = el("div", { class: "question-area" });
-  const kicker = el("div", { class: "q-kicker" }, `${session.isRepas ? "🔁 Repàs — " : ""}Pregunta ${session.idx + 1} de ${total}`);
   qArea.appendChild(
-    explicacioDe(session.introKey)
-      ? el("div", { class: "q-kicker-row" }, [
-          kicker,
-          el("button", { class: "expl-btn", title: "Explicació de la lliçó", onclick: () => obreExplicacio("lliçó") }, [el("span", { class: "expl-btn-ico" }, "📖"), el("span", { class: "expl-btn-txt" }, "Explicació")])
-        ])
-      : kicker
+    el("div", { class: "q-kicker-row" }, [
+      el("div", { class: "q-kicker" }, `${session.isRepas ? "Repàs. " : ""}Pregunta ${session.idx + 1} de ${total}`),
+      explicacioDe(session.introKey)
+        ? el("button", { class: "btn btn-groc expl-btn", onclick: () => obreExplicacio("lliçó") }, [dib(ICO.llibre), "Explicació"])
+        : session.introKey
+          ? el("button", { class: "btn btn-groc expl-btn", onclick: () => { session.showIntro = true; render(); } }, [dib(ICO.llibre), "Explicació"])
+          : null
+    ])
   );
   const ambVeu = veuActiva();
   if (q.text) {
@@ -2110,8 +2235,8 @@ function renderLesson() {
   }
   qArea.appendChild(
     ambVeu
-      ? el("div", { class: "q-text pop amb-veu" }, [botoVeu(q.pregunta, q.materia, "veu-btn-pregunta"), el("span", {}, q.pregunta)])
-      : el("div", { class: "q-text pop" }, q.pregunta)
+      ? el("div", { class: "q-text amb-veu" }, [botoVeu(q.pregunta, q.materia, "veu-btn-pregunta"), el("span", {}, q.pregunta)])
+      : el("div", { class: "q-text" }, q.pregunta)
   );
 
   if (q.tipus === "test") {
@@ -2129,7 +2254,7 @@ function renderLesson() {
       const boto = el(
         "button",
         { class: cls, disabled: session.answered || isHintDisabled ? "true" : undefined, onclick: () => selectOption(i) },
-        [el("span", { class: "option-letter" }, "ABCD"[i] || "•"), document.createTextNode(opt.text)]
+        [el("span", { class: "option-letter" }, "ABCD"[i] || "•"), el("span", { class: "option-text" }, opt.text), marcaOpcio(opt.isCorrect, i === session.selected, isHintDisabled)]
       );
       opts.appendChild(ambVeu && !esPreguntaOrtografia(q) ? el("div", { class: "option-row" }, [boto, botoVeu(opt.text, q.materia, "veu-btn-opcio")]) : boto);
     });
@@ -2137,8 +2262,8 @@ function renderLesson() {
   } else if (q.tipus === "veritat_fals") {
     const opts = el("div", { class: "tf-options" });
     [
-      { label: "✅ Cert", value: true },
-      { label: "❌ Fals", value: false }
+      { label: "Cert", ico: ICO.be, value: true },
+      { label: "Fals", ico: ICO.creu, value: false }
     ].forEach((opt) => {
       let cls = "option-btn";
       if (session.answered) {
@@ -2146,7 +2271,7 @@ function renderLesson() {
         else if (opt.value === session.selected) cls += " incorrect";
       } else if (opt.value === session.selected) cls += " selected";
       opts.appendChild(
-        el("button", { class: cls, disabled: session.answered ? "true" : undefined, onclick: () => selectTF(opt.value) }, opt.label)
+        el("button", { class: cls, disabled: session.answered ? "true" : undefined, onclick: () => selectTF(opt.value) }, [dib(opt.ico, "tf-ico"), el("span", { class: "option-text" }, opt.label), marcaOpcio(opt.value === q.resposta_correcta, opt.value === session.selected, false)])
       );
     });
     qArea.appendChild(opts);
@@ -2221,10 +2346,26 @@ function renderLesson() {
     qArea.appendChild(grid);
   }
 
-  wrap.appendChild(qArea);
-  wrap.appendChild(renderBottomBar());
   llegeixPreguntaSiCal(q);
-  return wrap;
+  const barra = renderBottomBar();
+  return pantalla(
+    cap,
+    // A l'ordinador, la resposta surt a la pàgina de la dreta.
+    session.answered ? quadern([qArea], [barra, skholeImg("lliço-skhole", true)], "quadern-pregunta") : quadern([qArea, barra], [skholeImg("lliço-skhole", true)], "quadern-pregunta"),
+    { classe: "amb-quadern", materia: q.materia }
+  );
+}
+
+/* Etiqueta al costat de cada opció: el color sol no n'hi ha prou. */
+function marcaOpcio(esBona, esTriada, perPista) {
+  if (session.answered && esBona) return el("span", { class: "marca" }, [esTriada ? null : "La bona", dib(ICO.be)]);
+  if (session.answered && esTriada) return el("span", { class: "marca" }, ["La teva", dib(ICO.creu)]);
+  if (perPista) return el("span", { class: "marca" }, "Pista");
+  return null;
+}
+
+function botoPista() {
+  return el("button", { class: "btn btn-outline btn-hint", onclick: useHint }, [dib(ICO.pista), "Pista"]);
 }
 
 function renderBottomBar() {
@@ -2232,11 +2373,8 @@ function renderBottomBar() {
 
   if (q.tipus === "emparellar" && !session.answered) {
     const ms = ensureMatchState();
-    return el("div", { class: "bottom-bar" }, [
-      el("div", { class: "bottom-bar-inner" }, [
-        !session.hintUsed ? el("button", { class: "btn btn-hint", onclick: useHint }, "💡 Pista") : null,
-        el("div", { class: "match-hint" }, `Aparella-ho tot (${ms.matched.size}/${q.parelles.length})`)
-      ])
+    return el("div", { class: "barra" }, [
+      el("div", { class: "barra-int" }, [!session.hintUsed ? botoPista() : null, el("div", { class: "match-hint" }, `Aparella-ho tot (${ms.matched.size} de ${q.parelles.length})`)])
     ]);
   }
 
@@ -2246,107 +2384,117 @@ function renderBottomBar() {
     else if (q.tipus === "resposta_escrita") canCheck = true;
     else if (q.tipus === "ordenar") canCheck = session.selected && session.selected.length === q.elements_ordre_correcte.length;
 
-    const showHint = q.tipus !== "veritat_fals" && !session.hintUsed;
-
-    return el("div", { class: "bottom-bar" }, [
-      el("div", { class: "bottom-bar-inner" }, [
-        showHint ? el("button", { class: "btn btn-hint", onclick: useHint }, "💡 Pista") : null,
+    return el("div", { class: "barra" }, [
+      el("div", { class: "barra-int" }, [
+        q.tipus !== "veritat_fals" && !session.hintUsed ? botoPista() : null,
         el("button", { class: "btn btn-primary btn-full", disabled: canCheck ? undefined : "true", onclick: checkAnswer }, "Comprova")
       ])
     ]);
   }
 
   const ok = session.wasCorrect;
-  const bar = el("div", { class: `bottom-bar ${ok ? "state-ok" : "state-bad"}` });
-  const inner = el("div", { class: "bottom-bar-inner" }, [
-    el("div", { class: "feedback-text" }, [
-      el("div", { class: `feedback-title ${ok ? "ok" : "bad"}` }, ok ? "Molt bé! 🎉" : "Ui, no és correcte 😕"),
-      ok ? null : el("div", { class: "feedback-sub" }, `Resposta correcta: ${correctAnswerText(q)}`),
-      q.explicacio ? el("div", { class: "feedback-explain" }, `💡 ${q.explicacio}`) : null
-    ]),
-    el("button", { class: `btn ${ok ? "btn-primary" : "btn-danger"}`, onclick: nextQuestion }, "Continua")
+  return el("div", { class: `barra resposta ${ok ? "be" : "malament"}`, role: "status" }, [
+    el("span", { class: "cinta" }),
+    skholeImg("barra-skhole", true),
+    el("div", { class: "barra-int" }, [
+      el("div", { class: "feedback-text" }, [
+        el("h2", {}, [dib(ok ? ICO.be : ICO.creu), ok ? "Molt bé!" : "Gairebé!"]),
+        ok ? null : el("p", { class: "la-bona" }, ["La bona: ", el("b", {}, correctAnswerText(q))]),
+        q.explicacio ? el("p", {}, q.explicacio) : null
+      ]),
+      el("button", { class: "btn btn-primary btn-full", onclick: nextQuestion }, ok ? "Següent" : "Entesos, següent")
+    ])
   ]);
-  bar.appendChild(inner);
-  return bar;
 }
 
 /* ---------------- Pantalla: resultats ---------------- */
 
+function titolResultat() {
+  const nom = profile.name;
+  if (session.isRepas) return "Repàs acabat!";
+  if (session.finalStars > 0) {
+    if (!session.estrellesAbans) return `Nova medalla, ${nom}!`;
+    if (session.finalStars > session.estrellesAbans) return `Medalla ${METALLS[session.finalStars].nom}!`;
+    return `Molt bé, ${nom}!`;
+  }
+  if (session.outOfHearts) return "T'has quedat sense vides";
+  const falten = encertsPerSuperar(session.queue.length) - session.correctCount;
+  return falten <= 2 && !session.estrellesAbans ? `Gairebé la tens, ${nom}!` : "Segueix practicant!";
+}
+
 function renderResults() {
   const isRepas = !!session.isRepas;
   const stars = session.finalStars;
-  const accuracyPct = Math.round(session.finalAccuracy * 100);
   const loc = isRepas ? null : findLessonLocation(session.lessonKey);
-  const outOfHearts = session.outOfHearts;
+  const superada = isRepas || stars > 0;
+  const subjectId = session.subjectId;
+  const subject = subjectId ? getSubject(subjectId) : null;
+  const total = session.queue.length;
+  const dies = ratxaViva();
 
-  const emoji = outOfHearts ? "💔" : isRepas ? "🔁" : stars === 3 ? "🏆" : stars >= 1 ? "🎉" : "💪";
-  const title = outOfHearts
-    ? "T'has quedat sense vides!"
-    : isRepas
-    ? "Repàs acabat!"
-    : stars === 3
-    ? "Perfecte!"
-    : stars >= 1
-    ? "Molt bé!"
-    : "Segueix practicant!";
+  const surt = () => {
+    const clau = session.lessonKey;
+    session = null;
+    if (!subject) return goHome();
+    openSubject(subject.id);
+    if (clau) {
+      // Es torna a l'etapa de la lliçó acabada (i es veu el temple pintat).
+      nav.etapa = etapaDeLlico(subject, clau);
+      render();
+      situaCami();
+    }
+  };
+  const etapaFeta = loc && stars > 0 && !session.estrellesAbans && etapesDe(subject)[etapaDeLlico(subject, session.lessonKey)].acabada;
+  const seguent = subject && !isRepas && stars > 0 && !etapaFeta ? llicoQueToca(subject) : null;
 
-  const wrap = el("div", { class: "results" });
-  wrap.appendChild(el("div", { class: "big-emoji pop" }, [skholeImg("results-img", true), el("div", { class: "results-emoji" }, emoji)]));
-  wrap.appendChild(el("h2", {}, title));
-  wrap.appendChild(el("div", {}, isRepas ? "🔁 Sessió de repàs" : loc ? loc.lesson.title : ""));
-  if (outOfHearts) {
-    wrap.appendChild(
-      el("div", { class: "feedback-sub" }, `Has respost ${session.answeredCount} de ${session.queue.length} preguntes. Torna-ho a provar quan vulguis!`)
-    );
-  }
-  if (isRepas) {
-    wrap.appendChild(
-      el("div", { class: "feedback-sub" }, "Un repàs no canvia les estrelles ni el progrés de cap lliçó, però sí suma skoleos i manté la ratxa.")
-    );
-  } else {
-    wrap.appendChild(el("div", { class: "stars-row" }, "⭐".repeat(stars) + "☆".repeat(3 - stars)));
-  }
+  const premi = isRepas
+    ? el("div", { class: "premi" }, skholeImg("premi-skhole", true))
+    : el("div", { class: `premi ${stars > 0 ? "guanyada" : ""}` }, [
+        stars > 0 ? dib(coronaSvg(), "premi-corona") : null,
+        dib(medallaSvg(loc.lesson, stars, true), "premi-medalla pop"),
+        skholeImg("premi-skhole", true)
+      ]);
 
-  wrap.appendChild(
-    el("div", { class: "results-stats" }, [
-      el("div", { class: "results-stat" }, [el("div", { class: "val" }, `+${session.xpEarned}`), el("div", { class: "lbl" }, "skoleos")]),
-      el("div", { class: "results-stat" }, [el("div", { class: "val" }, `${accuracyPct}%`), el("div", { class: "lbl" }, "Encert")]),
-      el("div", { class: "results-stat" }, [el("div", { class: "val" }, `${session.hearts}`), el("div", { class: "lbl" }, "Vides")])
-    ])
-  );
+  const files = [
+    superada ? el("div", {}, [el("span", {}, "Preguntes bones"), el("b", {}, `${session.correctCount} de ${total}`)]) : null,
+    session.xpEarned > 0 ? el("div", {}, [el("span", {}, "Skoleos guanyats"), el("b", {}, [dib(MONEDA), String(session.xpEarned)])]) : null,
+    superada ? el("div", {}, [el("span", {}, "Vides que et queden"), videsIcones(session.hearts)]) : null
+  ];
 
-  if (session.mistakes.length > 0) {
-    const box = el("div", { class: "mistakes-box" }, [el("h3", {}, "Repassa els errors")]);
-    session.mistakes.forEach((m) => {
-      box.appendChild(
-        el("div", { class: "mistake-item" }, [
-          m.text ? el("div", { class: "text-card text-card-small" }, m.text) : null,
-          el("div", { class: "mq" }, m.question),
-          el("div", { class: "ma" }, `✔ ${m.correctText}`)
-        ])
-      );
-    });
-    wrap.appendChild(box);
-  }
+  const errors = session.mistakes.length
+    ? el("details", superada ? { class: "errors" } : { class: "errors", open: "" }, [
+        el("summary", {}, session.mistakes.length === 1 ? "Mira l'error" : `Mira els ${session.mistakes.length} errors`),
+        ...session.mistakes.map((m) =>
+          el("div", { class: "mistake-item" }, [
+            m.text ? el("div", { class: "text-card text-card-small" }, m.text) : null,
+            el("div", { class: "mq" }, m.question),
+            el("div", { class: "ma" }, [dib(ICO.be), m.correctText])
+          ])
+        )
+      ])
+    : null;
 
-  const actions = el("div", { class: "actions-col" }, [
-    el(
-      "button",
-      {
-        class: "btn btn-primary btn-full",
-        onclick: () => {
-          const subjectId = isRepas ? session.subjectId : loc.subject.id;
-          session = null;
-          subjectId ? openSubject(subjectId) : goHome();
-        }
-      },
-      "Continua"
+  const repeteix = el("button", { class: `btn ${superada ? "btn-outline" : "btn-primary"}`, onclick: retryLesson }, isRepas ? "Un altre repàs" : "Torna-hi");
+  const alCami = el("button", { class: `btn ${superada && !seguent ? "btn-primary" : "btn-outline"}`, onclick: surt }, etapaFeta ? "Mira el temple" : subject ? "Torna al camí" : "Torna a l'inici");
+  const accions = seguent
+    ? [el("button", { class: "btn btn-primary", onclick: () => startLesson(subject.id, seguent.key) }, "Següent fitxa"), repeteix, alCami]
+    : superada ? [alCami, repeteix] : [repeteix, alCami];
+
+  return pantalla(
+    [logoSkoleo(), renderTopStats()],
+    quadern(
+      [premi, el("h1", { class: "res-titol" }, titolResultat()), el("p", { class: "res-llico" }, isRepas ? (subject ? subject.name : "Totes les matèries") : loc.lesson.title)],
+      [
+        isRepas ? null : stars > 0 ? estrelles(stars, "grans") : casellesEncerts(session.correctCount, total, true),
+        files.some(Boolean) ? el("div", { class: "taula" }, files) : null,
+        el("div", { class: "res-ratxa" }, [el("h2", {}, dies === 1 ? "1 dia seguit" : `${dies} dies seguits!`), setmana()]),
+        el("div", { class: `accions accions-${accions.length}` }, accions),
+        errors
+      ],
+      "quadern-resultat"
     ),
-    el("button", { class: "btn btn-outline btn-full", onclick: retryLesson }, isRepas ? "Repàs un altre cop" : "Torna-ho a fer")
-  ]);
-  wrap.appendChild(actions);
-
-  return wrap;
+    { classe: "amb-quadern", materia: subjectId }
+  );
 }
 
 /* ---------------- Init ---------------- */

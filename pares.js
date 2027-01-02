@@ -210,15 +210,7 @@ function renderParesPin() {
     nav = { view: "profile-select" };
     return renderProfileSelect();
   }
-  const wrap = el("div", { class: "pares-screen" });
-  wrap.appendChild(
-    el("div", { class: "lesson-header pantalla-cap" }, [
-      el("button", { class: "back-btn", title: "Torna", onclick: surtPanellPares }, "←"),
-      el("div", { class: "pantalla-titol" }, `👪 ${NOM_PANELL}`)
-    ])
-  );
-  wrap.appendChild(el("div", { class: "pares-area" }, [caixaPinPares()]));
-  return wrap;
+  return pantalla([botoCap(ICO.enrere, "Torna", surtPanellPares), el("h1", { class: "cap-titol" }, NOM_PANELL)], el("div", { class: "pares-area" }, [caixaPinPares()]), { classe: "full-unic" });
 }
 
 /* ---------------- Panell ---------------- */
@@ -391,12 +383,6 @@ function renderPares() {
   const wrap = el("div", { class: "pares-screen" });
 
   wrap.appendChild(
-    el("div", { class: "lesson-header" }, [
-      el("button", { class: "back-btn", title: "Surt del panell", onclick: tancaPanellPares }, "←"),
-      el("div", { class: "pares-title" }, `👪 ${NOM_PANELL}`)
-    ])
-  );
-  wrap.appendChild(
     el(
       "div",
       { class: "pares-pestanyes", role: "tablist" },
@@ -429,12 +415,12 @@ function renderPares() {
 
   // Destacats
   const destacats = [];
-  if (e.costa) destacats.push(destacat("🧗", "Li costa més", `${e.costa.icona} ${e.costa.nom}`, `${e.costa.pct} % d'encerts`));
-  if (e.millor) destacats.push(destacat("🌟", "On va millor", `${e.millor.icona} ${e.millor.nom}`, `${e.millor.pct} % d'encerts`));
-  if (e.mesPracticada) destacats.push(destacat("🔁", "La que més practica", `${e.mesPracticada.icona} ${e.mesPracticada.nom}`, `${e.mesPracticada.respostes} respostes`));
+  if (e.costa) destacats.push(destacat(ICO.repas, "Li costa més", e.costa.nom, `${e.costa.pct} % d'encerts`));
+  if (e.millor) destacats.push(destacat(estrellaSvg(true), "On va millor", e.millor.nom, `${e.millor.pct} % d'encerts`));
+  if (e.mesPracticada) destacats.push(destacat(ICO.llapis, "La que més practica", e.mesPracticada.nom, `${e.mesPracticada.respostes} respostes`));
   if (e.llicons.length) {
     const l = e.llicons[0];
-    destacats.push(destacat("⏱️", "La lliçó que més temps li porta", `${l.icona} ${l.titol}`, `${formatTemps(l.mitjana)} de mitjana`));
+    destacats.push(destacat(ICO.rellotge, "La lliçó que més temps li porta", l.titol, `${formatTemps(l.mitjana)} de mitjana`));
   }
   if (destacats.length) area.appendChild(el("div", { class: "pares-destacats" }, destacats));
 
@@ -447,17 +433,17 @@ function renderPares() {
       e.perMateria.map((m) =>
         el("div", { class: "pares-materia" }, [
           el("div", { class: "pares-materia-top" }, [
-            el("span", { class: "pares-materia-icona" }, m.icona),
+            dib(emblemaSvg(m.id, colorMateria(m.id).c, "#fff"), "pares-materia-icona"),
             el("span", { class: "pares-materia-nom" }, m.nom),
             el("span", { class: "pares-materia-pct" }, m.pct === null ? "—" : `${m.pct} % d'encerts`)
           ]),
           // La barra és l'avanç (lliçons acabades); el percentatge de dalt són
           // els encerts de les respostes, que és una altra cosa.
-          el("div", { class: "pares-barra" }, [el("div", { class: "pares-barra-ple", style: `width:${m.total ? Math.round((m.fetes / m.total) * 100) : 0}%;background:${m.color}` })]),
+          el("div", { class: "pares-barra" }, [el("div", { class: "pares-barra-ple", style: `width:${m.total ? Math.round((m.fetes / m.total) * 100) : 0}%;background:${colorMateria(m.id).c}` })]),
           el(
             "div",
             { class: "pares-materia-info" },
-            `${m.fetes} de ${m.total} lliçons · ${m.respostes} ${m.respostes === 1 ? "resposta" : "respostes"} · ${m.estrelles} ⭐ · ${formatTemps(m.temps)}`
+            `${m.fetes} de ${m.total} lliçons · ${m.respostes} ${m.respostes === 1 ? "resposta" : "respostes"} · ${m.estrelles} ${m.estrelles === 1 ? "estrella" : "estrelles"} · ${formatTemps(m.temps)}`
           )
         ])
       )
@@ -475,7 +461,7 @@ function renderPares() {
           const mat = e.perMateria.find((m) => m.id === f.q.materia);
           return el("div", { class: "pares-fallada" }, [
             el("div", { class: "pares-fallada-q" }, f.q.pregunta),
-            el("div", { class: "pares-fallada-info" }, `${mat ? mat.icona + " " + mat.nom : ""} · ${f.q.tema} · fallada ${f.wrong} de ${f.seen} ${f.seen === 1 ? "vegada" : "vegades"}`)
+            el("div", { class: "pares-fallada-info" }, `${mat ? mat.nom : ""} · ${f.q.tema} · fallada ${f.wrong} de ${f.seen} ${f.seen === 1 ? "vegada" : "vegades"}`)
           ]);
         })
       )
@@ -494,7 +480,7 @@ function renderPares() {
         { class: "pares-llicons" },
         e.llicons.slice(0, 5).map((l) =>
           el("div", { class: "pares-llico" }, [
-            el("span", { class: "pares-llico-nom" }, `${l.icona} ${l.titol}${l.nivell === "dificil" ? " (Difícil)" : ""}`),
+            el("span", { class: "pares-llico-nom" }, `${l.titol}${l.nivell === "dificil" ? " (Difícil)" : ""}`),
             el("span", { class: "pares-llico-t" }, `${formatTemps(l.mitjana)}${l.n > 1 ? ` · ${l.n} cops` : ""}`)
           ])
         )
@@ -519,7 +505,7 @@ function renderPares() {
       { class: "pares-obrir" },
       e.perMateria.map((m) =>
         el("label", { class: "pares-switch" }, [
-          el("span", {}, `${m.icona} ${m.nom}`),
+          el("span", {}, m.nom),
           el("input", {
             type: "checkbox",
             checked: m.oberta ? "checked" : undefined,
@@ -543,7 +529,7 @@ function renderPares() {
       el("button", { class: "btn btn-outline btn-full", onclick: tancaPanellPares }, "Surt del panell")
     ])
   );
-  return wrap;
+  return pantalla([botoCap(ICO.enrere, "Surt del panell", tancaPanellPares), el("h1", { class: "cap-titol" }, NOM_PANELL)], [wrap], { classe: "full-unic" });
 }
 
 function xifra(etiqueta, valor, sub) {
@@ -556,7 +542,7 @@ function xifra(etiqueta, valor, sub) {
 
 function destacat(icona, etiqueta, valor, sub) {
   return el("div", { class: "pares-destacat" }, [
-    el("div", { class: "pares-destacat-ico" }, icona),
+    el("div", { class: "pares-destacat-ico" }, dib(icona)),
     el("div", {}, [el("div", { class: "pares-destacat-lbl" }, etiqueta), el("div", { class: "pares-destacat-val" }, valor), el("div", { class: "pares-destacat-sub" }, sub)])
   ]);
 }
