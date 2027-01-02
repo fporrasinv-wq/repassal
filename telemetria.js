@@ -108,7 +108,7 @@
         scope: base,
         start_url: base + "?f=" + c,
         background_color: "#FFFFFF",
-        theme_color: "#2A3BDB",
+        theme_color: "#1F4E96",
         icons: [icona("icona-192.png", "192x192"), icona("icona-512.png", "512x512"), icona("icona-maskable-512.png", "512x512", { purpose: "maskable" })]
       };
       link.setAttribute("href", "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m)));
