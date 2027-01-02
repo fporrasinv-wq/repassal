@@ -1,6 +1,6 @@
 # Informe de validació — data/questions.js
 
-Generat: 2027-01-02T02:15:46.419Z
+Generat: 2027-01-02T08:09:13.910Z
 Preguntes analitzades: 1460 (tots els cursos)
 
 **ERRORS: 0** (bloquejant) · **AVISOS: 138** (requereixen criteri humà)

@@ -18984,7 +18984,14 @@ const QUESTIONS = [
       "s'enfonsa",
       "s’enfonsa",
       "afona",
-      "enfonsarà"
+      "s'afona",
+      "s’afona",
+      "enfonsarà",
+      "s'enfonsarà",
+      "s’enfonsarà",
+      "afonarà",
+      "s'afonarà",
+      "s’afonarà"
     ]
   },
   {
