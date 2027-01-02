@@ -1749,111 +1749,112 @@ const QUESTIONS = [
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Sílabas y letras",
+    "tema": "La ñ, la ch y la h",
     "dificultat": 1,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "«Pelota» tiene tres sílabas: pe-lo-ta.",
-    "pregunta": "¿Cuántas sílabas tiene la palabra «Pelota»?",
+    "explicacio": "«Niño» lleva ñ: ni-ño.",
+    "pregunta": "¿Qué palabra se escribe con «ñ»?",
     "opcions": [
-      "3",
-      "2",
-      "4",
-      "1"
+      "Niño",
+      "Nido",
+      "Mano",
+      "Luna"
     ],
-    "resposta_correcta": "3"
+    "resposta_correcta": "Niño"
   },
   {
     "id": "1r_cas-1_q2",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Sílabas y letras",
+    "tema": "La ñ, la ch y la h",
     "dificultat": 1,
     "nivell": "normal",
-    "tipus": "test",
+    "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "«Mesa» empieza con la M, que es una consonante. Oso, elefante y araña empiezan con vocal.",
-    "pregunta": "¿Qué palabra empieza con consonante?",
-    "opcions": [
-      "Mesa",
-      "Oso",
-      "Elefante",
-      "Araña"
-    ],
-    "resposta_correcta": "Mesa"
+    "explicacio": "La h es muda: escribimos «hola» y decimos «ola».",
+    "pregunta": "La «h» de «hola» no suena.",
+    "resposta_correcta": true
   },
   {
     "id": "1r_cas-1_q3",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Sílabas y letras",
-    "dificultat": 1,
+    "tema": "La ñ, la ch y la h",
+    "dificultat": 2,
     "nivell": "normal",
-    "tipus": "veritat_fals",
+    "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "«Coche» tiene dos sílabas: co-che.",
-    "pregunta": "La palabra «Coche» tiene dos sílabas.",
-    "resposta_correcta": true
+    "explicacio": "«Chocolate» empieza por ch: cho-co-la-te.",
+    "pregunta": "¿Qué palabra empieza por «ch»?",
+    "opcions": [
+      "Chocolate",
+      "Casa",
+      "Sopa",
+      "Queso"
+    ],
+    "resposta_correcta": "Chocolate"
   },
   {
     "id": "1r_cas-1_q4",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Sílabas y letras",
+    "tema": "La ñ, la ch y la h",
     "dificultat": 2,
     "nivell": "normal",
-    "tipus": "test",
+    "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "Las vocales son a, e, i, o, u. La E es una vocal.",
-    "pregunta": "¿Cuál de estas letras es una vocal?",
-    "opcions": [
-      "E",
-      "T",
-      "M",
-      "S"
-    ],
-    "resposta_correcta": "E"
+    "explicacio": "Araña lleva ñ, leche lleva ch y huevo empieza por h.",
+    "pregunta": "Une cada palabra con la letra o las letras especiales que tiene.",
+    "parelles": [
+      {
+        "a": "Araña",
+        "b": "ñ"
+      },
+      {
+        "a": "Leche",
+        "b": "ch"
+      },
+      {
+        "a": "Huevo",
+        "b": "h"
+      }
+    ]
   },
   {
     "id": "1r_cas-1_q5",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Sílabas y letras",
-    "dificultat": 3,
+    "tema": "La ñ, la ch y la h",
+    "dificultat": 2,
     "nivell": "normal",
-    "tipus": "test",
+    "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "«Mariposa» tiene cuatro sílabas: ma-ri-po-sa.",
-    "pregunta": "¿Cuántas sílabas tiene «Mariposa»?",
-    "opcions": [
-      "4",
-      "3",
-      "5",
-      "2"
-    ],
-    "resposta_correcta": "4"
+    "explicacio": "«Noche» se escribe con n y con ch: no-che.",
+    "pregunta": "«Noche» se escribe con «ñ».",
+    "resposta_correcta": false
   },
   {
     "id": "1r_cas-1_q6",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Sílabas y letras",
+    "tema": "La ñ, la ch y la h",
     "dificultat": 3,
     "nivell": "normal",
     "tipus": "ordenar",
     "origen": "curriculum_base",
-    "explicacio": "Pe-lo-ta: primero «pe», después «lo» y al final «ta».",
-    "pregunta": "Ordena las sílabas para formar la palabra «Pelota».",
+    "explicacio": "Mu-ñe-ca: primero «mu», después «ñe» y al final «ca».",
+    "pregunta": "Ordena las sílabas para formar la palabra «Muñeca».",
     "elements_ordre_correcte": [
-      "Pe",
-      "lo",
-      "ta"
+      "Mu",
+      "ñe",
+      "ca"
     ]
   },
   {
@@ -1861,53 +1862,53 @@ const QUESTIONS = [
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Plurales y palabras",
+    "tema": "El, la, un, una",
     "dificultat": 1,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "El plural de «casa» es «casas»: añadimos una s al final.",
-    "pregunta": "¿Cuál es el plural de «Casa»?",
+    "explicacio": "Decimos «la mesa». Perro, libro y coche van con «el».",
+    "pregunta": "¿Qué palabra va con «la»?",
     "opcions": [
-      "Casas",
-      "Casa",
-      "Casos",
-      "Caseta"
+      "Mesa",
+      "Perro",
+      "Libro",
+      "Coche"
     ],
-    "resposta_correcta": "Casas"
+    "resposta_correcta": "Mesa"
   },
   {
     "id": "1r_cas-2_q2",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Plurales y palabras",
+    "tema": "El, la, un, una",
     "dificultat": 1,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "El plural de «flor» es «flores»: como acaba en consonante, añadimos -es.",
-    "pregunta": "¿Cuál es el plural de «Flor»?",
+    "explicacio": "Decimos «el sol». Luna, casa y flor van con «la».",
+    "pregunta": "¿Qué palabra va con «el»?",
     "opcions": [
-      "Flores",
-      "Flors",
-      "Flor",
-      "Florns"
+      "Sol",
+      "Luna",
+      "Casa",
+      "Flor"
     ],
-    "resposta_correcta": "Flores"
+    "resposta_correcta": "Sol"
   },
   {
     "id": "1r_cas-2_q3",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Plurales y palabras",
-    "dificultat": 1,
+    "tema": "El, la, un, una",
+    "dificultat": 2,
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "El plural de «Libro» es «Libros», añadiendo una -s.",
-    "pregunta": "El plural de «Libro» es «Libres».",
+    "explicacio": "Decimos «un gato», porque «gato» va con «un».",
+    "pregunta": "Decimos «una gato».",
     "resposta_correcta": false
   },
   {
@@ -1915,70 +1916,70 @@ const QUESTIONS = [
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Plurales y palabras",
+    "tema": "El, la, un, una",
     "dificultat": 2,
     "nivell": "normal",
-    "tipus": "test",
+    "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "«Gatos» son muchos; si solo hay uno, es un «gato».",
-    "pregunta": "¿Cuál es el singular de «Gatos»?",
-    "opcions": [
-      "Gato",
-      "Gata",
-      "Gatas",
-      "Gato's"
-    ],
-    "resposta_correcta": "Gato"
+    "explicacio": "El perro, la casa, los perros y las casas.",
+    "pregunta": "Une cada palabra con la palabra que va delante.",
+    "parelles": [
+      {
+        "a": "Perro",
+        "b": "el"
+      },
+      {
+        "a": "Casa",
+        "b": "la"
+      },
+      {
+        "a": "Perros",
+        "b": "los"
+      },
+      {
+        "a": "Casas",
+        "b": "las"
+      }
+    ]
   },
   {
     "id": "1r_cas-2_q5",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Plurales y palabras",
-    "dificultat": 3,
+    "tema": "El, la, un, una",
+    "dificultat": 2,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Lo contrario de «grande» es «pequeño».",
-    "pregunta": "¿Cuál es el contrario de «Grande»?",
+    "explicacio": "Decimos «la niña».",
+    "pregunta": "Completa: «___ niña juega en el parque.»",
     "opcions": [
-      "Pequeño",
-      "Alto",
-      "Largo",
-      "Fuerte"
+      "La",
+      "El",
+      "Los",
+      "Un"
     ],
-    "resposta_correcta": "Pequeño"
+    "resposta_correcta": "La"
   },
   {
     "id": "1r_cas-2_q6",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Plurales y palabras",
+    "tema": "El, la, un, una",
     "dificultat": 3,
     "nivell": "normal",
-    "tipus": "emparellar",
+    "tipus": "ordenar",
     "origen": "curriculum_base",
-    "explicacio": "Niño → niña, gato → gata, perro → perra, abuelo → abuela.",
-    "pregunta": "Relaciona cada palabra con su forma femenina.",
-    "parelles": [
-      {
-        "a": "Niño",
-        "b": "Niña"
-      },
-      {
-        "a": "Gato",
-        "b": "Gata"
-      },
-      {
-        "a": "Perro",
-        "b": "Perra"
-      },
-      {
-        "a": "Abuelo",
-        "b": "Abuela"
-      }
+    "explicacio": "La niña come una manzana.",
+    "pregunta": "Ordena las palabras para formar una frase.",
+    "elements_ordre_correcte": [
+      "La",
+      "niña",
+      "come",
+      "una",
+      "manzana"
     ]
   },
   {
@@ -2100,200 +2101,217 @@ const QUESTIONS = [
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Rimas y categorías",
+    "tema": "Adivinanzas",
     "dificultat": 1,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "La manzana, la pera y el plátano son frutas. La silla es un mueble.",
-    "pregunta": "¿Qué palabra NO es una fruta?",
+    "explicacio": "Es el conejo: tiene orejas largas y le gustan las zanahorias.",
+    "pregunta": "Adivina: «Tengo orejas largas y como zanahorias. ¿Quién soy?»",
     "opcions": [
-      "Silla",
-      "Manzana",
-      "Pera",
-      "Plátano"
+      "El conejo",
+      "El gato",
+      "El pez",
+      "El pato"
     ],
-    "resposta_correcta": "Silla"
+    "resposta_correcta": "El conejo"
   },
   {
     "id": "1r_cas-4_q2",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Rimas y categorías",
-    "dificultat": 1,
+    "tema": "Adivinanzas",
+    "dificultat": 2,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "«Ratón» y «camión» riman porque acaban igual: -ón.",
-    "pregunta": "¿Qué palabra rima con «Ratón»?",
+    "explicacio": "Es la pera: la pista está escondida en «espera».",
+    "pregunta": "Adivina: «Blanca por dentro, verde por fuera. Si quieres que te lo diga, espera.»",
     "opcions": [
-      "Camión",
-      "Casa",
-      "Mesa",
-      "Silla"
+      "La pera",
+      "La manzana",
+      "El plátano",
+      "La naranja"
     ],
-    "resposta_correcta": "Camión"
+    "resposta_correcta": "La pera"
   },
   {
     "id": "1r_cas-4_q3",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Rimas y categorías",
+    "tema": "Adivinanzas",
     "dificultat": 1,
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "«Gato» y «Pato» riman porque acaban igual; «Mesa» no.",
-    "pregunta": "«Gato» y «Mesa» riman.",
-    "resposta_correcta": false
+    "explicacio": "Sí: la adivinanza da pistas y nosotros pensamos la respuesta.",
+    "pregunta": "En una adivinanza nos dan pistas para descubrir qué es.",
+    "resposta_correcta": true
   },
   {
     "id": "1r_cas-4_q4",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Rimas y categorías",
+    "tema": "Adivinanzas",
     "dificultat": 2,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "El gato, el pez y el pájaro son animales. La silla es un mueble.",
-    "pregunta": "¿Qué palabra NO es un animal?",
+    "explicacio": "Es el sol: sale de día y nos da luz y calor.",
+    "pregunta": "Adivina: «Salgo de día, me escondo de noche, doy luz y calor. ¿Quién soy?»",
     "opcions": [
-      "Silla",
-      "Gato",
-      "Pez",
-      "Pájaro"
+      "El sol",
+      "La luna",
+      "La lámpara",
+      "La nube"
     ],
-    "resposta_correcta": "Silla"
+    "resposta_correcta": "El sol"
   },
   {
     "id": "1r_cas-4_q5",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Rimas y categorías",
-    "dificultat": 3,
+    "tema": "Adivinanzas",
+    "dificultat": 2,
     "nivell": "normal",
-    "tipus": "test",
+    "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "«Pan» y «flan» riman porque acaban igual: -an.",
-    "pregunta": "¿Qué palabra rima con «Pan»?",
-    "opcions": [
-      "Flan",
-      "Mesa",
-      "Libro",
-      "Pelota"
-    ],
-    "resposta_correcta": "Flan"
+    "explicacio": "La respuesta es «la mesa»: tiene cuatro patas y comemos encima.",
+    "pregunta": "Adivina: «Tengo cuatro patas y encima comemos cada día.» La respuesta es «la silla».",
+    "resposta_correcta": false
   },
   {
     "id": "1r_cas-4_q6",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "Rimas y categorías",
+    "tema": "Adivinanzas",
     "dificultat": 3,
     "nivell": "normal",
-    "tipus": "test",
+    "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "«Sol» y «silla» empiezan con la misma letra: la S.",
-    "pregunta": "¿Qué palabra empieza con la misma letra que «Sol»?",
-    "opcions": [
-      "Silla",
-      "Mesa",
-      "Casa",
-      "Pato"
-    ],
-    "resposta_correcta": "Silla"
+    "explicacio": "Miau, el gato; mu, la vaca; teclas, el piano; y cuando llueve cae agua.",
+    "pregunta": "Une cada pista con su respuesta.",
+    "parelles": [
+      {
+        "a": "Hace miau",
+        "b": "El gato"
+      },
+      {
+        "a": "Hace mu y da leche",
+        "b": "La vaca"
+      },
+      {
+        "a": "Tiene teclas y suena",
+        "b": "El piano"
+      },
+      {
+        "a": "Cae del cielo cuando llueve",
+        "b": "El agua"
+      }
+    ]
   },
   {
     "id": "1r_cas-5_q1",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "La frase",
+    "tema": "¿Cómo es? Palabras que describen",
     "dificultat": 1,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "El, perro, ladra: son 3 palabras.",
-    "pregunta": "¿Cuántas palabras tiene la frase «El perro ladra»?",
+    "explicacio": "«Grande» dice cómo es el elefante.",
+    "pregunta": "¿Qué palabra dice cómo es un elefante?",
     "opcions": [
-      "3",
-      "2",
-      "4",
-      "1"
+      "Grande",
+      "Corre",
+      "Come",
+      "Casa"
     ],
-    "resposta_correcta": "3"
+    "resposta_correcta": "Grande"
   },
   {
     "id": "1r_cas-5_q2",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "La frase",
+    "tema": "¿Cómo es? Palabras que describen",
     "dificultat": 2,
     "nivell": "normal",
-    "tipus": "ordenar",
+    "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "La frase es: El niño come fruta.",
-    "pregunta": "Ordena las palabras para formar una frase.",
-    "elements_ordre_correcte": [
-      "El",
-      "niño",
-      "come",
-      "fruta"
-    ]
+    "explicacio": "Sí: «negro» dice de qué color es el gato.",
+    "pregunta": "En «El gato negro duerme», la palabra «negro» dice cómo es el gato.",
+    "resposta_correcta": true
   },
   {
     "id": "1r_cas-5_q3",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "La frase",
-    "dificultat": 2,
+    "tema": "¿Cómo es? Palabras que describen",
+    "dificultat": 1,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "Las preguntas llevan signos de interrogación: uno al principio y otro al final.",
-    "pregunta": "¿Qué ponemos en una pregunta?",
+    "explicacio": "El limón es amarillo.",
+    "pregunta": "El limón es…",
     "opcions": [
-      "Signos de interrogación",
-      "Un guion",
-      "Una coma",
-      "Nada"
+      "Amarillo",
+      "Azul",
+      "Rosa",
+      "Negro"
     ],
-    "resposta_correcta": "Signos de interrogación"
+    "resposta_correcta": "Amarillo"
   },
   {
     "id": "1r_cas-5_q4",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "La frase",
-    "dificultat": 1,
+    "tema": "¿Cómo es? Palabras que describen",
+    "dificultat": 2,
     "nivell": "normal",
-    "tipus": "veritat_fals",
+    "tipus": "emparellar",
     "origen": "curriculum_base",
-    "explicacio": "Tiene palabras bien ordenadas y se entiende: es una frase.",
-    "pregunta": "«Hoy hace sol» es una frase.",
-    "resposta_correcta": true
+    "explicacio": "La nieve es fría, el fuego es caliente, la hormiga es pequeña y la jirafa es alta.",
+    "pregunta": "Une cada cosa con cómo es.",
+    "parelles": [
+      {
+        "a": "La nieve",
+        "b": "Fría"
+      },
+      {
+        "a": "El fuego",
+        "b": "Caliente"
+      },
+      {
+        "a": "La hormiga",
+        "b": "Pequeña"
+      },
+      {
+        "a": "La jirafa",
+        "b": "Alta"
+      }
+    ]
   },
   {
     "id": "1r_cas-5_q5",
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "La frase",
-    "dificultat": 3,
+    "tema": "¿Cómo es? Palabras que describen",
+    "dificultat": 2,
     "nivell": "normal",
     "tipus": "veritat_fals",
     "origen": "curriculum_base",
-    "explicacio": "Las palabras están desordenadas. Bien ordenada sería: La casa es grande.",
-    "pregunta": "«Casa la grande es» es una frase bien ordenada.",
+    "explicacio": "El contrario de «alto» es «bajo».",
+    "pregunta": "El contrario de «alto» es «grande».",
     "resposta_correcta": false
   },
   {
@@ -2301,20 +2319,20 @@ const QUESTIONS = [
     "curs": "1r",
     "cicle": "inicial",
     "materia": "cas",
-    "tema": "La frase",
+    "tema": "¿Cómo es? Palabras que describen",
     "dificultat": 3,
     "nivell": "normal",
     "tipus": "test",
     "origen": "curriculum_base",
-    "explicacio": "La frase bien ordenada es: La luna brilla.",
-    "pregunta": "¿Qué frase está bien ordenada?",
+    "explicacio": "«Pequeño» y «marrón» dicen cómo es el perro.",
+    "pregunta": "¿Qué frase dice cómo es el perro?",
     "opcions": [
-      "La luna brilla.",
-      "Brilla luna la.",
-      "Luna la brilla.",
-      "La brilla luna."
+      "El perro es pequeño y marrón.",
+      "El perro come.",
+      "El perro está en casa.",
+      "Hola, perro."
     ],
-    "resposta_correcta": "La luna brilla."
+    "resposta_correcta": "El perro es pequeño y marrón."
   },
   {
     "id": "1r_cas-6_q1",

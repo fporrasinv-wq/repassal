@@ -185,16 +185,16 @@ const LESSON_META = [
   {
     "curs": "1r",
     "materia": "cas",
-    "tema": "Sílabas y letras",
-    "icona": "🔠",
+    "tema": "La ñ, la ch y la h",
+    "icona": "🔤",
     "ordre": 0,
     "lessonId": "cas-1"
   },
   {
     "curs": "1r",
     "materia": "cas",
-    "tema": "Plurales y palabras",
-    "icona": "📗",
+    "tema": "El, la, un, una",
+    "icona": "🏷️",
     "ordre": 1,
     "lessonId": "cas-2"
   },
@@ -209,16 +209,16 @@ const LESSON_META = [
   {
     "curs": "1r",
     "materia": "cas",
-    "tema": "Rimas y categorías",
-    "icona": "🎨",
+    "tema": "Adivinanzas",
+    "icona": "🤔",
     "ordre": 3,
     "lessonId": "cas-4"
   },
   {
     "curs": "1r",
     "materia": "cas",
-    "tema": "La frase",
-    "icona": "💬",
+    "tema": "¿Cómo es? Palabras que describen",
+    "icona": "🎨",
     "ordre": 4,
     "lessonId": "cas-5"
   },
