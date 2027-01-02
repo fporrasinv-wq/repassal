@@ -303,42 +303,43 @@ const EXPLICACIONS = {
       }
     ]
   },
-  "1r|cas|Sílabas y letras": {
-    "resum": "Las palabras se dividen en trozos que se llaman sílabas. Las letras pueden ser vocales o consonantes.",
+  "1r|cas|La ñ, la ch y la h": {
+    "resum": "El castellano tiene letras y sonidos especiales: la ñ, la ch y la h, que no suena.",
     "passos": [
       {
-        "titol": "Las vocales",
-        "text": "Las vocales son cinco: a, e, i, o, u. Las demás letras son consonantes."
+        "titol": "La ñ",
+        "text": "La ñ es una n con una rayita encima. Suena «ñ».",
+        "exemple": "niño, araña, muñeca"
       },
       {
-        "titol": "Las sílabas",
-        "text": "Si damos una palmada en cada trozo de la palabra, contamos las sílabas.",
-        "exemple": "pe-lo-ta: 3 sílabas"
+        "titol": "La ch",
+        "text": "La c y la h juntas hacen un sonido nuevo: «ch».",
+        "exemple": "chocolate, leche, noche"
       },
       {
-        "titol": "Contar sílabas",
-        "text": "Hay palabras cortas y palabras largas.",
-        "exemple": "sol: 1\nco-che: 2\nma-ri-po-sa: 4"
+        "titol": "La h no suena",
+        "text": "La h se escribe, pero no se oye.",
+        "exemple": "hola, huevo, helado"
       }
     ]
   },
-  "1r|cas|Plurales y palabras": {
-    "resum": "Hoy pasamos palabras de una a muchas, de niño a niña, y buscamos contrarios.",
+  "1r|cas|El, la, un, una": {
+    "resum": "Delante de las palabras ponemos el, la, un o una. Si hay muchos, los o las.",
     "passos": [
       {
-        "titol": "El plural",
-        "text": "Cuando hay más de uno, añadimos una s.",
-        "exemple": "un gato, dos gatos"
+        "titol": "El y la",
+        "text": "Unas palabras van con «el» y otras con «la».",
+        "exemple": "el sol, la luna"
       },
       {
-        "titol": "Palabras que acaban en consonante",
-        "text": "Si la palabra acaba en consonante, añadimos -es.",
-        "exemple": "una flor, muchas flores"
+        "titol": "Un y una",
+        "text": "También decimos «un» y «una».",
+        "exemple": "un gato, una casa"
       },
       {
-        "titol": "Niño y niña, grande y pequeño",
-        "text": "Muchas palabras tienen femenino. Y muchas tienen un contrario.",
-        "exemple": "niño, niña\ngrande, pequeño"
+        "titol": "Los y las",
+        "text": "Cuando hay más de uno, decimos «los» y «las».",
+        "exemple": "los perros, las flores"
       }
     ]
   },
@@ -359,43 +360,42 @@ const EXPLICACIONS = {
       }
     ]
   },
-  "1r|cas|Rimas y categorías": {
-    "resum": "Dos palabras riman cuando terminan igual. También agrupamos palabras: frutas, animales, muebles…",
+  "1r|cas|Adivinanzas": {
+    "resum": "Una adivinanza es un juego: nos dan pistas y tenemos que descubrir qué es.",
     "passos": [
       {
-        "titol": "Las rimas",
-        "text": "Escuchamos cómo terminan las palabras.",
-        "exemple": "ratón, camión\npan, flan"
+        "titol": "Leer las pistas",
+        "text": "Primero leemos todas las pistas con calma."
       },
       {
-        "titol": "Las categorías",
-        "text": "Las palabras que se parecen van juntas en un grupo.",
-        "exemple": "Frutas: manzana, pera, plátano\nAnimales: gato, pez, pájaro"
+        "titol": "Pensar",
+        "text": "Pensamos en algo que cumpla todas las pistas.",
+        "exemple": "Orejas largas y zanahorias: el conejo"
       },
       {
-        "titol": "La que sobra",
-        "text": "Si una palabra no es del grupo, es la que sobra.",
-        "exemple": "manzana, pera, silla: sobra silla"
+        "titol": "Pistas escondidas",
+        "text": "A veces la respuesta está escondida en las palabras.",
+        "exemple": "«Si quieres que te lo diga, espera»: la pera"
       }
     ]
   },
-  "1r|cas|La frase": {
-    "resum": "Una frase son palabras bien ordenadas que dicen algo que se entiende.",
+  "1r|cas|¿Cómo es? Palabras que describen": {
+    "resum": "Hay palabras que dicen cómo son las cosas: su color, su tamaño o cómo las notamos.",
     "passos": [
       {
-        "titol": "Las palabras",
-        "text": "Una frase tiene palabras separadas por espacios. Las podemos contar.",
-        "exemple": "El perro ladra: 3 palabras"
+        "titol": "El color",
+        "text": "Podemos decir de qué color es una cosa.",
+        "exemple": "el limón amarillo"
       },
       {
-        "titol": "El orden",
-        "text": "Si cambiamos el orden de las palabras, la frase no se entiende.",
-        "exemple": "La casa es grande: bien ordenada\nCasa la grande es: desordenada"
+        "titol": "El tamaño",
+        "text": "Podemos decir si es grande o pequeña, alta o baja.",
+        "exemple": "el elefante grande, la hormiga pequeña"
       },
       {
-        "titol": "Las preguntas",
-        "text": "Las preguntas llevan signos de interrogación: uno al principio y otro al final.",
-        "exemple": "¿Cómo te llamas?"
+        "titol": "Cómo lo notamos",
+        "text": "Podemos decir si es frío, caliente, dulce o suave.",
+        "exemple": "la nieve fría, el fuego caliente"
       }
     ]
   },
