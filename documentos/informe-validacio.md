@@ -1,44 +1,63 @@
 # Informe de validació — data/questions.js
 
-Generat: 2026-10-14T23:16:00.750Z
-Preguntes analitzades: 752 (tots els cursos)
+Generat: 2027-01-02T02:15:46.419Z
+Preguntes analitzades: 1460 (tots els cursos)
 
-**ERRORS: 0** (bloquejant) · **AVISOS: 91** (requereixen criteri humà)
+**ERRORS: 0** (bloquejant) · **AVISOS: 138** (requereixen criteri humà)
 
 ## Resum per regla
 
 | Gravetat | Regla | Nº |
 |---|---|---|
-| AVÍS | massa-test | 52 |
-| AVÍS | tipus-seguits | 33 |
-| AVÍS | biaix-llargada | 2 |
+| AVÍS | massa-test | 98 |
+| AVÍS | tipus-seguits | 32 |
+| AVÍS | quasi-duplicat | 4 |
 | AVÍS | test-4-opcions | 1 |
 | AVÍS | ordenar-duplicats | 1 |
-| AVÍS | quasi-duplicat | 1 |
-| AVÍS | equilibri-vf | 1 |
+| AVÍS | paraula-absoluta | 1 |
+| AVÍS | biaix-llargada | 1 |
 
 ## Avisos (detall complet)
 
 ### AVÍS: massa-test
 - 1r / mat / Nombres fins a 20 / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / mat / Sumes i restes fins a 20 / normal: 4 preguntes de tipus test (recomanat ≤3)
 - 1r / mat / El doble i la meitat / normal: 4 preguntes de tipus test (recomanat ≤3)
-- 1r / mat / Problemes i mesures / normal: 4 preguntes de tipus test (recomanat ≤3)
-- 1r / cat / Síl·labes i lletres / normal: 4 preguntes de tipus test (recomanat ≤3)
-- 1r / cat / Plurals i paraules / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / mat / Problemes i mesures / normal: 5 preguntes de tipus test (recomanat ≤3)
+- 1r / mat / Nombres fins al 99 / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / mat / Monedes i bitllets d'euro / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / mat / Formes i posicions / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / mat / Sèries i comparar / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / cat / Síl·labes i lletres / normal: 5 preguntes de tipus test (recomanat ≤3)
+- 1r / cat / Plurals i paraules / normal: 5 preguntes de tipus test (recomanat ≤3)
 - 1r / cat / Rimes i categories / normal: 5 preguntes de tipus test (recomanat ≤3)
-- 1r / cas / Sílabas y letras / normal: 4 preguntes de tipus test (recomanat ≤3)
-- 1r / cas / Plurales y palabras / normal: 4 preguntes de tipus test (recomanat ≤3)
-- 1r / cas / Rimas y categorías / normal: 5 preguntes de tipus test (recomanat ≤3)
-- 1r / eng / Family & body / normal: 4 preguntes de tipus test (recomanat ≤3)
-- 1r / eng / Food & animals / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / cat / La frase / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / cat / Sons i lletres: ll, ny, r i rr / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / cas / El, la, un, una / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / cas / Adivinanzas / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / cas / ¿Cómo es? Palabras que describen / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / cas / Ca, que, qui y ga, gue, gui / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / eng / Numbers 1-10 / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / eng / Family & body / normal: 5 preguntes de tipus test (recomanat ≤3)
+- 1r / eng / Food & animals / normal: 5 preguntes de tipus test (recomanat ≤3)
+- 1r / eng / Simple sentences / normal: 5 preguntes de tipus test (recomanat ≤3)
+- 1r / eng / Colours / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / eng / School things & toys / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / eng / Greetings & feelings / normal: 4 preguntes de tipus test (recomanat ≤3)
 - 1r / soc / La família / normal: 5 preguntes de tipus test (recomanat ≤3)
-- 1r / soc / L'escola i les normes / normal: 5 preguntes de tipus test (recomanat ≤3)
-- 1r / soc / El poble o la ciutat / normal: 5 preguntes de tipus test (recomanat ≤3)
+- 1r / soc / L'escola i les normes / normal: 6 preguntes de tipus test (recomanat ≤3)
+- 1r / soc / El poble o la ciutat / normal: 6 preguntes de tipus test (recomanat ≤3)
 - 1r / soc / Feines i oficis / normal: 5 preguntes de tipus test (recomanat ≤3)
-- 1r / nat / Animals i les seves cries / normal: 4 preguntes de tipus test (recomanat ≤3)
-- 1r / nat / On viuen els animals / normal: 5 preguntes de tipus test (recomanat ≤3)
-- 1r / nat / El cicle de vida / normal: 4 preguntes de tipus test (recomanat ≤3)
-- 1r / nat / El temps i les estacions / normal: 5 preguntes de tipus test (recomanat ≤3)
+- 1r / soc / Els transports i el carrer / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / soc / El pas del temps / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / soc / Festes i tradicions / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / nat / Animals i les seves cries / normal: 5 preguntes de tipus test (recomanat ≤3)
+- 1r / nat / On viuen els animals / normal: 6 preguntes de tipus test (recomanat ≤3)
+- 1r / nat / El cicle de vida / normal: 5 preguntes de tipus test (recomanat ≤3)
+- 1r / nat / El temps i les estacions / normal: 6 preguntes de tipus test (recomanat ≤3)
+- 1r / nat / El cos i els cinc sentits / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / nat / Les plantes / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 1r / nat / Hàbits saludables / normal: 4 preguntes de tipus test (recomanat ≤3)
 - 4t / mat / Nombres fins a 999.999 / normal: 5 preguntes de tipus test (recomanat ≤3)
 - 4t / mat / Multiplicació / normal: 4 preguntes de tipus test (recomanat ≤3)
 - 4t / mat / Divisió / normal: 4 preguntes de tipus test (recomanat ≤3)
@@ -69,14 +88,40 @@ Preguntes analitzades: 752 (tots els cursos)
 - 4t / nat / Ecosistemes i biodiversitat / normal: 6 preguntes de tipus test (recomanat ≤3)
 - 4t / nat / El cos humà / normal: 6 preguntes de tipus test (recomanat ≤3)
 - 4t / nat / Matèria i energia / normal: 6 preguntes de tipus test (recomanat ≤3)
+- 5è / mat / Resolució de problemes / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / cat / Ortografia i gramàtica bàsiques / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / cat / Comunicació oral / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / cat / Ortografia: s, ss, c, ç i z / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / cat / Signes de puntuació / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / cas / Ortografía: b, v, g, j y h / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / cas / Palabras que se confunden / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / cas / Relaciones entre palabras / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / cas / Hechos y opiniones / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / eng / Personal identification & free time / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / eng / Food, shopping and prices / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / nat / El mètode científic / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / nat / Ecosistemes i cadenes alimentàries / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / nat / Flotabilitat i densitat / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / nat / Canvis reversibles i irreversibles / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / nat / Salut emocional i relacions / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / nat / Internet segura i ús responsable / normal: 4 preguntes de tipus test (recomanat ≤3)
 - 6è / nat / Alimentació saludable i benestar / normal: 4 preguntes de tipus test (recomanat ≤3)
-- 5è / soc / El clima i les dades meteorològiques / normal: 4 preguntes de tipus test (recomanat ≤3)
-- 5è / soc / Institucions i alfabetització cívica / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / soc / La Terra com a sistema / normal: 5 preguntes de tipus test (recomanat ≤3)
+- 5è / soc / El clima i les dades meteorològiques / normal: 5 preguntes de tipus test (recomanat ≤3)
+- 5è / soc / Institucions i alfabetització cívica / normal: 5 preguntes de tipus test (recomanat ≤3)
+- 5è / soc / La Terra i l'univers / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / soc / Població i migracions / normal: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / cat / Signes de puntuació / dificil: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / cas / Palabras que se confunden / dificil: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / cas / Relaciones entre palabras / dificil: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / cas / Hechos y opiniones / dificil: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / eng / Present continuous / dificil: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / nat / Salut emocional i relacions / dificil: 4 preguntes de tipus test (recomanat ≤3)
+- 5è / nat / Internet segura i ús responsable / dificil: 4 preguntes de tipus test (recomanat ≤3)
 
 ### AVÍS: tipus-seguits
 - [1r_mat-4_q3] 1r / mat / Problemes i mesures / normal: 3 o més preguntes seguides del tipus "test" a la lliçó Problemes i mesures (normal)
 - [1r_cat-4_q6] 1r / cat / Rimes i categories / normal: 3 o més preguntes seguides del tipus "test" a la lliçó Rimes i categories (normal)
-- [1r_cas-4_q6] 1r / cas / Rimas y categorías / normal: 3 o més preguntes seguides del tipus "test" a la lliçó Rimas y categorías (normal)
 - [1r_soc-1_q6] 1r / soc / La família / normal: 3 o més preguntes seguides del tipus "test" a la lliçó La família (normal)
 - [1r_soc-2_q6] 1r / soc / L'escola i les normes / normal: 3 o més preguntes seguides del tipus "test" a la lliçó L'escola i les normes (normal)
 - [1r_soc-3_q6] 1r / soc / El poble o la ciutat / normal: 3 o més preguntes seguides del tipus "test" a la lliçó El poble o la ciutat (normal)
@@ -108,9 +153,11 @@ Preguntes analitzades: 752 (tots els cursos)
 - [4t_nat-5_q3] 4t / nat / Matèria i energia / normal: 3 o més preguntes seguides del tipus "test" a la lliçó Matèria i energia (normal)
 - [4t_nat-5_q7] 4t / nat / Matèria i energia / normal: 3 o més preguntes seguides del tipus "test" a la lliçó Matèria i energia (normal)
 
-### AVÍS: biaix-llargada
-- 5è: curs 5è: 40.7% dels test tenen la resposta correcta com a opció més llarga (33/81)
-- 6è: curs 6è: 45.8% dels test tenen la resposta correcta com a opció més llarga (38/83)
+### AVÍS: quasi-duplicat
+- [1r_cas-6_q1] 1r / cas / Ca, que, qui y ga, gue, gui / normal: molt similar a 1r_cas-6_q2 (similitud de tokens 1.00)
+- [5è_mat-5-6_q7] 5è / mat / Operacions i càlcul / normal: molt similar a 5è_mat-5-6_d_q2 (similitud de tokens 1.00)
+- [5è_cas-5-3_q4] 5è / cas / La tilde y los signos ¿? ¡! / normal: molt similar a 5è_cas-5-1_d_q7 (similitud de tokens 1.00)
+- [5è_eng-5-3_q7] 5è / eng / Present simple / normal: molt similar a 5è_eng-5-2_d_q4 (similitud de tokens 1.00)
 
 ### AVÍS: test-4-opcions
 - [4t_cat-2_q4] 4t / cat / Accentuació i síl·labes / normal: té 3 opcions: comprova que és intencionat
@@ -118,15 +165,15 @@ Preguntes analitzades: 752 (tots els cursos)
 ### AVÍS: ordenar-duplicats
 - [6è_eng-6-5_q5] 6è / eng / Structured writing / normal: elements repetits (pot ser correcte si la frase repeteix una paraula)
 
-### AVÍS: quasi-duplicat
-- [5è_nat-5-5_q1] 5è / nat / La matèria: canvis d'estat i mescles / normal: molt similar a 5è_nat-5-5_q2 (similitud de tokens 0.91)
+### AVÍS: paraula-absoluta
+- [1r_nat-6_q5] 1r / nat / Les plantes / normal: conté la paraula absoluta "sempre"
 
-### AVÍS: equilibri-vf
-- curs 1r / matèria nat: 80.0% vertaderes (4/5)
+### AVÍS: biaix-llargada
+- 6è: curs 6è: 45.8% dels test tenen la resposta correcta com a opció més llarga (38/83)
 
 ## Operacions aritmètiques avaluades
 
-El parser només avalua enunciats que són EXACTAMENT una operació simple ("a + b", "a - b", "a × b", "a ÷ b", amb "= ?" opcional). Total avaluades: 17.
+El parser només avalua enunciats que són EXACTAMENT una operació simple ("a + b", "a - b", "a × b", "a ÷ b", amb "= ?" opcional). Total avaluades: 22.
 
 | id | expressió | resultat calculat | clau (resposta_correcta) | coincideix |
 |---|---|---|---|---|
@@ -143,24 +190,29 @@ El parser només avalua enunciats que són EXACTAMENT una operació simple ("a +
 | 4t_mat-4_q2 | 45 : 9 | 5 | 5 | ✅ |
 | 4t_mat-4_q5 | 96 : 6 | 16 | 16 | ✅ |
 | 4t_mat-4_q7 | 100 : 5 | 20 | 20 | ✅ |
+| 5è_mat-5-6_q1 | 12,5 + 3,75 | 16,25 | 16,25 | ✅ |
+| 5è_mat-5-6_q2 | 4,6 × 3 | 13,8 | 13,8 | ✅ |
+| 5è_mat-5-6_q7 | 7 − 2,4 | 4,6 | 4,6 | ✅ |
 | 6è_mat-6-1_q1 | 3,5 + 2,25 | 5,75 | 5,75 | ✅ |
 | 6è_mat-6-1_q2 | 7,2 - 3,45 | 3,75 | 3,75 | ✅ |
 | 6è_mat-6-1_q3 | 4,2 × 3 | 12,6 | 12,6 | ✅ |
 | 6è_mat-6-1_q4 | 9,6 ÷ 4 | 2,4 | 2,4 | ✅ |
+| 5è_mat-5-6_d_q2 | 7,2 ÷ 4 | 1,8 | 1,8 | ✅ |
+| 5è_mat-5-6_d_q7 | 10 − 0,75 | 9,25 | 9,25 | ✅ |
 
 ## Cobertura per curs i nivell (totes les lliçons)
 
 | curs | nivell | lliçons totals | ≥5 preguntes | ≥6 preguntes |
 |---|---|---|---|---|
-| 1r | dificil | 24 | 0 | 0 |
-| 1r | facil | 24 | 0 | 0 |
-| 1r | normal | 24 | 24 | 24 |
+| 1r | dificil | 43 | 0 | 0 |
+| 1r | facil | 43 | 0 | 0 |
+| 1r | normal | 43 | 43 | 43 |
 | 4t | dificil | 31 | 0 | 0 |
 | 4t | facil | 31 | 0 | 0 |
 | 4t | normal | 31 | 31 | 31 |
-| 5è | dificil | 30 | 0 | 0 |
-| 5è | facil | 30 | 0 | 0 |
-| 5è | normal | 30 | 30 | 30 |
+| 5è | dificil | 43 | 43 | 43 |
+| 5è | facil | 43 | 0 | 0 |
+| 5è | normal | 43 | 43 | 43 |
 | 6è | dificil | 30 | 0 | 0 |
 | 6è | facil | 30 | 0 | 0 |
 | 6è | normal | 30 | 30 | 30 |

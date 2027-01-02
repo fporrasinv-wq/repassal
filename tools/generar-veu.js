@@ -131,6 +131,10 @@ function genera(frase, lang, desti, estilExtra) {
       .replace(/(^|[^\p{L}])c(?=[^\p{L}]|$)/gu, "$1ce")
       .replace(/(^|[^\p{L}])g(?=[^\p{L}]|$)/gu, "$1ge");
   }
+  if (lang === "ca-ES") {
+    // «els avis» es llegia «els avís» (notificació): amb accent, el model diu «àvis».
+    dita = dita.replace(/(^|[^\p{L}])([Aa])vi(s?)(?!\p{L})/gu, (m, pre, a, s) => pre + (a === "A" ? "À" : "à") + "vi" + s);
+  }
   if (lang === "ca-ES" && /\d/.test(dita) && !/^\d+$/.test(dita)) {
     // Dins d'una frase, els números en lletres: el model deia «ses» per 6 o «17» per 16.
     // L'1 i el 2 es queden en xifra perquè el model triï «un/una» i «dos/dues».
